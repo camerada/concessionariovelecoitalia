@@ -12,6 +12,14 @@ Creato il 30/11/2026.
 | Ogni giorno alle 7:00 | Controllo leggero | «Veleco: indicizzazione, controllo giornaliero» |
 | Lunedì alle 7:20 | Controllo completo | «Veleco: indicizzazione, controllo settimanale» |
 
+ID: `trig_015hPztDEhEkyZ1XkyGSGMXD` (giornaliero), `trig_019Uezqws1JGS5zwAm1oqM1F` (settimanale).
+
+> **Da sistemare una volta sola:** le due attività sono state create da una sessione cloud e
+> **non portano con sé il connettore Gmail**, quindi la sessione che parte non riesce a mandare
+> l'email. Si apre ciascuna delle due dall'elenco delle attività pianificate su claude.ai e si
+> attiva il connettore **Gmail**. Finché non è fatto, il controllo gira lo stesso e lo storico si
+> aggiorna, ma il resoconto resta nel repository invece di arrivare in posta.
+
 Girano da sole nell'ambiente cloud: ogni volta parte una sessione nuova, che esegue lo
 script e manda l'email. Non c'è niente da avviare a mano.
 
