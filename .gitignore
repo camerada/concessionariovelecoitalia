@@ -3,3 +3,5 @@
 
 # Claude: archivio locale delle chat prima della compattazione
 .claude/handoff/
+__pycache__/
+*.pyc
