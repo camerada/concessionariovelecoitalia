@@ -69,10 +69,11 @@ qualche minuto: ispeziona ogni pagina una per una.
 
 ## Due cose da sapere
 
-**IndexNow non è ancora attivo.** La chiave è stata creata, ma il file
-`public_html/61862ab8789f7300e8da75ab601b1de3.txt` **non è ancora online**: va caricato
-sul server (serve il connettore Hostinger). Finché non c'è, Bing e Yandex rifiutano le
-segnalazioni e l'agente lo scrive nel resoconto. Appena il file è online funziona da solo.
+**IndexNow è attivo dal 30/11/2026.** Il file della chiave
+`public_html/61862ab8789f7300e8da75ab601b1de3.txt` è online (risponde 200 con il contenuto
+giusto) e nel controllo del 30/11 Bing e Yandex hanno accettato le segnalazioni (202 tutti e
+due). Funziona da solo: se un giorno le risposte tornano a essere rifiuti, la prima cosa da
+controllare è che quel file sia ancora al suo posto.
 
 **Google non si può avvisare via API.** L'Indexing API di Google vale solo per annunci di
 lavoro ed eventi in diretta: per le pagine normali non esiste un modo di chiedere
