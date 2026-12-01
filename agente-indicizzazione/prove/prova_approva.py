@@ -5,7 +5,9 @@ La pagina si esegue davvero, con il PHP a riga di comando: niente socket e nient
 riempiono `$_GET`, `$_POST` e `$_SERVER` e si include il file. Se il PHP non c'e' (puo'
 succedere su un'altra macchina) le prove si saltano invece di dare un falso verde.
 """
-import hashlib, json, os, shutil, subprocess, tempfile, unittest
+import hashlib, io, json, os, re, shutil, subprocess, tempfile, unittest
+
+import posta
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(os.path.dirname(QUI))
@@ -187,6 +189,52 @@ class ProveApprova(unittest.TestCase):
                                                   "r": "si"})
             for brutto in ("Warning:", "Fatal error", "Parse error", "Deprecated:"):
                 self.assertNotIn(brutto, fuori)
+
+
+class IndirizzoCorto(unittest.TestCase):
+    """La regola del `.htaccess` che serve `/ok/<gettone>` senza redirect.
+
+    Apache qui non c'e', quindi si prova quello che si puo' provare: che la regola esista, che
+    sia una riscrittura interna (nessun R=301 o R=302, altrimenti Gmail rimostrerebbe la sua
+    pagina di avviso) e che la sua espressione accetti i gettoni veri e rifiuti il resto.
+    """
+
+    HTACCESS = os.path.join(RADICE, "public_html", ".htaccess")
+
+    def regola(self):
+        for r in io.open(self.HTACCESS, encoding="utf-8").read().splitlines():
+            if r.strip().startswith("RewriteRule ^ok/"):
+                return r.strip()
+        return None
+
+    def prova_la_regola_c_e(self):
+        r = self.regola()
+        self.assertIsNotNone(r, "manca la regola ^ok/ nel .htaccess")
+        self.assertIn("/approva/index.php?g=$1", r)
+
+    def prova_e_una_riscrittura_non_un_redirect(self):
+        r = self.regola()
+        for brutto in ("R=301", "R=302", "R=303", "[R", "http://", "https://"):
+            self.assertNotIn(brutto, r)
+
+    def prova_l_espressione_accetta_i_gettoni_veri_e_basta(self):
+        pezzi = self.regola().split()
+        espressione = re.compile(pezzi[1] if pezzi[1].startswith("^") else pezzi[1])
+        g, _ = posta.gettone()
+        # Apache confronta il percorso senza la barra iniziale: «ok/<gettone>»
+        for buono in ("ok/" + g, "ok/" + g + "/"):
+            self.assertTrue(espressione.match(buono), buono)
+        for cattivo in ("ok/", "ok/abc", "ok/../../etc/passwd", "ok/" + g.upper(),
+                        "ok/" + g + "-x", "ok", "approva/" + g):
+            self.assertIsNone(espressione.match(cattivo), cattivo)
+
+    def prova_l_indirizzo_dell_email_passa_la_regola(self):
+        """Il link che posta.py scrive deve essere servito da questa regola, non da altro."""
+        pezzi = self.regola().split()
+        espressione = re.compile(pezzi[1])
+        g, _ = posta.gettone()
+        percorso = posta.collegamento(g).split("concessionariovelecoitalia.it/", 1)[1]
+        self.assertTrue(espressione.match(percorso), percorso)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 
 Il criterio di Maurizio e' «basta che mi spieghi cosa fa e se ritengo lo approvo», quindi ogni
 proposta ha in cima una riga che dice cosa fa, poi i numeri della ricerca, poi il testo esatto
-che andrebbe sulla pagina, e sotto due pulsanti.
+che andrebbe sulla pagina, e sotto il pulsante che apre la pagina di conferma.
 
 Il gettone in chiaro vive solo qui e nel link: nel registro va la sua impronta.
 """
@@ -41,9 +41,15 @@ def impronta_gettone(g):
     return hashlib.sha256(g.encode("utf-8")).hexdigest()
 
 
-def collegamento(ident, g, risposta):
-    return "%s/approva/?%s" % (C.SITO, urllib.parse.urlencode(
-        {"p": ident, "g": g, "r": risposta}))
+def collegamento(g):
+    """L'indirizzo corto della pagina di conferma: niente parametri, solo il gettone.
+
+    Prima era `/approva/?p=...&g=...&r=si`. Gmail, davanti a un link con una query lunga,
+    ci mette davanti la sua pagina «Redirect Notice» invece di aprirlo (visto l'1/12/2026).
+    `/ok/<gettone>` lo riscrive il server (`.htaccess`) su `/approva/index.php?g=<gettone>`:
+    una riscrittura interna, non un redirect, quindi l'indirizzo nella barra resta questo.
+    """
+    return "%s/ok/%s" % (C.SITO, g)
 
 
 def voce_di_registro(proposta, impronta_del_gettone):
@@ -109,27 +115,24 @@ def _pulsante(indirizzo, etichetta, colore):
             % (colore, colore, _s(indirizzo), _s(etichetta)))
 
 
-def _pulsanti(ident, g, scadenza):
-    """I due pulsanti affiancati, piu' gli stessi indirizzi come link di testo.
+def _pulsanti(g, scadenza):
+    """Un pulsante solo, piu' lo stesso indirizzo come link di testo.
 
-    I link di testo sono la rete di sicurezza: se un client rovina anche il `bgcolor`, il si'
-    e il no restano cliccabili come parole.
+    Il si' e il no stanno sulla pagina di conferma, non qui: due pulsanti nell'email
+    porterebbero allo stesso indirizzo e direbbero una cosa falsa, perche' il clic non decide
+    niente. Il link di testo e' la rete di sicurezza, se un client rovina anche il `bgcolor`.
     """
-    si = collegamento(ident, g, "si")
-    no = collegamento(ident, g, "no")
+    u = collegamento(g)
     return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
-            'style="margin:4px 0 0;"><tr>%s<td style="width:12px;">&nbsp;</td>%s</tr></table>'
+            'style="margin:4px 0 0;"><tr>%s</tr></table>'
             '<p style="margin:12px 0 0;font-size:12px;color:%s;line-height:1.7;">'
-            'Se i pulsanti non si vedono: '
-            '<a href="%s" style="color:%s;font-weight:600;">s&igrave;, aggiungila</a> '
-            '&nbsp;&middot;&nbsp; '
-            '<a href="%s" style="color:%s;">no, lascia stare</a></p>'
+            'Se il pulsante non si vede: '
+            '<a href="%s" style="color:%s;font-weight:600;">guarda e decidi</a></p>'
             '<p style="margin:8px 0 0;font-size:12px;color:%s;">Il pulsante apre una pagina '
-            'che ti rimostra la proposta e ti chiede un\'ultima conferma: un clic solo non '
-            'cambia niente. Scade il %s.</p>'
-            % (_pulsante(si, "S\u00ec, aggiungila", VERDE),
-               _pulsante(no, "No, lascia stare", GRIGIO),
-               GRIGIO, _s(si), VERDE, _s(no), GRIGIO, GRIGIO, _s(scadenza)))
+            'che ti rimostra la proposta e ti fa scegliere: s&igrave; o no si premono l&igrave;, '
+            'quindi un clic da qui non cambia niente. Scade il %s.</p>'
+            % (_pulsante(u, "Guarda e decidi", VERDE),
+               GRIGIO, _s(u), VERDE, GRIGIO, _s(scadenza)))
 
 
 def _indicizzazione(pagina):
@@ -172,7 +175,7 @@ def _blocco(proposta, g):
         r.append('<p style="margin:0 0 16px;font-size:12px;color:%s;">%s: '
                  '<code>%s</code></p>' % (GRIGIO, dove, _s(proposta["prima"][:120])))
     if g:
-        r.append(_pulsanti(proposta["ident"], g, proposta["scadenza"]))
+        r.append(_pulsanti(g, proposta["scadenza"]))
     else:
         r.append('<p style="margin:0;font-size:13px;color:%s;">Senza pulsanti: il gettone di '
                  'questa proposta non e\' stato preparato.</p>' % GRIGIO)

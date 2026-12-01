@@ -29,13 +29,15 @@ class ProveGettone(unittest.TestCase):
     def prova_due_gettoni_diversi(self):
         self.assertNotEqual(M.gettone()[0], M.gettone()[0])
 
-    def prova_il_collegamento_porta_il_gettone_in_chiaro(self):
-        u = M.collegamento("2026-12-01-abcdef12", "deadbeef", "si")
-        self.assertIn("/approva/", u)
-        self.assertIn("p=2026-12-01-abcdef12", u)
-        self.assertIn("g=deadbeef", u)
-        self.assertIn("r=si", u)
-        self.assertTrue(u.startswith(SITO))
+    def prova_il_collegamento_e_corto_e_porta_il_gettone(self):
+        u = M.collegamento("deadbeef")
+        self.assertEqual(u, SITO + "/ok/deadbeef")
+
+    def prova_il_collegamento_non_ha_parametri(self):
+        """Con una query lunga Gmail ci mette davanti la sua pagina «Redirect Notice»."""
+        u = M.collegamento("deadbeef")
+        self.assertNotIn("?", u)
+        self.assertNotIn("&", u)
 
 
 class ProveEmail(unittest.TestCase):
@@ -64,24 +66,24 @@ class ProveEmail(unittest.TestCase):
         c = self.corpo([proposta(testo='<p onclick="x">ciao</p>')])
         self.assertNotIn('onclick="x"', c)
 
-    def prova_i_due_pulsanti_con_gli_indirizzi_giusti(self):
-        # dentro un href la & si scrive &amp;: e' l'HTML corretto, e il browser la rilegge
+    def prova_il_pulsante_con_l_indirizzo_giusto(self):
         c = self.corpo([proposta(ident="pippo")])
-        for risposta in ("si", "no"):
-            atteso = M.collegamento("pippo", "gett0", risposta).replace("&", "&amp;")
-            self.assertIn(atteso, c)
+        self.assertIn(M.collegamento("gett0"), c)
 
-    def prova_gli_indirizzi_dei_pulsanti_sono_scappati(self):
-        c = self.corpo([proposta(ident="pippo")])
-        self.assertNotIn("g=gett0&r=", c)          # la & nuda non ci deve stare
-        self.assertIn("g=gett0&amp;r=", c)
+    def prova_un_pulsante_solo_non_due(self):
+        """La scelta si'/no sta sulla pagina: due pulsanti qui andrebbero allo stesso posto."""
+        c = self.corpo()
+        celle = re.findall(r"<td[^>]*bgcolor=\"([^\"]+)\"[^>]*>", c)
+        self.assertEqual(celle.count(M.VERDE), 1)
+        self.assertNotIn(M.GRIGIO, celle)
+        self.assertNotIn("lascia stare", c)
 
     def prova_nessun_per_cento_doppio_scappato_male(self):
         self.assertNotIn("100%%", self.corpo())
 
-    def prova_i_pulsanti_sono_cliccabili(self):
+    def prova_il_pulsante_e_cliccabile(self):
         c = self.corpo()
-        pulsanti = re.findall(r"<a[^>]+href=\"[^\"]*r=si[^\"]*\"[^>]*>", c)
+        pulsanti = re.findall(r"<a[^>]+href=\"[^\"]*/ok/gett0\"[^>]*>", c)
         self.assertTrue(pulsanti)
 
     def prova_il_fondo_del_pulsante_e_un_attributo_html(self):
@@ -94,16 +96,14 @@ class ProveEmail(unittest.TestCase):
         c = self.corpo()
         celle = re.findall(r"<td[^>]*bgcolor=\"([^\"]+)\"[^>]*>", c)
         self.assertIn(M.VERDE, celle)
-        self.assertIn(M.GRIGIO, celle)
 
-    def prova_ci_sono_anche_i_link_di_testo(self):
+    def prova_c_e_anche_il_link_di_testo(self):
         """La rete di sicurezza: se un client rovina anche il bgcolor, le parole restano."""
         c = self.corpo()
-        self.assertIn("Se i pulsanti non si vedono", c)
-        # fuori dalle celle colorate devono restare due collegamenti, uno per risposta
+        self.assertIn("Se il pulsante non si vede", c)
+        # fuori dalla cella colorata deve restare il collegamento come parole
         senza_celle = re.sub(r"<td[^>]*bgcolor=[^>]*>.*?</td>", "", c, flags=re.S)
-        for risposta in ("si", "no"):
-            self.assertIn("r=%s" % risposta, senza_celle)
+        self.assertIn("/ok/gett0", senza_celle)
 
     def prova_c_e_una_riga_che_spiega_cosa_fa(self):
         c = self.corpo()
@@ -116,7 +116,7 @@ class ProveEmail(unittest.TestCase):
 
     def prova_una_proposta_senza_gettone_non_mostra_pulsanti(self):
         c = M.email_proposte([proposta()], {})[1]
-        self.assertNotIn("r=si", c)
+        self.assertNotIn("/ok/", c)
 
     def prova_i_link_per_chiedere_l_indicizzazione(self):
         c = self.corpo()

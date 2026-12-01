@@ -27,6 +27,32 @@ PESO_NOMINA = 1.5       # quanto vale una parola che la pagina non nomina mai
 # pagine che non si toccano mai: le decide una persona
 ESCLUSE = ("/condizioni-vendita/", "/privacy-policy/", "/cookie-policy/")
 
+# Le ricerche congrue: quelle che nominano qualcosa di nostro. Una ricerca generica come
+# «scooter elettrico» secco porta chi cerca un due ruote, non chi cerca uno scooter per la
+# mobilita': deciso il 29/10/2026 e confermato da Maurizio l'1/12/2026 («tutte le ricerche che
+# non sono congrue vanno eliminate»). Qui dentro stanno la marca e i modelli, la persona a cui
+# serve il mezzo, e le categorie che un due ruote non e' mai. Si confronta sul testo
+# normalizzato (minuscolo, senza accenti), quindi «mobilita» prende anche «mobilità».
+CONGRUE = (
+    # marca e modelli
+    "veleco", "easyscooter", "easy scooter", "faster", "sharpy", "zt15", "zt 15", "turris",
+    "gravis", "advena", "sparky", "sagitta", "cristal", "draco", "rhino",
+    # a chi serve
+    "anzian", "disabil", "handicap", "invalid", "carrozzin", "ausil", "deambul", "terza eta",
+    "over 65", "mobilita ridotta", "ridotta mobilita", "asl", "agevolaz", "legge 104",
+    "iva 4", "iva agevolata", "non deambulanti",
+    # categorie che un due ruote non e'
+    "mobility", "mobilita", "quadricic", "3 ruote", "4 ruote", "tre ruote", "quattro ruote",
+    # queste due sono una scelta nostra: ci abbiamo scritto un articolo apposta
+    "copert", "con tetto",
+)
+
+# Il file delle eccezioni scritte a mano: una riga per voce, `#` per i commenti.
+# Una riga normale e' una ricerca (o un pezzo di ricerca) da non lavorare mai, anche se la
+# regola la direbbe congrua. Una riga che comincia con `+` fa il contrario: la rende congrua
+# anche se la regola la scarterebbe.
+ECCEZIONI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ricerche-escluse.txt")
+
 # parole che non dicono niente su cosa cerca la gente
 FERMA = {
     "di", "del", "della", "dello", "dei", "degli", "delle", "a", "al", "allo", "alla", "ai",
@@ -65,6 +91,56 @@ def normalizza(parola):
     if len(p) > 3 and p.endswith("h"):
         p = p[:-1]
     return p
+
+
+def piana(frase):
+    """La frase in forma di confronto: minuscola, senza accenti, senza punteggiatura.
+
+    Tiene gli spazi e le cifre, perche' «3 ruote» e «mobilita ridotta» sono due parole.
+    """
+    t = unicodedata.normalize("NFKD", (frase or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", t)).strip()
+
+
+def leggi_eccezioni(percorso=None):
+    """Le due liste scritte a mano: (mai, sempre). Se il file non c'e', due liste vuote."""
+    mai, sempre = [], []
+    try:
+        with open(percorso or ECCEZIONI, encoding="utf-8") as f:
+            righe = f.read().splitlines()
+    except OSError:
+        return mai, sempre
+    for riga in righe:
+        riga = riga.split("#", 1)[0].strip()
+        if not riga:
+            continue
+        if riga.startswith("+"):
+            voce = piana(riga[1:])
+            if voce:
+                sempre.append(voce)
+        else:
+            voce = piana(riga)
+            if voce:
+                mai.append(voce)
+    return mai, sempre
+
+
+def congrua(query, eccezioni=None):
+    """Se questa ricerca ci riguarda.
+
+    L'ordine conta: le eccezioni scritte a mano passano davanti alla regola, e un «mai»
+    passa davanti a un «sempre». Chi scrive il file ha sempre l'ultima parola.
+    """
+    q = piana(query)
+    if not q:
+        return False
+    mai, sempre = eccezioni if eccezioni is not None else leggi_eccezioni()
+    if any(v in q for v in mai):
+        return False
+    if any(v in q for v in sempre):
+        return True
+    return any(v in q for v in CONGRUE)
 
 
 def coppie(frase):
@@ -177,9 +253,14 @@ def gruppi(query, posizione, mancanti, coperta):
     return g
 
 
-def occasioni(righe, radice, pagine_sitemap=None):
-    """Le occasioni ordinate per punteggio. `righe` sono quelle di Search Console."""
+def occasioni(righe, radice, pagine_sitemap=None, eccezioni=None):
+    """Le occasioni ordinate per punteggio. `righe` sono quelle di Search Console.
+
+    `eccezioni` e' la coppia (mai, sempre): se non la si passa, si legge il file scritto a mano.
+    """
     cache, fuori = {}, []
+    if eccezioni is None:
+        eccezioni = leggi_eccezioni()
     for r in righe:
         chiavi = r.get("keys") or []
         if len(chiavi) < 2:
@@ -191,6 +272,8 @@ def occasioni(righe, radice, pagine_sitemap=None):
         percorso = urllib.parse.urlparse(pagina).path or "/"
         if percorso in ESCLUSE:
             continue
+        if not congrua(query, eccezioni):
+            continue                                   # ricerca che non ci riguarda
         if pagina not in cache:
             cache[pagina] = testo_pagina(pagina, radice)
         testo = cache[pagina]

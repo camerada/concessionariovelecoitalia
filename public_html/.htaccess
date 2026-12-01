@@ -40,3 +40,9 @@ RewriteRule ^(s|home|casa|prova|err|409)/?$ https://concessionariovelecoitalia.i
 
 # --- Indirizzo breve da stampare (biglietti, fogli di consegna): porta alle recensioni Google della scheda ---
 RewriteRule ^recensione/?$ https://g.page/r/CcP-5oF7kAJGEB0/review [R=302,L]
+
+# --- Indirizzo corto della pagina di conferma delle proposte (email dell'agente) ---
+# Riscrittura interna, non un redirect: /ok/<gettone> serve /approva/index.php?g=<gettone>
+# e l'indirizzo nella barra resta /ok/<gettone>. Serve perche' Gmail, davanti a un link con
+# una query lunga, ci mette davanti la sua pagina «Redirect Notice» invece di aprirlo.
+RewriteRule ^ok/([a-f0-9]{8,64})/?$ /approva/index.php?g=$1 [L,QSA]

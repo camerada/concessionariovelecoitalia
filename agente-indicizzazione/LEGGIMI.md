@@ -1,7 +1,7 @@
 # Agente di indicizzazione — concessionariovelecoitalia.it
 
 Guarda come Google e Bing vedono il sito, prepara proposte di modifica sulle parole chiave, le
-manda per email con un pulsante «sì» e uno «no», e **solo sul sì** le esegue: applica il testo
+manda per email con un pulsante, e **solo sul sì** le esegue: applica il testo
 approvato, pubblica, fa il commit, avvisa i motori. **Non decide niente**: decide Maurizio, una
 proposta per volta.
 
@@ -16,19 +16,44 @@ tutti e due i ritmi escono subito senza toccare niente e lo scrivono nel resocon
 
 1. **Lunedì** il controllo settimanale cerca le occasioni: le ricerche degli ultimi 28 giorni
    che il sito non intercetta, soprattutto quelle per cui una pagina compare ma che **non
-   nomina mai**. Al massimo tre proposte, una per pagina.
+   nomina mai**. Al massimo tre proposte, una per pagina. Guarda solo le ricerche **congrue**
+   (vedi sotto): «scooter elettrico» secco porta chi cerca un due ruote, e non è il nostro.
 2. Per ognuna, la sessione scrive la frase (con le parole del sito e la voce di Valentina) e
    `proposte.py` controlla che sia ammissibile: niente prezzi, niente dati tecnici, niente
    pagine legali, e il punto d'inserimento deve esistere una volta sola.
 3. L'email arriva con, per ogni proposta, cosa fa, i numeri della ricerca, la frase che si
-   leggerà sulla pagina, il codice esatto, e due pulsanti.
-4. Il pulsante apre `/approva/`, che **rimostra** la proposta e chiede un'ultima conferma: un
-   clic solo non basta, perché i programmi di posta aprono i link da soli.
+   leggerà sulla pagina, il codice esatto, e un pulsante «Guarda e decidi».
+4. Il pulsante apre `/ok/<gettone>` — che il `.htaccess` serve con `/approva/index.php` senza
+   redirect — e quella pagina **rimostra** la proposta e offre i due pulsanti, sì e no: un clic
+   dall'email non decide niente, perché i programmi di posta aprono i link da soli.
+   L'indirizzo è corto e senza parametri di proposito: davanti a un link con una query lunga,
+   Gmail ci mette davanti la sua pagina «Redirect Notice» invece di aprirlo (1/12/2026).
 5. **La mattina dopo** il controllo giornaliero legge le risposte, applica quelle approvate,
    carica i file, fa il commit e manda IndexNow.
 
 Il gettone vale una volta sola e scade in 7 giorni. Nel repository non c'è mai il gettone in
 chiaro, solo il suo sha256.
+
+## Quali ricerche conta e quali butta via
+
+Non tutte le ricerche che portano impressioni sono nostre. Maurizio, l'1/12/2026: «tutte le
+ricerche che non sono congrue vanno eliminate. Certo, scooter elettrico non è il nostro
+target.» Quindi `occasioni.py` tiene una ricerca solo se nomina qualcosa di nostro: la marca o
+un modello (veleco, faster, sharpy, zt15…), chi ne ha bisogno (anziani, disabili, mobilità
+ridotta, invalidità, legge 104, IVA al 4%…), o una categoria che un due ruote non è (mobility
+scooter, 3 o 4 ruote, quadriciclo, coperto, con tetto).
+
+Sui 28 giorni dell'1/12/2026: dentro 150 ricerche (2.202 impressioni, **tutti e 14 i clic**),
+fuori 103 (374 impressioni, **zero clic**). Le più grosse buttate via: «scooter elettrico»
+(124 impressioni), «motorino elettrico» (21), «scooter elettrici genova» (16).
+
+Per correggere la regola caso per caso c'è `agente-indicizzazione/ricerche-escluse.txt`:
+una riga con la frase la butta fuori per sempre, una riga che comincia con `+` la tira dentro
+anche se la regola non la riconoscerebbe. Un «mai» vince sempre su un «+».
+
+Due scelte fatte da Claude, da ribaltare lì se non piacciono: **«scooter senza patente» resta
+fuori** (da solo prende anche chi cerca un cinquantino, anche se abbiamo una pagina sul tema) e
+**«coperto»/«con tetto» restano dentro** (ci abbiamo scritto un articolo apposta).
 
 ## I freni
 

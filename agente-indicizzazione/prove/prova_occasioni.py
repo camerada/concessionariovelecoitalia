@@ -105,6 +105,57 @@ class ProveTestoPagina(unittest.TestCase):
             self.assertIsNone(O.testo_pagina(SITO + "/../../etc/passwd", radice))
 
 
+class RicercheCongrue(unittest.TestCase):
+    """La regola sulle ricerche, provata sulle ricerche vere dell'1/12/2026."""
+
+    VUOTE = ([], [])
+
+    def prova_le_nostre_passano(self):
+        for q in ("veleco rivenditori", "veleco zt15 ricambi", "scooter faster",
+                  "mobility scooter", "scooter per la mobilità", "scooter per mobilità ridotta",
+                  "scooter elettrico per anziani codice della strada",
+                  "agevolazioni scooter elettrico disabili", "negozio scooter per anziani",
+                  "scooter 3 ruote per anziani", "scooter handicap", "scooter elettrico coperto",
+                  "scooter elettrico per disabili asl", "moto per disabili"):
+            self.assertTrue(O.congrua(q, self.VUOTE), q)
+
+    def prova_i_due_ruote_restano_fuori(self):
+        for q in ("scooter elettrico", "scooter elettrici", "motorino elettrico",
+                  "motorini elettrici", "moto elettrica", "moto elettriche",
+                  "scooter elettrici genova", "scooter elettrico genova",
+                  "motorino elettrico senza patente"):
+            self.assertFalse(O.congrua(q, self.VUOTE), q)
+
+    def prova_accenti_e_maiuscole_non_contano(self):
+        self.assertTrue(O.congrua("Scooter per la MOBILITÀ", self.VUOTE))
+        self.assertTrue(O.congrua("mobilita ridotta", self.VUOTE))
+
+    def prova_query_vuota_non_e_congrua(self):
+        for q in ("", "   ", "???", None):
+            self.assertFalse(O.congrua(q, self.VUOTE), repr(q))
+
+    def prova_un_mai_batte_un_sempre(self):
+        self.assertFalse(O.congrua("veleco rivenditori", (["veleco"], ["veleco"])))
+
+    def prova_il_file_delle_eccezioni(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "e.txt")
+            with open(f, "w", encoding="utf-8") as g:
+                g.write("# commento\n\n  scooter da corsa  \n+scooter senza patente\n"
+                        "veleco usato # anche in coda\n")
+            mai, sempre = O.leggi_eccezioni(f)
+            self.assertEqual(mai, ["scooter da corsa", "veleco usato"])
+            self.assertEqual(sempre, ["scooter senza patente"])
+
+    def prova_file_che_non_esiste_non_fa_danni(self):
+        self.assertEqual(O.leggi_eccezioni("/non/esiste/mai.txt"), ([], []))
+
+    def prova_il_file_del_repository_si_legge(self):
+        mai, sempre = O.leggi_eccezioni()
+        self.assertIsInstance(mai, list)
+        self.assertIsInstance(sempre, list)
+
+
 class ProveOccasioni(unittest.TestCase):
 
     def setUp(self):
@@ -124,19 +175,39 @@ class ProveOccasioni(unittest.TestCase):
 
     def prova_sotto_soglia_scartata(self):
         # 2 impressioni: sotto le 3 della soglia del progetto
-        self.assertEqual(O.occasioni([riga("negozio scooter", "/", 2)], self.radice), [])
+        self.assertEqual(O.occasioni([riga("negozio scooter anziani", "/", 2)], self.radice), [])
 
     def prova_query_di_sole_parole_vuote_scartata(self):
-        self.assertEqual(O.occasioni([riga("come si fa", "/", 50)], self.radice), [])
+        # forzata congrua a mano, altrimenti la fermerebbe il filtro delle ricerche:
+        # cosi' la prova guarda davvero il freno delle parole vuote
+        self.assertEqual(O.occasioni([riga("come si fa", "/", 50)], self.radice,
+                                     eccezioni=([], ["come si fa"])), [])
+
+    def prova_ricerca_non_congrua_scartata(self):
+        """«scooter elettrico» secco porta chi cerca un due ruote: non e' il nostro."""
+        self.assertEqual(O.occasioni([riga("scooter elettrico", "/", 900, posizione=4.0)],
+                                     self.radice), [])
+
+    def prova_le_eccezioni_a_mano_passano_davanti_alla_regola(self):
+        righe = [riga("scooter elettrico", "/", 50, posizione=8.0),
+                 riga("scooter per anziani", "/", 50, posizione=8.0)]
+        # un «+» tira dentro quella che la regola scarterebbe
+        dentro = [v["query"] for v in O.occasioni(righe, self.radice,
+                                                  eccezioni=([], ["scooter elettrico"]))]
+        self.assertIn("scooter elettrico", dentro)
+        # un «mai» butta fuori quella che la regola terrebbe
+        dentro = [v["query"] for v in O.occasioni(righe, self.radice,
+                                                  eccezioni=(["per anziani"], []))]
+        self.assertEqual(dentro, [])
 
     def prova_pagina_legale_mai_proposta(self):
-        self.assertEqual(O.occasioni([riga("recesso consegna", "/condizioni-vendita/", 90)],
+        self.assertEqual(O.occasioni([riga("consegna scooter anziani", "/condizioni-vendita/", 90)],
                                      self.radice), [])
 
     def prova_posizione_migliore_vale_piu_a_pari_impressioni(self):
-        o = O.occasioni([riga("negozio scooter", "/", 90, posizione=48.0),
-                         riga("motorino elettrico", "/", 90, posizione=6.0)], self.radice)
-        self.assertEqual(o[0]["query"], "motorino elettrico")
+        o = O.occasioni([riga("negozio scooter anziani", "/", 90, posizione=48.0),
+                         riga("motorino per anziani", "/", 90, posizione=6.0)], self.radice)
+        self.assertEqual(o[0]["query"], "motorino per anziani")
 
     def prova_parole_non_nominate_alzano_il_punteggio(self):
         # stessa posizione e stesse impressioni: vince quella che la pagina non nomina
@@ -146,20 +217,20 @@ class ProveOccasioni(unittest.TestCase):
         self.assertEqual(o[0]["gruppo"] and "non-nominata" in o[0]["gruppo"], True)
 
     def prova_gruppo_quasi_prima_pagina(self):
-        o = O.occasioni([riga("motorino elettrico", "/", 20, posizione=9.0)], self.radice)
+        o = O.occasioni([riga("motorino per anziani", "/", 20, posizione=9.0)], self.radice)
         self.assertIn("quasi-prima-pagina", o[0]["gruppo"])
 
     def prova_gruppo_domanda(self):
-        o = O.occasioni([riga("quanto dura la batteria del motorino", "/", 20)], self.radice)
+        o = O.occasioni([riga("quanto dura la batteria di uno scooter per anziani", "/", 20)], self.radice)
         self.assertIn("domanda", o[0]["gruppo"])
 
     def prova_pagina_senza_file_locale_non_fa_cadere_tutto(self):
-        o = O.occasioni([riga("motorino elettrico", "/sparita/", 20),
+        o = O.occasioni([riga("motorino per anziani", "/sparita/", 20),
                          riga("motorino anziani", "/", 20)], self.radice)
         self.assertEqual([v["query"] for v in o], ["motorino anziani"])
 
     def prova_voce_completa(self):
-        o = O.occasioni([riga("motorino elettrico", "/", 21, clic=1, posizione=2.5)], self.radice)[0]
+        o = O.occasioni([riga("motorino anziani", "/", 21, clic=1, posizione=2.5)], self.radice)[0]
         for campo in ("query", "pagina", "impressioni", "clic", "posizione",
                       "gruppo", "mancanti", "punteggio"):
             self.assertIn(campo, o)

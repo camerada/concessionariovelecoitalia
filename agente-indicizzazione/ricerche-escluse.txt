@@ -1,0 +1,19 @@
+# Le eccezioni alla regola delle ricerche congrue. Le scrive una persona, a mano.
+#
+# La regola sta in occasioni.py (lista CONGRUE): una ricerca si lavora solo se nomina
+# qualcosa di nostro — la marca o un modello (veleco, faster, sharpy, zt15...), la persona a
+# cui serve il mezzo (anziani, disabili, invalidita, mobilita ridotta, carrozzina, asl,
+# agevolazioni...) o una categoria che un due ruote non e' mai (mobility scooter, scooter
+# per la mobilita, 3 e 4 ruote, coperto, con tetto).
+#
+# Qui si corregge la regola nei due versi, una riga per voce:
+#
+#   scooter da corsa      una ricerca (o un pezzo di ricerca) da NON lavorare mai,
+#                         anche se la regola la direbbe congrua
+#   +scooter senza patente   il contrario: da lavorare, anche se la regola la scarterebbe
+#
+# Il confronto non guarda accenti ne' maiuscole, e basta che la voce compaia dentro la
+# ricerca: «motorino» prende anche «motorino elettrico senza patente».
+# Un «mai» batte sempre un «+».
+#
+# Per ora nessuna eccezione: la regola da sola si comporta bene sui dati veri dell'1/12/2026.
