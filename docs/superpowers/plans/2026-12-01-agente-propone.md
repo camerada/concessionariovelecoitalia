@@ -248,7 +248,7 @@ modifica è una sostituzione del solo tag, con lo stesso controllo. Nessuna scri
   - `email_proposte(proposte: list[dict], gettoni: dict) -> tuple[str, str]` — oggetto e corpo HTML.
   - `oggetto_proposte(proposte) -> str`.
 
-- [ ] **Step 1: Prove che falliscono**
+- [x] **Step 1: Prove che falliscono**
 
 Il corpo contiene, per ogni proposta: la ricerca e i suoi numeri, la pagina, cosa fa la modifica in
 una riga, il testo esatto fra prima e dopo, un pulsante «sì» e uno «no» con i due indirizzi
@@ -257,7 +257,7 @@ un'email vuota ma un «niente da proporre questa settimana». Il testo delle pro
 scappato in HTML (una proposta che contiene `<` non rompe l'email). Ogni pagina toccata ha la sua
 riga con il link pronto per «Richiedi indicizzazione» su Search Console.
 
-- [ ] **Step 2: Scrivere `posta.py`**
+- [x] **Step 2: Scrivere `posta.py`**
 
 HTML sobrio e a prova di programma di posta: tabelle, stili in linea, nessuna immagine. I due
 pulsanti sono due `<a>` con sfondo e padding, verde per il sì e grigio per il no, abbastanza
@@ -266,7 +266,7 @@ modifica, nel criterio di Maurizio: «basta che mi spieghi cosa fa e se ritengo 
 fondo, le voci «Richiedi indicizzazione» con il link a Search Console, una per pagina, perché quel
 clic dal cloud non si può fare.
 
-- [ ] **Step 3: Far passare le prove**
+- [x] **Step 3: Far passare le prove**
 
 ---
 
