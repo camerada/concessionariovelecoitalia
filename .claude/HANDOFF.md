@@ -2,6 +2,30 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte (10) – Fatto tutto: attività aggiornata e ramo unito in main
+
+Maurizio ha detto di procedere, e le due cose che mancavano sono fatte.
+
+- **Attività settimanale** `trig_019Uezqws1JGS5zwAm1oqM1F`: testo nuovo applicato (quello di
+  `agente-indicizzazione/prompt-settimanale.md`). Una email sola, e il **controllo gira per
+  primo** perché è lui a scrivere nello storico il resoconto che va in cima. Prossimo giro
+  lunedì 7/12 alle 7:20.
+- **Ramo unito in `main`** in avanti veloce: `main` è a `849b6bd`, identico a
+  `claude/tender-hypatia-yqjfx0`. Verificato che su `main` ci siano `blocco_resoconto`,
+  `oggetto_email`, `email_settimanale(…, esito)`, `ultimo_controllo_di_oggi` e `solo_email`.
+  200 prove verdi.
+
+**Perché contava l'ordine:** con il testo vecchio le proposte venivano prima del controllo, e il
+codice nuovo prende il resoconto dallo storico del giorno. Unire `main` e lasciare il testo
+vecchio avrebbe mandato due email, e la prima avrebbe dichiarato il controllo fallito mentre
+riusciva benissimo poco dopo.
+
+**Resta aperto, da decidere:** le due cose tolte dall'email per via del «niente altro» (i link
+«Richiedi indicizzazione» di Search Console, il commento a mano in coda al resoconto), e
+«mobility scooter» — 153 impressioni, posizione 9,1, zero clic su
+`/guida/mobility-scooter-cosa-sono/` — che l'agente non può aggiustare da sé perché il titolo è
+ripetuto in quattro o cinque posti: va fatto a mano.
+
 ## 01/12/2026, notte (9) – Compattazione. L'anteprima è pronta da far vedere
 
 Sessione compattata oltre i 300.000 token. Lo stato non è cambiato da (8): il codice dell'email
