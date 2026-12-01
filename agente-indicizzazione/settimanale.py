@@ -12,6 +12,10 @@ Uso:  python3 -I agente-indicizzazione/settimanale.py
 import datetime, json, os, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comune as C
+import esecuzione as E
+import occasioni as O
+import posta as M
+import proposte as P
 
 AMBITO = "https://www.googleapis.com/auth/webmasters"
 BASE = "https://searchconsole.googleapis.com/webmasters/v3/sites/%s" % urllib.parse.quote(C.GSC, safe="")
@@ -77,7 +81,68 @@ def totali(tok, inizio, fine):
             "ctr": round((r.get("ctr", 0) or 0) * 100, 2), "posizione": round(r.get("position", 0) or 0, 1)}, None
 
 
+RADICE_SITO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "public_html")
+
+
+def mostra_occasioni():
+    """`--occasioni`: le occasioni che si possono proporre oggi, da dare in pasto alla sessione.
+
+    La sessione legge la pagina indicata, scrive la frase con le parole del sito e la voce di
+    Valentina, e la ripassa a `--proponi`: il testo lo scrive lei, i freni li tiene Python.
+    """
+    try:
+        tok = C.token(AMBITO)
+    except Exception as e:
+        print(json.dumps({"errore": "Search Console non raggiungibile: %s" % e}))
+        return 1
+    righe_gsc, note = O.raccogli(tok)
+    if note:
+        # Search Console muta non vuol dire «niente da proporre»: non si tocca niente
+        print(json.dumps({"errore": note[0], "occasioni": []}, ensure_ascii=False))
+        return 1
+    trovate = O.occasioni(righe_gsc, RADICE_SITO)
+    registro = P.leggi_registro()
+    scelte = P.da_proporre(trovate, registro, C.oggi())
+    for o in scelte:
+        f = E.file_locale(o["pagina"], RADICE_SITO)
+        o["file"] = os.path.relpath(f, os.path.dirname(RADICE_SITO)) if f else None
+    print(json.dumps({"occasioni": scelte, "quante_in_tutto": len(trovate)},
+                     ensure_ascii=False, indent=1))
+    return 0
+
+
+def proponi():
+    """`--proponi`: i candidati scritti dalla sessione diventano proposte, email e file."""
+    try:
+        candidati = json.load(sys.stdin)
+    except Exception as e:
+        print(json.dumps({"errore": "candidati illeggibili: %s" % e}))
+        return 1
+    r = E.componi_proposte(candidati, C.oggi(), RADICE_SITO)
+    oggetto, corpo = M.email_proposte(r["proposte"], r["gettoni"])
+    print(json.dumps({"oggetto": oggetto, "corpo": corpo,
+                      "da_caricare": r["da_caricare"], "note": r["note"],
+                      "proposte": [p["ident"] for p in r["proposte"]]},
+                     ensure_ascii=False, indent=1))
+    return 0
+
+
 def main():
+    if "--occasioni" in sys.argv:
+        return mostra_occasioni()
+    if "--proponi" in sys.argv:
+        return proponi()
+
+    if C.fermo():
+        print(json.dumps({"data": C.oggi(), "tipo": "settimanale", "fermo": True,
+                          "problemi": [], "note": [], "righe": [
+                              "FERMO: c'e' il file agente-indicizzazione/stato/ferma%s. "
+                              "Non ho toccato niente."
+                              % ((" (" + C.motivo_fermo() + ")") if C.motivo_fermo() else "")]},
+                         ensure_ascii=False, indent=1))
+        return 0
+
     problemi, note, righe = [], [], []
     try:
         tok = C.token(AMBITO)

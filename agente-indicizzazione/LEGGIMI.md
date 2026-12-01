@@ -1,9 +1,54 @@
 # Agente di indicizzazione — concessionariovelecoitalia.it
 
-Guarda come Google e Bing vedono il sito, e avvisa per email. **Non tocca mai il sito**:
-segnala e propone la correzione, applicarla è una decisione di Maurizio.
+Guarda come Google e Bing vedono il sito, prepara proposte di modifica sulle parole chiave, le
+manda per email con un pulsante «sì» e uno «no», e **solo sul sì** le esegue: applica il testo
+approvato, pubblica, fa il commit, avvisa i motori. **Non decide niente**: decide Maurizio, una
+proposta per volta.
 
-Creato il 30/11/2026.
+Creato il 30/11/2026 come agente di sola lettura; dall'1/12/2026 propone ed esegue sul sì.
+
+## Come fermarlo
+
+Un file `agente-indicizzazione/stato/ferma` nel repository, con dentro il motivo se si vuole:
+tutti e due i ritmi escono subito senza toccare niente e lo scrivono nel resoconto.
+
+## Il giro delle proposte
+
+1. **Lunedì** il controllo settimanale cerca le occasioni: le ricerche degli ultimi 28 giorni
+   che il sito non intercetta, soprattutto quelle per cui una pagina compare ma che **non
+   nomina mai**. Al massimo tre proposte, una per pagina.
+2. Per ognuna, la sessione scrive la frase (con le parole del sito e la voce di Valentina) e
+   `proposte.py` controlla che sia ammissibile: niente prezzi, niente dati tecnici, niente
+   pagine legali, e il punto d'inserimento deve esistere una volta sola.
+3. L'email arriva con, per ogni proposta, cosa fa, i numeri della ricerca, la frase che si
+   leggerà sulla pagina, il codice esatto, e due pulsanti.
+4. Il pulsante apre `/approva/`, che **rimostra** la proposta e chiede un'ultima conferma: un
+   clic solo non basta, perché i programmi di posta aprono i link da soli.
+5. **La mattina dopo** il controllo giornaliero legge le risposte, applica quelle approvate,
+   carica i file, fa il commit e manda IndexNow.
+
+Il gettone vale una volta sola e scade in 7 giorni. Nel repository non c'è mai il gettone in
+chiaro, solo il suo sha256.
+
+## I freni
+
+| Freno | Il guasto che impedisce |
+|---|---|
+| Si applica il testo **scritto nella proposta**, byte per byte | che online finisca qualcosa di diverso da quello che Maurizio ha letto |
+| Il sì è legato all'impronta della proposta | che un sì valga per un testo diverso |
+| Prima di applicare, la pagina dev'essere ancora quella della proposta | che si sovrascriva una modifica fatta a mano |
+| Controllo delle perdite: titolo, h1, link, immagini, dati strutturati, canonical, max 15% delle parole, nessun noindex nuovo | che un'aggiunta mal fatta faccia sparire la pagina |
+| Nessun numero con un'unità o una valuta, mai, nemmeno se è già sulla pagina | che l'agente scriva su prezzi e dati tecnici |
+| Gettone usa-e-getta, 7 giorni, risposte fuori da `public_html` | che un link finito in giro applichi qualcosa |
+| Il file `stato/ferma` | che non ci sia modo di fermarlo in fretta |
+| Il guardiano: se un ritmo non gira, il resoconto lo dice in cima | che resti rotto in silenzio |
+
+## Perché la sessione fa una parte del lavoro
+
+Da Python non si raggiungono né Hostinger né Gmail: il connettore è uno strumento della
+sessione, non un'API con una chiave nell'ambiente. Quindi gli script **preparano** (ecco i file
+da caricare, ecco l'email da mandare) e **registrano** l'esito, e la sessione dell'attività
+pianificata fa il caricamento, l'email e il git. È la stessa divisione di prima.
 
 ## Quando gira
 
@@ -52,12 +97,34 @@ ricerca e come andava nei controlli precedenti.
 
     python3 -I -c "import json;[print(json.loads(r)['data'], json.loads(r)['tipo'], len(json.loads(r)['problemi']),'problemi') for r in open('agente-indicizzazione/stato/storico.jsonl')]"
 
+`stato/proposte.jsonl` — una riga per proposta, e una riga nuova ogni volta che cambia stato
+(`proposta`, `approvata`, `applicata`, `scartata`, `scaduta`): vale l'ultima. Una proposta
+scartata non si ripropone **mai più**, e una pagina applicata non si ritocca per 28 giorni.
+
 Gli altri file di `stato/` servono all'agente e non si modificano a mano:
 `sitemap-precedente.json` (il confronto di ieri), `indexnow-inviati.json` (per non
-risegnalare due volte la stessa pagina), `indexnow.json` (la chiave).
+risegnalare due volte la stessa pagina), `indexnow.json` (la chiave), `esiti-letti.json`
+(i segnali di `approva/esiti/` già letti, per non rileggerli).
+
+## Le prove
+
+    python3 -I agente-indicizzazione/prove/tutte.py            # tutte
+    python3 -I agente-indicizzazione/prove/tutte.py prova_posta
+
+I metodi si chiamano `prova_*`: `python3 -m unittest discover` non ne raccoglie nessuno e le
+prove risulterebbero verdi senza essere mai girate. Quelle di `/approva/` eseguono il PHP
+davvero, a riga di comando; se `php` non c'è si saltano.
 
 ## A mano
 
+    # le proposte
+    python3 -I agente-indicizzazione/settimanale.py --occasioni     # cosa si potrebbe proporre
+    python3 -I agente-indicizzazione/settimanale.py --proponi < candidati.json
+    # l'esecuzione, con gli esiti letti da approva/esiti/ con il connettore Hostinger
+    python3 -I agente-indicizzazione/giornaliero.py --esegui < esiti.json
+    python3 -I agente-indicizzazione/giornaliero.py --confermato <ident> ...
+
+    # i controlli di sempre
     python3 -I agente-indicizzazione/giornaliero.py   | python3 -I agente-indicizzazione/resoconto.py
     python3 -I agente-indicizzazione/settimanale.py   | python3 -I agente-indicizzazione/resoconto.py
     python3 -I agente-indicizzazione/resoconto.py --ultimo           # l'ultimo controllo fatto
