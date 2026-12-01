@@ -57,11 +57,12 @@
   {
    "id": "consegna-zero",
    "forme": [
-    "0 €"
+    "0 €",
+    "0 EUR"
    ],
    "normale": "0EUR",
-   "fonte": "pagina Prezzi",
-   "nota": "costo della consegna a casa in Italia continentale: sempre compresa nel prezzo"
+   "fonte": "pagina Prezzi, home (commento nei dati strutturati)",
+   "nota": "costo della consegna a casa in Italia continentale: sempre compresa nel prezzo. La forma «0 EUR» e' quella del commento accanto a shippingRate nella home."
   },
   {
    "id": "peso-piombo",
@@ -122,10 +123,11 @@
   {
    "id": "autonomia-minima",
    "forme": [
-    "45 km"
+    "45 km",
+    "45 chilometri"
    ],
    "normale": "45KM",
-   "fonte": "pagine regionali",
+   "fonte": "pagine regionali, guida/autonomia-scooter-elettrico-anziani («ma 45 chilometri non dicono niente a nessuno»)",
    "nota": "estremo basso dell'autonomia, citato da solo"
   },
   {
@@ -176,11 +178,24 @@
   {
    "id": "carica",
    "forme": [
-    "8 h"
+    "8 h",
+    "8 ore"
    ],
    "normale": "8H",
-   "fonte": "seo/specifiche-faster-manuale.md",
+   "fonte": "seo/specifiche-faster-manuale.md, pagina Prezzi (tabella: «circa 8 ore»)",
    "nota": "tempo di carica completa, circa"
+  },
+  {
+   "id": "freddo-rendimento-batteria",
+   "forme": [
+    "5 gradi"
+   ],
+   "normale": "5°",
+   "fonte": "guida/autonomia-scooter-elettrico-anziani (paragrafo del freddo, FAQ e dati strutturati)",
+   "nota": "temperatura sotto la quale la batteria rende sensibilmente meno: «Sotto i 5 gradi la batteria rende sensibilmente meno», nel paragrafo del freddo, nella FAQ e nei dati strutturati della guida sull'autonomia. Non e' una pendenza: la pendenza superabile del Faster e' 17° (30%). Per questo il contesto vuole la parola «batteria»: cosi' «la pendenza e' 5 gradi» non passa.",
+   "contesto": [
+    "batteria"
+   ]
   },
   {
    "id": "iva-agevolata",
@@ -386,10 +401,9 @@
    ],
    "normale": "10-15KM/H",
    "fonte": "guida/mobility-scooter-cosa-sono",
-   "nota": "velocita' tipica di un mobility scooter qualunque, non di un modello: la descrizione generale in guida/mobility-scooter-cosa-sono («una velocita' bassa, attorno ai 10-15 km/h»). Il Faster fa 12 km/h.",
+   "nota": "velocita' tipica di un mobility scooter qualunque, non di un modello: la descrizione generale in guida/mobility-scooter-cosa-sono («una velocita' bassa, attorno ai 10-15 km/h»). Il Faster fa 12 km/h. Il contesto non puo' essere «velocita' bassa»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Resta fuori registro la riga vera di guida/mobility-scooter-cosa-sono, perche' «mobility scooter» sta a inizio frase, fuori dalla finestra del contesto: la finestra non si allarga per una riga.",
    "contesto": [
-    "mobility scooter",
-    "velocità bassa"
+    "mobility scooter"
    ]
   },
   {
@@ -449,10 +463,10 @@
    ],
    "normale": "40KM",
    "fonte": "modelli-veleco (Jumpy), guida-scooter-elettrico-anziani (tabella di confronto e tabella «quanta autonomia ti serve»)",
-   "nota": "due cose insieme: l'autonomia del Veleco Jumpy (scheda in modelli-veleco e riga della tabella di confronto) e l'esempio «20 km di giro -> Almeno 40 km» della tabella «quanta autonomia ti serve» nella guida, che non e' il dato di nessun mezzo. Il Faster fa 45-60 km.",
+   "nota": "due cose insieme: l'autonomia del Veleco Jumpy (scheda in modelli-veleco e riga della tabella di confronto) e l'esempio «20 km di giro -> Almeno 40 km» della tabella «quanta autonomia ti serve» nella guida, che non e' il dato di nessun mezzo. Il Faster fa 45-60 km. Il contesto non puo' essere «Almeno»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Al suo posto il nome del modello e l'elenco della terza riga della tabella.",
    "contesto": [
     "Jumpy",
-    "Almeno"
+    "la passeggiata lunga sul mare"
    ]
   },
   {
@@ -486,9 +500,10 @@
    ],
    "normale": "10KM",
    "fonte": "guida-scooter-elettrico-anziani (tabella «quanta autonomia ti serve»)",
-   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: «5 km (il mercato, la farmacia, il bar) -> Almeno 10 km» e la prima colonna della riga dopo. Non e' il dato di nessun mezzo.",
+   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: «5 km (il mercato, la farmacia, il bar) -> Almeno 10 km» e la prima colonna della riga dopo. Non e' il dato di nessun mezzo. Il contesto non puo' essere «Almeno»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Al suo posto gli elenchi delle due righe della tabella, ognuno dei quali sul sito compare una volta sola.",
    "contesto": [
-    "Almeno"
+    "il centro del paese",
+    "il mercato, la farmacia, il bar"
    ]
   },
   {
@@ -498,9 +513,10 @@
    ],
    "normale": "20KM",
    "fonte": "guida-scooter-elettrico-anziani (tabella «quanta autonomia ti serve»)",
-   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: «10 km (il centro del paese, un parente) -> Almeno 20 km» e la prima colonna della riga dopo. Non e' il dato di nessun mezzo.",
+   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: «10 km (il centro del paese, un parente) -> Almeno 20 km» e la prima colonna della riga dopo. Non e' il dato di nessun mezzo. Il contesto non puo' essere «Almeno»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Al suo posto gli elenchi delle due righe della tabella, ognuno dei quali sul sito compare una volta sola.",
    "contesto": [
-    "Almeno"
+    "la passeggiata lunga sul mare",
+    "il centro del paese"
    ]
   },
   {
@@ -510,9 +526,9 @@
    ],
    "normale": "5KM",
    "fonte": "guida-scooter-elettrico-anziani (tabella «quanta autonomia ti serve»)",
-   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: la prima colonna della prima riga, «5 km (il mercato, la farmacia, il bar)». Non e' il dato di nessun mezzo.",
+   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: la prima colonna della prima riga, «5 km (il mercato, la farmacia, il bar)». Non e' il dato di nessun mezzo. Il contesto non puo' essere «Almeno»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Al suo posto l'elenco della prima colonna, che sul sito compare una volta sola.",
    "contesto": [
-    "Almeno"
+    "il mercato, la farmacia, il bar"
    ]
   },
   {
@@ -582,10 +598,9 @@
    ],
    "normale": "200KG",
    "fonte": "modelli-veleco (Sharpy), guida-scooter-elettrico-anziani (tabella di confronto, tabella «quale modello per te»), guida/mobility-scooter-cosa-sono",
-   "nota": "portata massima del Veleco Sharpy, la piu' alta della gamma: scheda in modelli-veleco («la portata piu' alta: fino a 200 kg»), due tabelle della guida e elenco dei quattro ruote in guida/mobility-scooter-cosa-sono. La portata del Faster e' 160 kg.",
+   "nota": "portata massima del Veleco Sharpy, la piu' alta della gamma: scheda in modelli-veleco («la portata piu' alta: fino a 200 kg»), due tabelle della guida e elenco dei quattro ruote in guida/mobility-scooter-cosa-sono. La portata del Faster e' 160 kg. Il contesto non puo' essere «portata piu' alta»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Resta fuori registro la riga di modelli-veleco che dice «la portata piu' alta: fino a 200 kg» senza nominare lo Sharpy sulla stessa riga.",
    "contesto": [
-    "Sharpy",
-    "portata più alta"
+    "Sharpy"
    ]
   },
   {
@@ -595,10 +610,9 @@
    ],
    "normale": "51KG",
    "fonte": "modelli-veleco (ZT16), guida-scooter-elettrico-anziani (FAQ, consigli, tabelle), guida/mobility-scooter-cosa-sono",
-   "nota": "peso del Veleco ZT16, il piu' leggero della gamma: scheda in modelli-veleco, FAQ (anche nei dati strutturati), paragrafo dei consigli e due tabelle della guida, elenco dei tre ruote in guida/mobility-scooter-cosa-sono. Il Faster pesa 116 kg a piombo e 100 kg a litio.",
+   "nota": "peso del Veleco ZT16, il piu' leggero della gamma: scheda in modelli-veleco, FAQ (anche nei dati strutturati), paragrafo dei consigli e due tabelle della guida, elenco dei tre ruote in guida/mobility-scooter-cosa-sono. Il Faster pesa 116 kg a piombo e 100 kg a litio. Il contesto non puo' essere «piu' leggero»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Resta fuori registro la riga di modelli-veleco che dice «Il piu' leggero, 51 kg» senza nominare lo ZT16 sulla stessa riga.",
    "contesto": [
-    "ZT16",
-    "più leggero"
+    "ZT16"
    ]
   },
   {
@@ -620,9 +634,9 @@
    ],
    "normale": "16KG",
    "fonte": "guida/autonomia-scooter-elettrico-anziani",
-   "nota": "differenza di peso fra il Faster Litio e il Faster Piombo Gel (116 - 100), in guida/autonomia-scooter-elettrico-anziani: «il mezzo pesa 16 kg in meno: 100 invece di 116». Non e' il peso di nessun mezzo.",
+   "nota": "differenza di peso fra il Faster Litio e il Faster Piombo Gel (116 - 100), in guida/autonomia-scooter-elettrico-anziani: «il mezzo pesa 16 kg in meno: 100 invece di 116». Non e' il peso di nessun mezzo. Il contesto non puo' essere «in meno»: e' prosa comune, e con quella parola accanto una frase falsa sul Faster passava. Al suo posto la frase intera della guida, che compare una volta sola.",
    "contesto": [
-    "in meno"
+    "in meno: 100 invece di 116"
    ]
   }
  ],
@@ -677,16 +691,35 @@
  "unita": [
   "€",
   "euro",
+  "EUR",
   "$",
   "%",
+  "percento",
+  "per cento",
   "kg",
+  "chilo",
+  "chili",
+  "chilogrammo",
+  "chilogrammi",
+  "quintale",
+  "quintali",
   "km/h",
+  "chilometri orari",
+  "chilometro orario",
   "km",
+  "chilometro",
+  "chilometri",
   "W",
+  "watt",
   "V",
+  "volt",
   "Ah",
   "h",
+  "ora",
+  "ore",
   "°",
+  "grado",
+  "gradi",
   "anni",
   "mesi",
   "giorni"
@@ -703,8 +736,15 @@
  ],
  "campi_strutturati": [
   "price",
+  "lowPrice",
+  "highPrice",
+  "minPrice",
+  "maxPrice",
   "priceCurrency",
   "priceValidUntil",
+  "priceSpecification",
+  "unitPriceSpecification",
+  "priceRange",
   "availability",
   "shippingRate",
   "shippingDetails",

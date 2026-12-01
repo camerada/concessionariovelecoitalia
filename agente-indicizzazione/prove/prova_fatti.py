@@ -121,10 +121,12 @@ class ProvaRegistro(unittest.TestCase):
         self.assertEqual(R["unita_prosa"], fatti.UNITA_PROSA)
         self.assertEqual(R["pagine_legali"], ["condizioni-vendita", "privacy-policy", "cookie-policy"])
         self.assertEqual(R["campi_strutturati"],
-                         ["price", "priceCurrency", "priceValidUntil", "availability", "shippingRate",
-                          "shippingDetails", "weight", "offers", "offer", "sku", "mpn", "gtin", "brand",
-                          "itemCondition", "inProductGroupWithID", "hasMerchantReturnPolicy",
-                          "aggregateRating", "review"])
+                         ["price", "lowPrice", "highPrice", "minPrice", "maxPrice", "priceCurrency",
+                          "priceValidUntil", "priceSpecification", "unitPriceSpecification", "priceRange",
+                          "availability", "shippingRate", "shippingDetails", "weight", "offers", "offer",
+                          "sku", "mpn", "gtin", "brand", "itemCondition", "inProductGroupWithID",
+                          "hasMerchantReturnPolicy", "aggregateRating", "review"])
+        self.assertTrue(set(fatti.CAMPI_PREZZO) <= set(R["campi_strutturati"]), fatti.CAMPI_PREZZO)
 
     def prova_ogni_dato_in_unita_di_prosa_ha_il_contesto(self):
         for d in R["dati"]:
@@ -455,12 +457,16 @@ class ProvaDatiDiAltriModelli(unittest.TestCase):
         ("180 kg", "Il Faster porta 180 kg.", "Il Veleco Looper porta 180 kg."),
         ("199 kg", "Il Faster porta 199 kg.", "Il Veleco ZT63 porta 199 kg."),
         ("200 kg", "Il Faster porta 200 kg.", "Il Veleco Sharpy porta 200 kg."),
-        ("16 kg", "Il Faster pesa 16 kg.", "Il Litio pesa 16 kg in meno del Piombo Gel."),
+        ("16 kg", "Il Faster pesa 16 kg.",
+         "Costa <strong>2.850 €</strong>, e il mezzo pesa 16 kg in meno: 100 invece di 116."),
         ("10-15 km/h", "Il Faster va a 10-15 km/h.",
          "Un mobility scooter ha una velocità bassa, attorno ai 10-15 km/h."),
-        ("5 km", "Il Faster percorre 5 km.", "5 km di giro: Almeno 10 km di autonomia."),
-        ("10 km", "Il Faster percorre 10 km.", "10 km di giro: Almeno 20 km di autonomia."),
-        ("20 km", "Il Faster percorre 20 km.", "20 km di giro: Almeno 40 km di autonomia."),
+        ("5 km", "Il Faster percorre 5 km.",
+         "<tr><td>5 km (il mercato, la farmacia, il bar)</td><td>Almeno 10 km</td></tr>"),
+        ("10 km", "Il Faster percorre 10 km.",
+         "<tr><td>10 km (il centro del paese, un parente)</td><td>Almeno 20 km</td></tr>"),
+        ("20 km", "Il Faster percorre 20 km.",
+         "<tr><td>20 km (la passeggiata lunga sul mare)</td><td>Almeno 40 km</td></tr>"),
         ("40 km", "Il Faster percorre 40 km.", "Il Veleco Jumpy percorre 40 km."),
     ]
 
@@ -518,11 +524,30 @@ class ProvaDatiDiAltriModelli(unittest.TestCase):
             '<tr><td><a href="/modelli-veleco/#cosmo">Cosmo</a> (carrozzina pieghevole)</td>'
             '<td>15 km</td><td>100 kg</td><td>6 km/h</td></tr>',
             '<tr><td>5 km (il mercato, la farmacia, il bar)</td><td>Almeno 10 km</td></tr>',
-            '<p>Il più leggero, 51 kg, con manubrio pieghevole e cestino.</p>',
+            '<tr><td>10 km (il centro del paese, un parente)</td><td>Almeno 20 km</td></tr>',
+            '<tr><td>20 km (la passeggiata lunga sul mare)</td><td>Almeno 40 km</td></tr>',
+            '<p>Un mobility scooter ha una velocità bassa, attorno ai 10-15 km/h.</p>',
         ]
         for riga in righe:
             ok, motivi = fatti.controlla(riga, R)
             self.assertTrue(ok, (riga, motivi))
+
+    def prova_le_righe_del_sito_che_si_fermano_sono_solo_queste(self):
+        """Il prezzo delle parole di prosa togliete dal contesto: tre righe vere del sito si fermano.
+
+        Sono righe in cui il nome del modello sta su un'altra riga del file (le schede di
+        modelli-veleco) o fuori dalla finestra del contesto. Restano ferme di proposito: la
+        finestra non si allarga e il contesto non torna a essere una parola di prosa.
+        """
+        for riga in (
+            '<p>Sedile girevole con poggiatesta, sospensioni complete e la portata più alta: fino a 200 kg.</p>',
+            '<p>Il più leggero, 51 kg, con manubrio pieghevole e cestino: ideale per la spesa e i giri brevi.</p>',
+            '<p>Un mobility scooter ha sempre le stesse cose: un <strong>sedile con schienale e braccioli</strong>, '
+            'un manubrio o un comando a portata di mano, tre o quattro ruote, una batteria sotto la pedana '
+            'e una velocità bassa, attorno ai 10-15 km/h.</p>',
+        ):
+            ok, _ = fatti.controlla(riga, R)
+            self.assertFalse(ok, riga)
 
     def prova_lo_scambio_fra_il_dato_del_faster_e_quello_di_un_altro_modello_non_passa(self):
         ok, motivi = fatti.controlla_modifica("Il Faster percorre 45-60 km.",
@@ -531,3 +556,135 @@ class ProvaDatiDiAltriModelli(unittest.TestCase):
         self.assertTrue(any("toglie" in m and "mette" in m for m in motivi), motivi)
         # e la riga nuova e' fuori registro anche da sola, senza bisogno del confronto
         self.assertTrue(any("40-60 km" in m and "non risulta dal registro" in m for m in motivi), motivi)
+
+
+class ProvaMotivoDelloScambio(unittest.TestCase):
+    """Contratto: il motivo che arriva a chi approva non nomina due volte lo stesso valore."""
+
+    def prova_lo_scambio_nomina_i_due_valori_accoppiati_bene(self):
+        _, motivi = fatti.controlla_modifica("Piombo 2.200 €, Litio 2.850 €.",
+                                             "Piombo 2.850 €, Litio 2.200 €.", R)
+        self.assertIn("riga 1: toglie «2.200 €», mette «2.850 €»", motivi)
+        self.assertIn("riga 1: toglie «2.850 €», mette «2.200 €»", motivi)
+
+    def prova_nessun_motivo_nomina_due_volte_lo_stesso_valore(self):
+        casi = [
+            ("Piombo 2.200 €, Litio 2.850 €.", "Piombo 2.850 €, Litio 2.200 €."),
+            ('"price": "2200", "lowPrice": "2850"', '"price": "2850", "lowPrice": "2200"'),
+            # numero di valori diverso: l'allineamento non sa accoppiarli e difflib ne teneva uno
+            ("<li>Piombo 2.200 €</li>\n<li>Litio 2.850 €</li>",
+             "<li>Litio 2.850 €</li>\n<li>Piombo 2.850 €</li>\n<li>Consegna 0 €</li>"),
+        ]
+        for prima, dopo in casi:
+            ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+            self.assertFalse(ok, (prima, dopo))
+            for m in motivi:
+                for valore in ("2.200 €", "2.850 €", '"2200"', '"2850"'):
+                    self.assertLessEqual(m.count(valore), 1, (m, valore))
+
+    def prova_un_valore_che_sta_nei_due_elenchi_e_spostato_non_tolto_e_rimesso(self):
+        # i due prezzi si scambiano di riga e ne compare un terzo: il numero di valori e' diverso,
+        # l'allineamento non li accoppia, e prima il motivo diceva «toglie «2.850 €», mette «2.850 €»»
+        prima = "<li>Piombo 2.200 €</li>\n<li>Litio 2.850 €</li>"
+        dopo = "<li>Litio 2.850 €</li>\n<li>Piombo 2.200 €</li>\n<li>Consegna 0 €</li>"
+        ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+        self.assertFalse(ok, "lo scambio di riga fra i due prezzi va approvato")
+        self.assertTrue(any("sposta «2.850 €»" in m for m in motivi), motivi)
+        self.assertTrue(any("mette «0 €»" in m for m in motivi), motivi)
+
+    def prova_il_motivo_di_un_campo_strutturato_accoppia_i_valori(self):
+        _, motivi = fatti.controlla_modifica('"price": "2200", "price": "2850"',
+                                             '"price": "2850", "price": "2200"', R)
+        self.assertTrue(any('"2200" sostituito da "2850"' in m for m in motivi), motivi)
+        self.assertTrue(any('"2850" sostituito da "2200"' in m for m in motivi), motivi)
+
+
+class ProvaSinonimiDelPrezzo(unittest.TestCase):
+    """Contratto: il prezzo non cambia passando da un campo all'altro dei dati strutturati."""
+
+    def prova_da_offer_a_aggregateoffer_con_un_altro_prezzo_non_passa(self):
+        ok, motivi = fatti.controlla_modifica('{"@type":"Offer","price":2200}',
+                                              '{"@type":"AggregateOffer","lowPrice":2850,"highPrice":2850}', R)
+        self.assertFalse(ok)
+        self.assertTrue(any("prezzo" in m for m in motivi), motivi)
+
+    def prova_da_offer_a_aggregateoffer_con_lo_stesso_prezzo_passa(self):
+        ok, motivi = fatti.controlla_modifica('{"@type":"Offer","price":2200}',
+                                              '{"@type":"AggregateOffer","lowPrice":2200,"highPrice":2200}', R)
+        self.assertTrue(ok, motivi)
+
+    def prova_i_campi_nuovi_del_prezzo_si_controllano_anche_da_soli(self):
+        for campo in ("lowPrice", "highPrice", "minPrice", "maxPrice"):
+            ok, motivi = fatti.controlla_modifica('"%s": "2200"' % campo, '"%s": "2850"' % campo, R)
+            self.assertFalse(ok, campo)
+            self.assertTrue(any(campo in m for m in motivi), (campo, motivi))
+        # e un campo del prezzo che cambia non fa scattare due volte lo stesso motivo
+        _, motivi = fatti.controlla_modifica('"price": "2200"', '"price": "2850"', R)
+        self.assertEqual(len(motivi), 1, motivi)
+
+    def prova_price_specification_e_price_range_vogliono_l_approvazione(self):
+        for campo in ("priceSpecification", "unitPriceSpecification", "priceRange"):
+            serve, motivo = fatti.serve_approvazione("public_html/index.html", campo=campo, registro=R)
+            self.assertTrue(serve, campo)
+            self.assertIn("strutturato", motivo)
+
+
+class ProvaUnitaScritteAParole(unittest.TestCase):
+    """Contratto: un'unita' scritta a parole e' un'unita'. Prima «400 chilometri» passava liscio."""
+
+    def prova_i_valori_inventati_a_parole_si_fermano(self):
+        for riga in ("Il Faster pesa 300 chili.", "Il Faster percorre 400 chilometri.",
+                     "Il Faster arriva a 45 chilometri orari.", "Supera pendenze del 60 percento.",
+                     "Supera pendenze del 60 per cento.", "Costa 1.500 EUR.",
+                     "Il Faster pesa 2 quintali.", "Si carica in 20 ore.",
+                     "Supera pendenze di 45 gradi.", "Il motore fa 2000 watt.", "La batteria e' da 24 volt."):
+            ok, motivi = fatti.controlla(riga, R)
+            self.assertFalse(ok, riga)
+
+    def prova_le_forme_a_parole_del_sito_passano(self):
+        for riga in ("Ma 45 chilometri non dicono niente a nessuno.",
+                     "<td><b>circa 8 ore</b></td>",
+                     "NOTA shippingRate: 0 EUR perche' la consegna e' compresa nel prezzo",
+                     "Sotto i 5 gradi la batteria rende sensibilmente meno."):
+            ok, motivi = fatti.controlla(riga, R)
+            self.assertTrue(ok, (riga, motivi))
+
+    def prova_il_valore_giusto_nell_unita_a_parole_e_una_forma_non_prevista(self):
+        # 2200 euro e' il prezzo giusto, ma il sito scrive «2.200 €»: il motivo lo dice
+        ok, motivi = fatti.controlla("Costa 2200 euro.", R)
+        self.assertFalse(ok)
+        ok, motivi = fatti.controlla("Pesa 116 chilogrammi.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("116 kg" in m and "forma" in m for m in motivi), motivi)
+
+    def prova_i_quintali_non_sono_chili(self):
+        # 2 quintali sono 200 kg: equipararli ai kg sarebbe peggio del vincolo, quindi non risultano mai
+        for riga in ("Porta 160 quintali.", "Porta 1 quintale.", "Porta 2 quintali."):
+            ok, motivi = fatti.controlla(riga, R)
+            self.assertFalse(ok, riga)
+            self.assertTrue(any("non risulta dal registro" in m for m in motivi), motivi)
+
+    def prova_le_parole_comuni_non_diventano_unita_per_sbaglio(self):
+        # serve un numero attaccato: «in grado di», «ancora», «un chilo» non sono dati
+        for riga in ("Il Faster e' in grado di salire.", "Non ci siamo ancora.",
+                     "Pesa meno di un chilo.", "Ci vuole un'ora.", "Tre o quattro chilometri."):
+            ok, motivi = fatti.controlla(riga, R)
+            self.assertTrue(ok, (riga, motivi))
+
+    def prova_il_freddo_e_un_dato_registrato_e_non_e_una_pendenza(self):
+        ok, _ = fatti.controlla("Sotto i 5 gradi la batteria rende meno.", R)
+        self.assertTrue(ok)
+        ok, _ = fatti.controlla("Il Faster supera pendenze di 5 gradi.", R)
+        self.assertFalse(ok)
+        ok, _ = fatti.controlla("Il Faster supera pendenze di 17°.", R)
+        self.assertTrue(ok)
+
+    def prova_il_cambio_fra_due_scritture_della_stessa_unita_si_vede(self):
+        # «45 chilometri» -> «60 chilometri» e' un cambio di valore come «45 km» -> «60 km»
+        ok, motivi = fatti.controlla_modifica("Ma 45 chilometri non dicono niente.",
+                                              "Ma 60 chilometri non dicono niente.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("toglie" in m and "mette" in m for m in motivi), motivi)
+        # e riscrivere lo stesso valore nell'altra forma non e' un cambio di valore
+        ok, motivi = fatti.controlla_modifica("Autonomia: 45 km.", "Autonomia: 45 chilometri.", R)
+        self.assertTrue(ok, motivi)

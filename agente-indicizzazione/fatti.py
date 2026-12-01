@@ -10,8 +10,9 @@ esatta in cui compare sulle pagine. Prima di scrivere una riga, l'agente passa i
 - `serve_approvazione` guarda invece cosa si tocca (pagine legali, dati strutturati,
   pagine nuove, campi omessi di proposito), prima ancora dei valori.
 
-Un numero e' un dato solo se porta una unita' della whitelist del registro (`€`, `kg`, `%`...):
-"3 ruote", "10 domande", il CAP e il telefono non fermano niente.
+Un numero e' un dato solo se porta una unita' della whitelist del registro (`€`, `kg`, `%`...),
+in simboli o scritta a parole ("45 chilometri", "circa 8 ore"): "3 ruote", "10 domande", il CAP e il
+telefono non fermano niente.
 Un dato che appartiene a un altro modello o a un esempio porta nel registro il campo `contesto`
 e vale solo accanto alle parole che lo identificano: "40-60 km" e' l'autonomia del Cristal e dello
 ZT63 e si ferma se la riga parla del Faster, che fa 45-60 km.
@@ -25,8 +26,25 @@ REGISTRO = os.path.join(RADICE, "seo", "fatti.json")
 SITEMAP = os.path.join(RADICE, "public_html", "sitemap.xml")
 SITO = "https://concessionariovelecoitalia.it"
 
-# stesse liste di "unita" e "unita_prosa" in seo/fatti.json (una prova le tiene allineate)
-UNITA = ["€", "euro", "$", "%", "kg", "km/h", "km", "W", "V", "Ah", "h", "°", "anni", "mesi", "giorni"]
+# stesse liste di "unita" e "unita_prosa" in seo/fatti.json (una prova le tiene allineate).
+# Ci sono anche le unita' scritte a parole ("45 chilometri", "circa 8 ore", "2 chili"): il sito le usa,
+# e senza di loro l'agente poteva scrivere "400 chilometri" o "45 chilometri orari" senza fermarsi.
+UNITA = ["€", "euro", "EUR", "$", "%", "percento", "per cento",
+         "kg", "chilo", "chili", "chilogrammo", "chilogrammi", "quintale", "quintali",
+         "km/h", "chilometri orari", "chilometro orario", "km", "chilometro", "chilometri",
+         "W", "watt", "V", "volt", "Ah", "h", "ora", "ore", "°", "grado", "gradi",
+         "anni", "mesi", "giorni"]
+# Le forme che sono la stessa unita' scritta in un altro modo: cosi' "45 chilometri" e "45 km" sono lo
+# stesso dato e il motivo dice «sul sito si scrive 45 km» invece di «valore che non risulta dal registro».
+# `quintale`/`quintali` NON stanno qui di proposito: 2 quintali sono 200 kg, non 2, e una equivalenza
+# sbagliata sarebbe peggio del vincolo. Restano unita' a se', che nessun valore del registro accetta,
+# quindi un numero in quintali si ferma sempre.
+SINONIMI = {"€": "EUR", "EURO": "EUR", "EUR": "EUR",
+            "PERCENTO": "%", "PER CENTO": "%",
+            "CHILO": "KG", "CHILI": "KG", "CHILOGRAMMO": "KG", "CHILOGRAMMI": "KG",
+            "CHILOMETRO": "KM", "CHILOMETRI": "KM",
+            "CHILOMETRO ORARIO": "KM/H", "CHILOMETRI ORARI": "KM/H",
+            "WATT": "W", "VOLT": "V", "ORA": "H", "ORE": "H", "GRADO": "°", "GRADI": "°"}
 # unita' che compaiono anche in prosa ("piu' di 70 anni"): hanno in piu' le forme d'eta'
 # (ETA_PRIMA / ETA_DOPO), che lasciano passare l'eta' di una persona
 UNITA_PROSA = ["anni", "mesi", "giorni"]
@@ -107,9 +125,10 @@ def _numero(s):
 
 
 def _sigla(unita):
-    """L'unita' in forma normale: € e euro sono la stessa cosa, maiuscole equiparate."""
-    u = unita.strip()
-    return "EUR" if u.lower() in ("€", "euro") else u.upper()
+    """L'unita' in forma normale: €, euro ed EUR sono la stessa cosa, "chilometri" e' km, maiuscole
+    equiparate. Gli spazi interni si riducono a uno ("chilometri  orari")."""
+    u = re.sub(r"\s+", " ", unita.strip()).upper()
+    return SINONIMI.get(u, u)
 
 
 def _normalizza(num, unita):
@@ -259,21 +278,85 @@ def _campi_strutturati_nel_testo(testo, registro):
     return trovati
 
 
+def _breve(v):
+    """Un oggetto intero dentro il motivo non e' leggibile: si taglia."""
+    return v if len(v) <= 60 else v[:60] + "..."
+
+
+def _non_accoppiati(prima, dopo):
+    """Gli indici dei valori che l'allineamento in ordine non ritrova dall'altra parte:
+    (indici in `prima`, indici in `dopo`). Due elenchi vuoti vogliono dire che niente e' cambiato."""
+    uguali = difflib.SequenceMatcher(None, prima, dopo, autojunk=False).get_matching_blocks()
+    tenuti_p = {i + k for i, _, n in uguali for k in range(n)}
+    tenuti_d = {j + k for _, j, n in uguali for k in range(n)}
+    return ([i for i in range(len(prima)) if i not in tenuti_p],
+            [j for j in range(len(dopo)) if j not in tenuti_d])
+
+
+def _elenco(tolti, messi):
+    """Il motivo quando l'allineamento non sa accoppiare i valori: coppie (da stampare, chiave).
+
+    Un valore che sta in entrambi gli elenchi non e' «tolto e rimesso», e' spostato: senza questo
+    passaggio il motivo lo nominava due volte ("toglie «2.850 €», mette «2.850 €»") e si leggeva
+    come una non-modifica. Cosa si blocca non cambia: la decisione resta a chi chiama.
+    """
+    restano = [chiave for _, chiave in messi]
+    spostati, soli_tolti, soli_messi = [], [], []
+    for forma, chiave in tolti:
+        if chiave in restano:
+            restano.remove(chiave)
+            spostati.append(forma)
+        else:
+            soli_tolti.append(forma)
+    for forma, chiave in messi:
+        if chiave in restano:
+            restano.remove(chiave)
+            soli_messi.append(forma)
+    return ", ".join("%s %s" % (etichetta, ", ".join("«%s»" % f for f in forme))
+                     for etichetta, forme in (("sposta", spostati), ("toglie", soli_tolti),
+                                              ("mette", soli_messi)) if forme)
+
+
+def _motivo_campo(etichetta, prima, dopo):
+    """Il motivo per un campo (o una famiglia di campi) il cui valore e' stato sostituito; '' se no.
+
+    Con lo stesso numero di valori la sostituzione si vede posizione per posizione, perche' in uno
+    scambio puro difflib tiene uno dei due come «uguale» e nominerebbe l'altro due volte.
+    """
+    tolti, messi = _non_accoppiati(prima, dopo)
+    if not (tolti and messi):
+        return ""
+    if len(prima) == len(dopo):
+        return "; ".join('%s: "%s" sostituito da "%s"' % (etichetta, _breve(a), _breve(b))
+                         for a, b in zip(prima, dopo) if a != b)
+    return "%s: %s" % (etichetta, _elenco([(_breve(prima[i]), prima[i]) for i in tolti],
+                                          [(_breve(dopo[j]), dopo[j]) for j in messi]))
+
+
+# I sinonimi del prezzo nei dati strutturati: Google legge `lowPrice`/`highPrice` di un AggregateOffer
+# come legge `price` di un Offer. Vanno confrontati INSIEME: campo per campo, passare da
+# {"@type":"Offer","price":2200} a {"@type":"AggregateOffer","lowPrice":2850} non cambia nessun campo
+# (uno sparisce, l'altro appare) e il prezzo mostrato in ricerca cambiava senza approvazione.
+CAMPI_PREZZO = ("price", "lowPrice", "highPrice", "minPrice", "maxPrice")
+
+
 def _campi_strutturati_cambiati(prima, dopo, registro):
     """Motivi per i campi strutturati il cui valore e' stato sostituito da un altro."""
     p = _campi_strutturati_nel_testo(prima, registro)
     d = _campi_strutturati_nel_testo(dopo, registro)
     motivi = []
     for campo in sorted(set(p) & set(d)):
-        uguali = difflib.SequenceMatcher(None, p[campo], d[campo], autojunk=False).get_matching_blocks()
-        tenuti_p = {i + k for i, _, n in uguali for k in range(n)}
-        tenuti_d = {j + k for _, j, n in uguali for k in range(n)}
-        tolti = [v for i, v in enumerate(p[campo]) if i not in tenuti_p]
-        messi = [v for j, v in enumerate(d[campo]) if j not in tenuti_d]
-        if tolti and messi:
-            breve = lambda v: v if len(v) <= 60 else v[:60] + "..."  # un oggetto intero non e' leggibile
-            motivi.append('campo strutturato "%s": %s sostituito da %s' % (
-                campo, " e ".join('"%s"' % breve(v) for v in tolti), " e ".join('"%s"' % breve(v) for v in messi)))
+        motivo = _motivo_campo('campo strutturato "%s"' % campo, p[campo], d[campo])
+        if motivo:
+            motivi.append(motivo)
+    # poi il prezzo come famiglia, solo se nessuno dei suoi campi si e' gia' lamentato da se'
+    prezzo = [c for c in CAMPI_PREZZO if c in registro.get("campi_strutturati", [])]
+    if prezzo and not any('"%s"' % c in m for c in prezzo for m in motivi):
+        motivo = _motivo_campo("i campi del prezzo (%s)" % ", ".join(prezzo),
+                               [v for c in prezzo for v in p.get(c, [])],
+                               [v for c in prezzo for v in d.get(c, [])])
+        if motivo:
+            motivi.append(motivo)
     return motivi
 
 
@@ -288,17 +371,23 @@ def controlla_modifica(prima, dopo, registro):
     for _, _, nuove in _blocchi_cambiati(prima, dopo):
         motivi.extend(controlla("\n".join(nuove), registro)[1])
     prima_d, dopo_d = _trova(prima, registro), _trova(dopo, registro)
-    uguali = difflib.SequenceMatcher(None, [d[1] for d in prima_d], [d[1] for d in dopo_d],
-                                     autojunk=False).get_matching_blocks()
-    tenuti_p = {i + k for i, _, n in uguali for k in range(n)}
-    tenuti_d = {j + k for _, j, n in uguali for k in range(n)}
-    tolti = [d[0] for i, d in enumerate(prima_d) if i not in tenuti_p]
-    messi = [(d[0], dopo[:d[4]].count("\n") + 1) for j, d in enumerate(dopo_d) if j not in tenuti_d]
+    i_tolti, i_messi = _non_accoppiati([d[1] for d in prima_d], [d[1] for d in dopo_d])
+    tolti, messi = [prima_d[i] for i in i_tolti], [dopo_d[j] for j in i_messi]
     if tolti and messi:
-        # due elenchi, veri anche quando l'allineamento non sa accoppiare i valori; la riga e' quella
-        # del primo valore messo, nel testo ripulito (stessa lunghezza dell'originale)
-        motivi.append("riga %d: toglie %s, mette %s" % (
-            messi[0][1], ", ".join("«%s»" % f for f in tolti), ", ".join("«%s»" % f for f, _ in messi)))
+        # Con lo stesso numero di valori prima e dopo, la sostituzione si vede posizione per posizione:
+        # in uno scambio puro difflib tiene uno dei due valori come «uguale» e nomina l'altro due volte
+        # ("toglie «2.850 €», mette «2.850 €»"), che e' il motivo che legge chi approva.
+        coppie = ([(p, d) for p, d in zip(prima_d, dopo_d) if p[1] != d[1]]
+                  if len(prima_d) == len(dopo_d) else [])
+        if coppie:
+            for p, d in coppie:
+                motivi.append("riga %d: toglie «%s», mette «%s»"
+                              % (dopo[:d[4]].count("\n") + 1, p[0], d[0]))
+        else:
+            # la riga e' quella del primo valore messo, nel testo ripulito (stessa lunghezza dell'originale)
+            motivi.append("riga %d: %s" % (dopo[:messi[0][4]].count("\n") + 1,
+                                           _elenco([(d[0], d[1]) for d in tolti],
+                                                   [(d[0], d[1]) for d in messi])))
     motivi.extend(_campi_strutturati_cambiati(prima, dopo, registro))
     return (not motivi), motivi
 
