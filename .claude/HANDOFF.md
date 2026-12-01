@@ -2,6 +2,48 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, sera (4) – Prova a secco sulle pagine vere: un difetto trovato e corretto
+
+**Obiettivo.** Prima di mandare la prima email di proposte, provare a secco l'applicazione dei
+tre testi scelti sulle pagine vere, senza scrivere niente online.
+
+**Fatto**
+
+1. **Difetto vero trovato.** Due proposte su tre venivano fermate con «Il punto d'inserimento
+   compare 3 volte». Causa: su queste pagine il **titolo vive in tre posti** (`<title>`,
+   `og:title`, `twitter:title`) e la descrizione in due o tre, quindi il controllo di unicità
+   dell'ancora rifiutava sempre i due tipi (`titolo`, `meta-description`) che servono di più
+   su una pagina quasi in prima pagina. Era rotta la forma con la **frase nuda**; la forma col
+   **tag intero** `<title>…</title>` funzionava già.
+
+2. **Corretto** in `agente-indicizzazione/applica.py`: aggiunte `_zone_testata(html)` (gli
+   intervalli dell'elemento `<title>` e di ogni tag `<meta>`) e `occorrenze(html, punto)`, che
+   torna quante occorrenze in tutto e quante dentro la testata. Per `titolo` e
+   `meta-description`: se stanno **tutte** nella testata si sostituiscono tutte (perché `og:` e
+   `twitter:` devono restare uguali al titolo); se una sta nel **corpo** della pagina non si
+   sostituisce niente. Per gli altri tipi l'ancora resta unica come prima.
+   Sei prove nuove in `prove/prova_applica.py` (classe `TitoloEDescrizione`): **163 prove, tutte
+   verdi**. Nota di `LEGGIMI.md` riscritta: la prima versione diceva che il tag intero non si
+   può usare, e per il titolo non è vero.
+
+3. **Prova a secco rifatta sulle pagine vere**: titolo con frase nuda PASSA (3 posti cambiati),
+   titolo col tag intero PASSA (1 posto), paragrafo prima dell'`<h1` PASSA, descrizione della
+   guida `mobility-scooter-cosa-sono` **FERMATA** perché quella frase compare anche nel corpo
+   della pagina. Il freno nuovo si comporta come deve.
+
+4. **Commit `67e0c22`** spinto sul ramo e unito in `main`.
+
+**Da portare a Maurizio**
+- Manca un **elenco di ricerche da ignorare**: la terza occasione trovata è «scooter elettrico»
+  generico sulla home, che il 29/10 avevamo deciso di **non** inseguire («porta chi cerca un due
+  ruote»). L'agente non ha modo di saperlo.
+- Il suo via sui tre testi preparati, prima di mandare la prima email di proposte.
+
+**Punti aperti** (gli stessi di prima, più sopra): prima email di proposte da guardare a mano
+prima di lunedì 7/12; indicizzazione a mano di `/contatti/` e `/privacy-policy/`; Merchant
+Center, video di verifica in showroom e reso a 14 giorni; frase «in 3 giorni ti diciamo peso e
+misure» da confermare con Valentina.
+
 ## 01/12/2026, sera (3) – Agente armato: codice letto, prompt riscritti, primo giro vero
 
 **Obiettivo.** Chiudere l'ultimo passo: leggere il codice recuperato con occhi miei e armare
