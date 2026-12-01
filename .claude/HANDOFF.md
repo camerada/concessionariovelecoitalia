@@ -2,6 +2,53 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, dopo la seconda compattazione – Compito 1 al sesto giro, ri-revisione in corso
+
+**Obiettivo**
+Chiudere il compito 1 del piano: il registro dei fatti `seo/fatti.json` e il controllo `agente-indicizzazione/fatti.py`, l'unica barriera fra l'agente automatico e le pagine pubbliche.
+
+**Contesto**
+Dalla sezione precedente: una ri-revisione scoperta su opus dei giri 4 e 5 ha trovato quattro difetti importanti e nessun critico. Sono stati corretti in un sesto giro chirurgico (concesso da me: i giri 4 e 5 erano allargamenti d'ambito che avevo ordinato io, non tentativi falliti, quindi il tetto di cinque giri non era esaurito sui rilievi veri). **L'utente non ha scritto in questa tornata: nessuna nuova decisione sua.**
+
+**Decisioni prese (dall'utente, nelle tornate precedenti e ancora valide)**
+- **I dati tecnici non si toccano.** L'agente può aggiungere paragrafi e titoli per le parole chiave a coda lunga, ma non riscrive i numeri già confermati sulle pagine.
+- Peso del Faster = quello del manuale: 116 kg piombo, 100 kg litio.
+
+**Decisioni mie in questa tornata** (nel ledger come `Ruling:`, da correggere se non vanno)
+- **Niente vincolo sulle grandezze nel codice.** `Il Veleco Faster costa 1.880 €` passa il controllo, perché 1.880 € è un prezzo registrato (quello di Amazon). Si chiude al chiamante e non nel controllo: **il testo nuovo scritto dall'agente non contiene nessuna cifra con unità**, né tecnica né di prezzo. Un paragrafo che ha bisogno di una cifra va nell'infornata mensile con approvazione. Da portare nei dispacci dei compiti 8 e 9.
+- **L'agente non scrive dentro i blocchi delle specifiche né dentro i dati strutturati**, per nessun motivo: li tocca solo una persona.
+- Le 9 righe `<ul class="specs">` di `modelli-veleco` che si fermano **restano ferme**: il nome del mezzo sta nell'`<h3>` oltre 160 caratteri sopra, fuori da qualunque finestra ragionevole.
+
+**Stato attuale**
+- Nove commit sul ramo `claude/gifted-archimedes-hxjkb6`, **tutti pushati**, l'ultimo `480fcd7`.
+- **92 prove verdi** (`python3 -I agente-indicizzazione/prove/tutte.py`). Registro a **58 dati**, 4 affermazioni, 4 omissioni, 34 unità, 3 unità di prosa, 3 pagine legali, 25 campi strutturati.
+- Giro 6: il motivo di uno scambio ora dice per ogni posizione quale valore c'era e quale ci va (prima diceva due volte lo stesso numero, e quel testo è ciò che Maurizio legge nell'email); i contesti di cinque voci non sono più parole di prosa comune ma frasi identificanti prese dalle pagine; i campi del prezzo si confrontano come famiglia (`price` → `lowPrice` non passa più); riconosciute le unità scritte a parole (`300 chili`, `1.500 EUR`, `2 quintali`).
+- Un dato nuovo nel registro: `freddo-rendimento-batteria` (5 gradi, contesto «batteria»), vero sulle pagine Piemonte. Verificato da me.
+- Integrità verificata da me fra `e78aedf` e `480fcd7`: **nessun valore alterato**, nessuna unità tolta, nessuna prova indebolita. Le tre voci che hanno guadagnato una forma (`45 chilometri`, `0 EUR`, `8 ore`) sono grafie a parole dello stesso valore.
+- Le righe del sito che si fermano salgono da 10 a 13 motivi (le 9 `specs`, il commento «90 giorni» voluto, più «200 kg», «51 kg» e «10-15 km/h» dove il nome del modello esce dalla finestra).
+- **IN CORSO**: ultima ri-revisione scoperta del solo diff `e78aedf..480fcd7`, dispacciata a un revisore fresco su sonnet, in background. Rapporto atteso in `.superpowers/sdd/.../compito-1-rirevisione-giro-6.md`.
+- Compiti 2-11: **nessuna riga scritta**.
+
+**Materiali**
+- `agente-indicizzazione/fatti.py`, `agente-indicizzazione/prove/` – il controllo e le prove
+- `seo/fatti.json` – il registro
+- `docs/superpowers/plans/2026-12-01-agente-indicizzazione-azioni.md` – il piano, 11 compiti
+- `.superpowers/sdd/2026-12-01-agente-indicizzazione-azioni/` – ledger, brief, rapporti, ri-revisioni (git-ignorato)
+
+**Punti aperti**
+- **`seo/fatti.json` va approvato da Maurizio in forma leggibile** (una pagina, non il JSON): 58 dati, 4 affermazioni, 4 omissioni, con in evidenza il dato nuovo sul freddo e i campi che d'ora in poi chiedono approvazione se cambiano (fra cui `priceRange`, che vale `"€€"` su 7 pagine). Nessun compito che scrive sul sito parte prima.
+- Minori rinviati alla revisione finale: microdata `<span itemprop="price">`; i 6 falsi positivi su frasi vere (10 h, 24 h, oltre 20 anni, 100%, 2 anni, 220 V); `width`/`depth` fuori dai campi strutturati; l'invariante del sito che non è ancora una prova automatica.
+- La correzione dei pesi in `guida/autonomia` è **da caricare sul server**.
+- Frase in sospeso: se «in 3 giorni ti diciamo peso e misure» va bene sul sito, va nel registro come fatto approvato, non aggirata nel codice.
+- Video di verifica del Merchant Center: solo Maurizio, in showroom. Indipendente da tutto il resto.
+
+**Prossimi passi**
+1. Rapporto dell'ultima ri-revisione; se pulita o con soli minori, chiudere il compito 1 nel ledger.
+2. Far approvare il registro a Maurizio in forma leggibile.
+3. Compiti 2-8, poi il 9 (tre ritmi e launchd), poi l'11 (pulsanti), poi il 10 (guardiano).
+4. Revisione finale di tutto il ramo, poi `superpowers:finishing-a-development-branch`.
+5. Maurizio: clone sul Mac, `~/.veleco/ambiente.sh` con le chiavi, prova a mano, `launchctl`.
+
 ## 01/12/2026 17:15 – Compito 1 costruito e portato attraverso cinque giri di correzione
 
 **Obiettivo**
@@ -160,96 +207,9 @@ JS corto e senza IIFE. Tutto ciò che clicca pulsanti o tocca permessi viene blo
 5. Far approvare il progetto dell'agente, poi il registro dei fatti.
 6. Solo dopo: piano con `superpowers:writing-plans` e costruzione.
 
-## 01/12/2026 – Agente che agisce: progetto scritto, azioni web in corso
+## 30/11–01/12/2026 – Riassunto delle sezioni più vecchie
 
-**Obiettivo**
-Trasformare l'agente di indicizzazione da strumento di sola analisi (guarda e manda un'email) ad agente che compie azioni concrete: modifica il sito per far salire le pagine, segnala le pagine ai motori, chiede l'indicizzazione nel browser, controlla e ottimizza il Merchant Center. Deve girare da solo e chiedere il via solo per i dati commerciali.
+- **30/11, agente di indicizzazione in funzione** (in `main`): `agente-indicizzazione/` con `comune.py`, `giornaliero.py`, `settimanale.py`, `resoconto.py`, `LEGGIMI.md`, storico in `stato/storico.jsonl`. Due attività pianificate cloud: giornaliera 7:00 (`trig_015hPztDEhEkyZ1XkyGSGMXD`) e settimanale lunedì 7:20 (`trig_019Uezqws1JGS5zwAm1oqM1F`). Regola di Maurizio di allora: l'agente segnala e propone, non tocca il sito. Prima esecuzione: 24 pagine, tutte 200, 22 indicizzate su 24 (fuori `/contatti/` e `/privacy-policy/`). Il connettore Gmail non viene portato dalle attività create da qui: va attivato una volta su claude.ai. La chiave IndexNow `public_html/61862ab8789f7300e8da75ab601b1de3.txt` è in locale ma **non online**.
+- **01/12, progetto dell'agente che agisce**: scritto, revisionato e poi approvato da Maurizio — `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md`. Decisioni sue, tutte ancora valide: tutto sul Mac con `launchd`, niente cervello nel cloud; GitHub resta memoria e canale di approvazione; «può togliere o mettere le informazioni per perseguire l'obiettivo ma non può modificare le informazioni»; testi nuovi solo con fatti già nel repo; prezzi, consegna e condizioni con notifica e approvazione; ogni azione motivata; Merchant Center poi **escluso** dall'agente. Scoperta tecnica: il Chrome del Mac si pilota con `osascript`, sul profilo vero, non con la porta di debug (`chrome-scheda.applescript`, da copiare nel repo nel compito 7); le letture di pagina vengono spesso negate dal classificatore, i clic passano.
+- **01/12, Merchant Center letto dall'API**: progetto Cloud registrato e ruolo API developer dato all'account di servizio; nel feed nessun problema; i due Faster fermi solo per `verification_required`, che si toglie col video in showroom (solo Maurizio). La nota del 30/11 su `/contatti/` orfana **era sbagliata**: 26 pagine del sito la linkano.
 
-**Contesto**
-Maurizio ha chiesto di fare prima, nel browser, le azioni manuali che sono in sospeso (Merchant Center in testa) e solo dopo di scrivere le regole dell'agente. Il Mac (Mauris-Air.fritz.box) è sempre acceso con Chrome aperto; questa sessione è collegata alla cartella `claude-access`.
-
-**Decisioni prese (da Maurizio)**
-- Tutto sul Mac: `launchd` avvia Claude dal terminale. Niente cervello nel cloud.
-- Il repo su GitHub resta la memoria del sito e il canale di approvazione (si approva unendo il ramo, anche dal telefono).
-- Regola unica sui testi: «può togliere o mettere le informazioni per perseguire l'obiettivo ma non può modificare le informazioni». Compone come vuole, non altera mai un valore (mai 2.300 € al posto di 2.200 €).
-- Testi nuovi: solo fatti già nel repo. Riformula e riorganizza, non afferma niente di nuovo.
-- Prezzi, consegna e condizioni contrattuali: notifica e sua approvazione.
-- Verifica ogni giorno, modifiche quando servono.
-- Merchant Center entra fra le cose che l'agente controlla.
-- Ogni azione deve essere motivata: «deve avere un senso quello che fa».
-- Dati strutturati: da approvare e da provare.
-
-**Stato attuale**
-- Progetto scritto, riesaminato da un revisore e pushato: `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` (385 righe), ramo `claude/gifted-archimedes-hxjkb6`, 3 commit. **Non ancora approvato da Maurizio.**
-- Scoperta tecnica: il Chrome del Mac si pilota con AppleScript (`osascript`), non con la porta di debug, e si lavora sul profilo vero con le sessioni Google. Strumento riusabile: `/Users/mauri/claude-access/veleco/chrome-leggi.applescript`.
-- Diagnosi Merchant Center completata nel browser (sotto).
-- **Bloccato ora**: l'esecuzione di `osascript` sul Mac è stata negata dal classificatore della modalità automatica. Serve che Maurizio autorizzi il comando quando appare, o che incolli lui le istruzioni in Claude su Chrome.
-
-**Materiali**
-- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` – il progetto
-- `agente-indicizzazione/` – `comune.py`, `giornaliero.py`, `settimanale.py`, `resoconto.py`, `LEGGIMI.md`, `stato/storico.jsonl`
-- `report/strumenti/merchant.py` – pronto, si ferma e spiega che il progetto Cloud non è registrato
-- `/Users/mauri/claude-access/veleco/chrome-leggi.applescript` (sul Mac)
-- Merchant Center conto **644395007**: problemi del conto `https://merchants.google.com/mc/products/diagnostics/accountissues?a=644395007`
-- Guida registrazione developer: `https://developers.google.com/merchant/api/guides/quickstart/direct-api-calls#step_1_register_as_a_developer`
-
-**Punti aperti**
-- **Il blocco vero del Merchant Center**: «Business details not verified — Prevents all products from showing in Italy». Google vuole verificare l'attività e le persone che la gestiscono, altrimenti sospende il conto. Il pulsante *Verify now* non risponde a un clic programmato: serve la mano di Maurizio, e riguarda documenti d'identità, quindi non va fatto al posto suo. Lo store è già Verified e Claimed e i dati dell'attività sono completi.
-- Progetto Cloud `veleco-italia` (279492594965) da registrare come developer nella scheda Merchant: finché manca, l'agente è cieco sul Merchant (errore 401 «not registered with the merchant account»).
-- Avviso minore: nessun account Google Ads collegato.
-- `aggregateRating` non si inventa: le 8 recensioni a 5,0 sono sull'attività, non sul prodotto. Da proporre: raccogliere recensioni di prodotto.
-- `deliveryTime`: Google lo segnala mancante, ma il 4/11 si è deciso di non metterlo. È il caso che ha fatto nascere la parte «omissioni deliberate» del registro dei fatti.
-- `seo/fatti.json` non esiste ancora: va compilato e approvato una volta, perché diventa la legge di quello che l'agente scriverà.
-- Da fare a mano da Maurizio, una volta: `~/.veleco/ambiente.sh` (permessi 600) con la chiave di servizio Google e quella SMTP Brevo (la mette lui), `gh auth login`, registrazione del progetto Cloud, e `claude apply-project-settings` sul Mac.
-- `/contatti/` è «sconosciuto a Google» e `/privacy-policy/` «rilevata, non indicizzata»: richiesta di indicizzazione da fare a mano in Search Console.
-
-**Prossimi passi**
-1. Dare a Maurizio l'elenco delle azioni web da fare adesso, con le istruzioni pronte da incollare in Claude su Chrome.
-2. Verifica dei dati dell'attività sul Merchant Center (solo lui).
-3. Registrare il progetto Cloud nella scheda Merchant, poi riprovare `python3 -I report/strumenti/merchant.py`.
-4. Chiedere l'indicizzazione di `/contatti/` e `/privacy-policy/` in Search Console.
-5. Far approvare il progetto dell'agente, poi il registro dei fatti.
-6. Solo dopo: scrivere il piano (skill `superpowers:writing-plans`) e costruire.
-
-## 30/11/2026 13:30 – Agente di indicizzazione in funzione
-
-**Obiettivo**
-Avere un controllo automatico dell'indicizzazione del sito, che gira da solo e manda un resoconto a info@camecomunicazione.it.
-
-**Contesto**
-Chiesto da Maurizio il 30/11: controllo leggero ogni giorno alle 7:00, controllo completo il lunedì. Regola sua: «non modificare il sito da solo: segnala e proponi, la correzione la applico io»; e «non richiedere l'indicizzazione della stessa pagina più volte se non è cambiata».
-
-**Decisioni prese (da Maurizio)**
-- Costruire l'agente con le attività pianificate di Claude Code, non con cron sul Mac (il Mac alle 7:00 è spento).
-- L'agente non tocca il sito: segnala e propone.
-
-**Stato attuale**
-Fatto e in `main`. Cartella `agente-indicizzazione/` con `comune.py`, `giornaliero.py`, `settimanale.py`, `resoconto.py`, `LEGGIMI.md`, storico in `stato/storico.jsonl`.
-Attività pianificate nell'ambiente cloud:
-- «Veleco: indicizzazione, controllo giornaliero» — `trig_015hPztDEhEkyZ1XkyGSGMXD` — ogni giorno 7:00 (Europe/Rome)
-- «Veleco: indicizzazione, controllo settimanale» — `trig_019Uezqws1JGS5zwAm1oqM1F` — lunedì 7:20
-
-Prima esecuzione reale: 24 pagine in sitemap, tutte 200, nessun redirect, nessun noindex, robots.txt pulito. 22 indicizzate su 24.
-- `/contatti/` → «Discovered, currently not indexed»: nata orfana l'8/11, nessun link interno la punta.
-- `/privacy-policy/` → «URL is unknown to Google».
-Clic 18 contro 23 la settimana prima (−21,7%), impressioni 1.395 (−4,7%), posizione media 10,8: con questi numeri è probabilmente rumore, l'agente segnala solo sotto il −30%.
-
-**Materiali**
-- `agente-indicizzazione/LEGGIMI.md` – come funziona, cosa controlla, come si lancia a mano
-- `agente-indicizzazione/stato/storico.jsonl` – una riga per controllo
-- `public_html/61862ab8789f7300e8da75ab601b1de3.txt` – chiave IndexNow, creata in locale, **non ancora online**
-- `DA-FARE-ADESSO.md` – quello che resta aperto
-
-**Punti aperti**
-- Connettore Gmail sulle due attività pianificate: le attività create da qui non se lo portano dietro. Da aprire su claude.ai e attivare Gmail, una volta sola. Finché non c'è, i controlli girano ma il resoconto non parte per posta.
-- Connettore Hostinger da riautorizzare, per caricare il file della chiave IndexNow.
-- Merchant Center: account **sospeso** per «Unverified Business Details». Serve la verifica video in showroom (QR da inquadrare con lo smartphone loggato, ripresa unica: strada e insegna al 20r, scooter e bancone, accesso al retro). Solo Maurizio, da martedì a sabato 10–20. Blocca i due Faster su Google.
-- Limite da ricordare: l'Indexing API di Google vale solo per annunci di lavoro ed eventi. Per le pagine normali la richiesta di indicizzazione resta un clic a mano in Search Console; IndexNow serve a Bing e Yandex.
-- Proposta in attesa di risposta: aggiungere un link interno a `/contatti/` (è la correzione per la prima delle due pagine non indicizzate).
-
-**Prossimi passi**
-1. Aspettare il via di Maurizio sul link interno a `/contatti/`.
-2. Verifica video Merchant Center (solo Maurizio, in showroom).
-3. Attivare Gmail sulle due attività pianificate.
-4. Riautorizzare Hostinger e caricare il file della chiave IndexNow.
-5. Report di novembre l'1–2 dicembre: `python3 -I report/strumenti/dati-google.py 2026-11-01 2026-11-30`.
