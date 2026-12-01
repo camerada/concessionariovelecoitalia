@@ -166,7 +166,7 @@ d'errore, `occasioni` non vede righe e **nessuno** chiama questo «niente da pro
   - `da_proporre(occasioni: list[dict], registro: list[dict], oggi: str, quante: int = 3) -> list[dict]`
     — toglie quello che non si ripropone e tiene le prime `quante`.
 
-- [ ] **Step 1: Prove che falliscono**
+- [x] **Step 1: Prove che falliscono**
 
 Una proposta il cui testo contiene `2.200 €` che non è su quella pagina → rifiutata, con il motivo
 «servirebbe una cifra nuova». La stessa cifra già presente sulla pagina → ammessa. Una pagina
@@ -175,7 +175,7 @@ giorni fa non si ritocca; a 29 giorni sì. Una proposta `proposta` da 8 giorni r
 `impronta` cambia se cambia una virgola del testo. `da_proporre` non torna più di 3 voci e non
 torna due proposte sulla stessa pagina nello stesso giro.
 
-- [ ] **Step 2: Scrivere `proposte.py`**
+- [x] **Step 2: Scrivere `proposte.py`**
 
 Tipi di modifica che si possono proporre, e nient'altro: `paragrafo`, `domanda-risposta`,
 `sottotitolo`, `titolo`, `meta-description`, `link-interno`, `alt-immagine`. Una proposta porta:
@@ -189,7 +189,7 @@ Valentina; `prepara` controlla che sia ammissibile, non lo inventa. Nel registro
 proposta in `stato/proposte.jsonl`, stati `proposta`, `approvata`, `applicata`, `scartata`,
 `scaduta`.
 
-- [ ] **Step 3: Far passare le prove**
+- [x] **Step 3: Far passare le prove**
 
 ---
 
