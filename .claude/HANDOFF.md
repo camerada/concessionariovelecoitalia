@@ -2,6 +2,59 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte (5) – Primo giro chiuso, ricerche congrue, link corto
+
+**Obiettivo.** Chiudere il giro proposta → sì → online per la prima volta, poi i due lavori
+nuovi chiesti da Maurizio: eliminare le ricerche non congrue e accorciare il link dell'email.
+
+**Decisioni di Maurizio (oggi)**
+- «Tutte le ricerche che non sono congrue vanno eliminate. Certo, scooter elettrico non è il
+  nostro target.»
+- «Fai il link corto, sono d'accordo.»
+
+**Fatto**
+
+1. **Pagina di conferma corretta** (`public_html/approva/index.php`): mostrava solo il pulsante
+   del link cliccato, e — difetto mio, su una pagina che autorizza — **approvava per difetto**
+   quando la risposta mancava. Ora la scelta vale solo se è `si` o `no` esatti, e la pagina
+   offre i due pulsanti in un form POST. Tre prove nuove. Commit `a8be709`.
+
+2. **Prima proposta applicata online.** Maurizio ha premuto il sì; la sessione ha applicato il
+   titolo nuovo di `/rivenditori-veleco-italia/` («Rivenditori Veleco in Italia | Concessionario
+   ufficiale», tre righe sole: `<title>`, `og:title`, `twitter:title`), verificato online==git
+   prima e dopo, IndexNow Bing 200 / Yandex 200. Commit `18005be`. Si valuta in Search Console
+   nelle prossime due settimane (oggi: posizione 2,8, 92 impressioni, 1 clic).
+
+3. **Filtro delle ricerche congrue** in `agente-indicizzazione/occasioni.py`: passa solo chi
+   nomina marca o modello, chi ne ha bisogno (anziani, disabili, mobilità ridotta, legge 104,
+   IVA 4%…) o una categoria che un due ruote non è (mobility, 3/4 ruote, quadriciclo, coperto).
+   Sui 28 giorni dell'1/12: **dentro 150 ricerche con tutti e 14 i clic, fuori 103 con 374
+   impressioni e zero clic**. Eccezioni a mano in `agente-indicizzazione/ricerche-escluse.txt`
+   (riga = mai, riga con `+` = sempre; un «mai» vince su un «+»); per ora vuoto.
+
+4. **Link corto.** Il pulsante dell'email porta a `/ok/<gettone>`, che il `.htaccess` serve con
+   `/approva/index.php` per **riscrittura interna** (nessun redirect). Serve perché Gmail,
+   davanti alla query lunga di prima, ci metteva davanti la sua pagina «Redirect Notice».
+   Un pulsante solo nell'email («Guarda e decidi»), perché il sì e il no si premono sulla
+   pagina. `.htaccess` caricato dopo aver verificato online==git; provato live: `/ok/<finto>`
+   → 410, `/ok/x` → 404, `/recensione` → 302 come prima, home 200. **183 prove verdi.**
+   Commit `447684e`, unito in `main`.
+
+**Da portare a Maurizio**
+- Due scelte fatte da me, da ribaltare in `ricerche-escluse.txt` se non piacciono:
+  **«scooter senza patente» (8 impressioni) e «scooter elettrico senza patente e assicurazione»
+  (5) restano fuori** — da sole prendono anche chi cerca un cinquantino, anche se abbiamo la
+  pagina `/scooter-elettrico-senza-patente-anziani/`; **«coperto»/«con tetto» restano dentro**,
+  perché ci abbiamo scritto un articolo apposta.
+- La descrizione di `/rivenditori-veleco-italia/` è pronta e verificata ma non proposta (una
+  proposta per pagina): con la quarantena di 28 giorni toccherebbe verso il 29/12.
+
+**Punti aperti** (gli stessi di prima): indicizzazione a mano di `/contatti/` e
+`/privacy-policy/`; Merchant Center, video di verifica in showroom (solo Maurizio) e reso a 14
+giorni che l'API legge ancora vuoto; collegamento Merchant ↔ Ads rimandato; redirect dei vecchi
+indirizzi WordPress da approvare; frase «in 3 giorni ti diciamo peso e misure» da confermare
+con Valentina.
+
 ## 01/12/2026, sera (4) – Prova a secco sulle pagine vere: un difetto trovato e corretto
 
 **Obiettivo.** Prima di mandare la prima email di proposte, provare a secco l'applicazione dei
