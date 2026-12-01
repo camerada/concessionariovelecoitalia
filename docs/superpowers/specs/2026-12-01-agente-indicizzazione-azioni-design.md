@@ -83,9 +83,12 @@ misurare, un pezzo locale fa i clic.
 *Scartato ma tenuto come ripiego:* vale poco (22 pagine su 24 già indicizzate) e il pezzo
 browser è uno script a parte, quindi si può aggiungere o togliere senza rifare niente.
 
-**Conseguenza di A:** le due attività pianificate cloud sull'indicizzazione
-(`trig_015hPztDEhEkyZ1XkyGSGMXD` giornaliera, `trig_019Uezqws1JGS5zwAm1oqM1F` settimanale)
-vengono **spente**, non cancellate, così si possono riaccendere se il Mac resta fermo.
+**Conseguenza di A:** la giornaliera cloud (`trig_015hPztDEhEkyZ1XkyGSGMXD`) resta accesa ma
+**ridotta a guardiano** *(mia scelta, correzione dopo il riesame)*: non controlla e non modifica
+niente, legge la data dell'ultima riga di `stato/storico.jsonl` su GitHub e, se è vecchia di più
+di 36 ore, manda un'email. Senza di lei «nessuna email» e «giorno tranquillo» si assomigliano, e
+l'anti-obiettivo «l'agente gira, fallisce e nessuno se ne accorge» si realizza in silenzio.
+La settimanale cloud (`trig_019Uezqws1JGS5zwAm1oqM1F`) viene **spenta**, non cancellata.
 
 ## Com'è fatto
 
@@ -100,42 +103,73 @@ se una modifica è «libera» o «da approvare», cosa scrivere nell'email.
 strumenti Python e prende le decisioni. Niente che possa essere deterministico viene lasciato
 al giudizio.
 
-### I tre livelli di azione
+### La regola unica: comporre libero, non alterare nessun dato
 
-**Verde — fa e pubblica, poi lo scrive nell'email.**
-- Titolo (`<title>`) e descrizione (`meta description`).
-- Sottotitoli, paragrafi e domande frequenti di contenuto informativo.
-- Link interni fra pagine esistenti, testo del link compreso.
-- Testo alternativo delle immagini.
-- `lastmod` della sitemap, IndexNow, reinvio della sitemap a Search Console.
-- Richiesta di indicizzazione nel browser.
-- Correzione di redirect o errori su indirizzi del sito.
+*Deciso da Maurizio il 1/12/2026, e sostituisce la divisione verde/rossa per parole sentinella
+del primo giro: quella rendeva «da approvare» proprio le righe da riscrivere (la descrizione
+della home contiene «da 2.200 €» e «consegna in tutta Italia»), cioè quasi tutto il lavoro utile.*
 
-**Rossa — prepara, apre la richiesta su GitHub, aspetta.**
-Qualunque modifica che:
-1. tocchi uno dei file protetti: `condizioni-vendita/`, `privacy-policy/`, `cookie-policy/`,
-   `promo/`, `scooter-elettrico-anziani-prezzi/`, `presenta-un-amico/`, `assets/promo.js`; **oppure**
-2. tocchi righe che contengono una parola sentinella: `€`, prezzo, prezzi, costo, consegna,
-   spedizione, garanzia, omaggio, regalo, sconto, IVA, disponibil, magazzino, scorte, giorni,
-   kg, km, W, V, Ah, `price`, `availability`, `shippingRate`, `deliveryTime`, `weight`,
-   `InStock`, `backorder`.
+L'agente **compone i testi come vuole, per far salire la pagina e per dare alle AI le
+informazioni giuste, ma non altera nessun dato**:
 
-I due controlli sono in OR e il dubbio vale come rosso. Questo copre la regola del progetto:
-i testi su prezzi e consegna sono già definiti nel repo e non si cambiano da soli.
+- **Togliere** un'informazione: libero. Può decidere che nella descrizione della home il prezzo
+  non ci sta.
+- **Mettere** un'informazione: libero, purché sia un dato del registro.
+- **Cambiare il valore** di un'informazione: **mai**. Non può scrivere 2.300 € al posto di
+  2.200 €, né «consegna in Liguria» al posto di «consegna in tutta Italia».
 
-**Pagine nuove — sempre rossa** *(mia scelta, non una richiesta di Maurizio)*. Una pagina nuova
-impegna la struttura del sito, la sitemap e il piano editoriale: anche se non parla di prezzi,
-va approvata. Se Maurizio preferisce diversamente, è una riga da cambiare.
+Vale anche per i testi nuovi (paragrafi, domande frequenti): *solo fatti già nel repo*
+(risposta di Maurizio, 1/12/2026). L'agente riformula e riorganizza, non afferma niente di
+nuovo. Un testo che richiede un fatto che il registro non ha diventa una richiesta da approvare.
+
+#### Il registro dei fatti
+
+`seo/fatti.json`: un dato per riga, nella forma esatta in cui può comparire sul sito. Raccolto
+una volta da `CLAUDE.md`, `seo/specifiche-faster-manuale.md`, `seo/merchant-center.md` e dalle
+pagine vere. Copre almeno: prezzi (2.200 € piombo, 2.850 € litio), consegna compresa nel prezzo
+in Italia continentale, Sicilia e Sardegna caso per caso, tre accessori in regalo fino al
+31/12/2026, garanzia 2 anni, IVA agevolata al 4%, prova gratuita a Genova Nervi, peso 116/100 kg,
+1000 W, 60 V, 20 Ah, 45-60 km, 12 km/h, pendenza 17°, portata 160 kg, carica 8 h.
+
+**Maurizio lo legge e lo approva una volta**, perché diventa la legge di tutto quello che
+l'agente scriverà: un dato sbagliato lì è sbagliato per sempre e in silenzio.
+
+#### Il controllo, a ogni modifica
+
+Prima di pubblicare, su ogni riga di testo che cambia:
+
+1. Estrae ogni dato dal testo nuovo: importi, misure, durate, percentuali, condizioni.
+2. Ogni dato estratto deve comparire nel registro **identico**. Un valore che non c'è, o un
+   valore del registro scritto diverso → **bloccato**, diventa una richiesta da approvare.
+3. Confronto con confine di parola e maiuscole rispettate, altrimenti `V` compare in «Veleco» e
+   tutto si blocca.
+
+#### Resta da approvare in ogni caso
+
+- **I dati strutturati** (`price`, `availability`, `shippingRate`, `weight`, `offers`, `sku`,
+  `mpn`) *(mia scelta)*. Lì un dato non è una frase ma un campo che alimenta Merchant Center:
+  togliere il prezzo «per perseguire l'obiettivo» fa sparire i due Faster da Google Shopping.
+- **Le pagine legali**: `condizioni-vendita/`, `privacy-policy/`, `cookie-policy/`. Sono testi
+  contrattuali, non testi da posizionare.
+- **Le pagine nuove** *(mia scelta)*. Una pagina nuova impegna la struttura del sito, la sitemap
+  e il piano editoriale.
+- Qualunque modifica su cui il controllo del registro **non sa decidere**. Il dubbio vale come
+  «da approvare».
 
 ### Il ritmo
 
 Verifica ogni giorno, modifiche quando servono, con quattro regole:
 
-1. Una pagina toccata **non si tocca per 14 giorni**: prima non si sa se è servito.
-2. Al massimo **una azione verde al giorno** e **tre a settimana**.
-3. Se due azioni dello stesso tipo di fila non hanno dato effetto misurabile, l'agente
-   **sospende quel tipo di azione** e lo scrive nell'email, invece di insistere a vuoto.
+1. Una pagina toccata **non si tocca per 28 giorni**, la finestra con cui si misura l'effetto
+   (vedi «Quando una modifica ha funzionato»). Una seconda modifica prima di allora rende la
+   misura inutile: non si saprebbe quale delle due ha agito.
+2. Al massimo **una modifica al giorno** e **tre a settimana**.
+3. Se due azioni dello stesso tipo di fila non hanno dato effetto, l'agente **sospende quel tipo
+   di azione per 60 giorni** e lo scrive nell'email, invece di insistere a vuoto.
 4. Niente modifiche se c'è una richiesta di approvazione aperta sulla stessa pagina.
+
+Con 24 pagine e una modifica al giorno, la regola 1 non blocca il lavoro: l'agente ha sempre
+pagine libere su cui agire mentre le altre maturano.
 
 ### Il registro delle occasioni
 
@@ -185,17 +219,56 @@ Una sola al giorno, a info@camecomunicazione.it, via SMTP di Brevo. In alto, in 
 cosa ha fatto, cosa aspetta approvazione, cosa è rotto. Poi i dettagli. Nei giorni in cui non
 c'è niente da fare è una riga e basta.
 
+### Dove vive il lavoro: git e pubblicazione
+
+*Decisioni mie, prese dopo il riesame: il progetto non le diceva e indovinare male sarebbe costato caro.*
+
+- **Clone dedicato**, `~/veleco-agente`, non il clone di lavoro di Maurizio. Altrimenti un
+  commit automatico alle 7:00 raccoglie il lavoro a metà di Maurizio e lo pubblica.
+- **Ogni giro inizia con `git pull`.** Se ci sono conflitti, l'agente si ferma e lo scrive
+  nell'email: non risolve conflitti da solo, non fa mai `push --force`.
+- **I commit liberi vanno su `main` e vengono spinti subito**, nello stesso giro in cui si
+  pubblica sul sito. È la regola del progetto («dopo ogni caricamento, unire il ramo in `main`
+  subito») e l'unico modo di evitare che un `git pull` + `carica.sh` dal Mac di Maurizio rimetta
+  online la versione vecchia.
+- **Lo stato si committa** (`stato/*.json`, `storico.jsonl`, `azioni.jsonl`): un commit al
+  giorno, separato da quelli del contenuto, così si può leggere la storia senza rumore.
+- **Pubblicazione solo dei file che l'agente ha toccato.** `carica.sh` oggi confronta tutto
+  `public_html/` con il server e carica ogni differenza: la conferma a mano è l'unica cosa che
+  impedisce di pubblicare per sbaglio. La modalità non interattiva prende quindi **l'elenco dei
+  file** da caricare, non l'albero intero. Se l'albero locale non è pulito su file che l'agente
+  non ha toccato, non pubblica e lo scrive nell'email.
+
+### Quando una modifica ha funzionato
+
+*Decisione mia: il progetto lasciava i pesi della priorità al costruttore, ma non la soglia, ed è
+la soglia che decide se l'agente si spegne da solo entro un mese.*
+
+Si misura sulla **frase**, non sulla pagina: posizione media e clic nei 28 giorni prima contro i
+28 giorni dopo (non 14: con 19–36 clic a settimana, in due settimane il rumore è più grande
+dell'effetto).
+
+- **Meglio**: la posizione migliora di almeno 3 posti, oppure i clic passano da 0 a 1 o più.
+- **Peggio**: la posizione peggiora di almeno 3 posti.
+- **Uguale**: tutto il resto.
+
+Due «uguale» o «peggio» di fila sullo stesso tipo di azione lo **sospendono per 60 giorni**, non
+per sempre, e l'email lo dice. Una sospensione a vita trasformerebbe la regola in un interruttore
+che spegne l'agente e non si riaccende più.
+
 ## Le impostazioni sul Mac
 
 | | Cosa | Chi |
 |---|---|---|
 | 1 | Repo aggiornato e chiave SSH `came` — già presenti | — |
 | 2 | `~/.veleco/ambiente.sh` (permessi 600) con `GOOGLE_SERVICE_ACCOUNT_JSON_B64` e `BREVO_SMTP_KEY` | Maurizio |
-| 3 | `.claude/settings.json`: elenco dei comandi preapprovati | agente |
+| 3 | Elenco dei comandi preapprovati in `~/.veleco/permessi.json`, **fuori dal repo** e passato al comando *(mia scelta)*. Nel `.claude/settings.json` del repository darebbe a ogni sessione futura il permesso di pubblicare sul sito senza chiedere | agente |
 | 4 | Due job `launchd` (giornaliero 7:00, settimanale lunedì 7:20) con blocco anti-sovrapposizione, log in `~/Library/Logs/veleco/`, percorsi assoluti | agente scrive, Maurizio carica |
 | 5 | Chrome dedicato: profilo `~/.veleco/chrome`, porta 9222, avvio al login, ingresso in Google una volta a mano | agente scrive, Maurizio entra |
 | 6 | `npm i playwright` (solo il pacchetto: usa il Chrome del Mac, non scarica browser) | Maurizio, un comando |
-| 7 | `carica.sh`: modalità non interattiva (`SENZA_CONFERMA=1`) senza toccare il comportamento di oggi | agente |
+| 6b | **`gh` autenticato su GitHub**, per aprire le richieste di approvazione. Senza, il canale di approvazione non esiste e resta solo il diff per email. Da dichiarare: sul Mac c'è un accesso che può scrivere su `main` | Maurizio, una volta |
+| 7 | `carica.sh`: modalità non interattiva su elenco di file, senza toccare il comportamento di oggi | agente |
+| 8 | **`seo/fatti.json` letto e approvato una volta**: diventa la legge di tutto quello che l'agente scriverà | agente lo compila, Maurizio lo approva |
 
 Se un pezzo manca, l'agente fa tutto il resto e lo scrive nell'email: non si blocca.
 
@@ -210,6 +283,11 @@ Se un pezzo manca, l'agente fa tutto il resto e lo scrive nell'email: non si blo
 
 ## Come si vede che funziona
 
-Dopo un mese: il registro degli effetti ha almeno sei azioni con verdetto; le frasi in
-posizione 8–30 con molte impressioni sono meno di oggi; i clic settimanali sono sopra i 18 di
-adesso. E nessuna modifica a prezzi o condizioni è andata online senza approvazione.
+Dopo **due mesi** (la prima misura arriva a 28 giorni dalla prima modifica, quindi a un mese
+non c'è ancora niente da leggere): il registro degli effetti ha almeno sei azioni con verdetto;
+le frasi in posizione 8–30 con molte impressioni sono meno delle 25 di oggi; i clic settimanali
+sono sopra i 18 di adesso.
+
+E soprattutto: **nessun dato è stato alterato sul sito senza approvazione.** Questo si verifica
+senza aspettare due mesi — si rilegge `git log` dell'agente e si controlla ogni riga cambiata
+contro il registro dei fatti. Se questo non regge, il resto non conta.
