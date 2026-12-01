@@ -2,6 +2,57 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026 – Agente che agisce: progetto scritto, azioni web in corso
+
+**Obiettivo**
+Trasformare l'agente di indicizzazione da strumento di sola analisi (guarda e manda un'email) ad agente che compie azioni concrete: modifica il sito per far salire le pagine, segnala le pagine ai motori, chiede l'indicizzazione nel browser, controlla e ottimizza il Merchant Center. Deve girare da solo e chiedere il via solo per i dati commerciali.
+
+**Contesto**
+Maurizio ha chiesto di fare prima, nel browser, le azioni manuali che sono in sospeso (Merchant Center in testa) e solo dopo di scrivere le regole dell'agente. Il Mac (Mauris-Air.fritz.box) è sempre acceso con Chrome aperto; questa sessione è collegata alla cartella `claude-access`.
+
+**Decisioni prese (da Maurizio)**
+- Tutto sul Mac: `launchd` avvia Claude dal terminale. Niente cervello nel cloud.
+- Il repo su GitHub resta la memoria del sito e il canale di approvazione (si approva unendo il ramo, anche dal telefono).
+- Regola unica sui testi: «può togliere o mettere le informazioni per perseguire l'obiettivo ma non può modificare le informazioni». Compone come vuole, non altera mai un valore (mai 2.300 € al posto di 2.200 €).
+- Testi nuovi: solo fatti già nel repo. Riformula e riorganizza, non afferma niente di nuovo.
+- Prezzi, consegna e condizioni contrattuali: notifica e sua approvazione.
+- Verifica ogni giorno, modifiche quando servono.
+- Merchant Center entra fra le cose che l'agente controlla.
+- Ogni azione deve essere motivata: «deve avere un senso quello che fa».
+- Dati strutturati: da approvare e da provare.
+
+**Stato attuale**
+- Progetto scritto, riesaminato da un revisore e pushato: `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` (385 righe), ramo `claude/gifted-archimedes-hxjkb6`, 3 commit. **Non ancora approvato da Maurizio.**
+- Scoperta tecnica: il Chrome del Mac si pilota con AppleScript (`osascript`), non con la porta di debug, e si lavora sul profilo vero con le sessioni Google. Strumento riusabile: `/Users/mauri/claude-access/veleco/chrome-leggi.applescript`.
+- Diagnosi Merchant Center completata nel browser (sotto).
+- **Bloccato ora**: l'esecuzione di `osascript` sul Mac è stata negata dal classificatore della modalità automatica. Serve che Maurizio autorizzi il comando quando appare, o che incolli lui le istruzioni in Claude su Chrome.
+
+**Materiali**
+- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` – il progetto
+- `agente-indicizzazione/` – `comune.py`, `giornaliero.py`, `settimanale.py`, `resoconto.py`, `LEGGIMI.md`, `stato/storico.jsonl`
+- `report/strumenti/merchant.py` – pronto, si ferma e spiega che il progetto Cloud non è registrato
+- `/Users/mauri/claude-access/veleco/chrome-leggi.applescript` (sul Mac)
+- Merchant Center conto **644395007**: problemi del conto `https://merchants.google.com/mc/products/diagnostics/accountissues?a=644395007`
+- Guida registrazione developer: `https://developers.google.com/merchant/api/guides/quickstart/direct-api-calls#step_1_register_as_a_developer`
+
+**Punti aperti**
+- **Il blocco vero del Merchant Center**: «Business details not verified — Prevents all products from showing in Italy». Google vuole verificare l'attività e le persone che la gestiscono, altrimenti sospende il conto. Il pulsante *Verify now* non risponde a un clic programmato: serve la mano di Maurizio, e riguarda documenti d'identità, quindi non va fatto al posto suo. Lo store è già Verified e Claimed e i dati dell'attività sono completi.
+- Progetto Cloud `veleco-italia` (279492594965) da registrare come developer nella scheda Merchant: finché manca, l'agente è cieco sul Merchant (errore 401 «not registered with the merchant account»).
+- Avviso minore: nessun account Google Ads collegato.
+- `aggregateRating` non si inventa: le 8 recensioni a 5,0 sono sull'attività, non sul prodotto. Da proporre: raccogliere recensioni di prodotto.
+- `deliveryTime`: Google lo segnala mancante, ma il 4/11 si è deciso di non metterlo. È il caso che ha fatto nascere la parte «omissioni deliberate» del registro dei fatti.
+- `seo/fatti.json` non esiste ancora: va compilato e approvato una volta, perché diventa la legge di quello che l'agente scriverà.
+- Da fare a mano da Maurizio, una volta: `~/.veleco/ambiente.sh` (permessi 600) con la chiave di servizio Google e quella SMTP Brevo (la mette lui), `gh auth login`, registrazione del progetto Cloud, e `claude apply-project-settings` sul Mac.
+- `/contatti/` è «sconosciuto a Google» e `/privacy-policy/` «rilevata, non indicizzata»: richiesta di indicizzazione da fare a mano in Search Console.
+
+**Prossimi passi**
+1. Dare a Maurizio l'elenco delle azioni web da fare adesso, con le istruzioni pronte da incollare in Claude su Chrome.
+2. Verifica dei dati dell'attività sul Merchant Center (solo lui).
+3. Registrare il progetto Cloud nella scheda Merchant, poi riprovare `python3 -I report/strumenti/merchant.py`.
+4. Chiedere l'indicizzazione di `/contatti/` e `/privacy-policy/` in Search Console.
+5. Far approvare il progetto dell'agente, poi il registro dei fatti.
+6. Solo dopo: scrivere il piano (skill `superpowers:writing-plans`) e costruire.
+
 ## 30/11/2026 13:30 – Agente di indicizzazione in funzione
 
 **Obiettivo**
