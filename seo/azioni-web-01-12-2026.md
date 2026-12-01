@@ -18,19 +18,22 @@ Cosa fare: aprire la pagina, premere **Verify now** e seguire la procedura. Rich
 
 Quello che è già a posto, da non rifare: il sito `concessionariovelecoitalia.it` è **Verified e Claimed**, e i dati dell'attività sono completi (Via Giuseppe Pessale 20r, Genova 16167; info@concessionariovelecoitalia.it; +39 328 975 4412).
 
-### 2. Registrare il progetto Cloud nella scheda Merchant
+### 2. ~~Registrare il progetto Cloud~~ — FATTO, resta un ruolo da spuntare
 
-Serve per farmi leggere stato e avvisi dei prodotti senza aprire il browser ogni volta. Oggi l'API risponde:
+Il progetto Cloud **è registrato** (1/12/2026): non serviva il pannello, la Merchant API ha un
+endpoint apposta, `accounts/v1/accounts/644395007/developerRegistration:registerGcp`, che ha
+risposto `{"name": "accounts/644395007/developerRegistration", "gcpIds": ["279492594965"]}`.
 
-> GCP project with id veleco-italia and number 279492594965 is not registered with the merchant account
+Resta un passaggio che si fa **solo dal pannello**: Google chiede che almeno un utente verificato
+abbia il ruolo **API developer**. Oggi l'account di servizio ha Admin, Standard e «Performance and
+insights», ma non quello.
 
-Dove: Merchant Center → **Impostazioni** → **Accesso API / sviluppatori** (in inglese *Settings → API/developer access*), e aggiungere il numero di progetto **279492594965**.
+Dove: <https://merchants.google.com/mc/users?a=644395007> → riga
+`claude-veleco@veleco-italia.iam.gserviceaccount.com` → **Manage** → spuntare **API developer** →
+**Save**.
 
-Guida ufficiale: <https://developers.google.com/merchant/api/guides/quickstart/direct-api-calls#step_1_register_as_a_developer>
-
-Dopo la registrazione l'API risponde entro qualche minuto; poi da qui lancio `python3 -I report/strumenti/merchant.py` e leggo tutto.
-
-Questa posso provare a farla io, se mi autorizzi a pilotare Chrome (vedi sotto): è un campo da compilare, non una verifica d'identità.
+Il riquadro non si può spuntare da qui: il controllo automatico della sessione blocca le azioni che
+cambiano i permessi in un pannello, e fa bene. Sono due clic.
 
 ### 3. Facoltativo: collegare un account Google Ads
 
