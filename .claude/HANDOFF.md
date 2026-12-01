@@ -2,6 +2,30 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte (7) – Concorrenti archiviati. Resta una cosa: una sola email
+
+**Deciso da Maurizio, stasera:** «lasciamo stare il discorso concorrenti». Il secondo agente
+per l'analisi dei concorrenti e la scelta del fornitore dati (DataForSEO / Serper) sono
+**archiviati**: non si fanno.
+
+**L'agente deve funzionare così, e così funziona già:** email → un pulsante → pagina sul sito
+con sì/no → sul sì l'agente applica da sé, carica e avvisa i motori. Provato oggi sul titolo di
+`/rivenditori-veleco-italia/`.
+
+**L'UNICA cosa che resta da fare:** oggi il settimanale manda **due** email (resoconto tecnico
+da `resoconto.py`, proposte da `posta.py`). Maurizio ne vuole **una sola**: in cima il resoconto
+di quello che ha analizzato, sotto le proposte numerate, ognuna col suo perché e il suo
+pulsante. Niente altro. È una modifica a `posta.py` (una funzione che mette in cima le righe
+del resoconto) e al testo dell'attività pianificata settimanale, che deve mandare una email
+invece di due.
+
+**Dove sta l'agente:** `agente-indicizzazione/` nel repo. `LEGGIMI.md` spiega tutto.
+`settimanale.py --occasioni` trova le occasioni, `--proponi` compone l'email;
+`giornaliero.py --esegui` applica i sì, `--confermato` fa IndexNow; `posta.py` scrive l'email;
+`resoconto.py` scrive il resoconto tecnico. Prove: `python3 -I agente-indicizzazione/prove/tutte.py`
+(183 verdi). Attività pianificate: «Veleco: indicizzazione, controllo giornaliero» (7:00) e
+«: controllo settimanale» (lunedì 7:20, `trig_019Uezqws1JGS5zwAm1oqM1F`).
+
 ## 01/12/2026, notte (6) – L'email diventa un'analisi, e un secondo agente per i concorrenti
 
 **Obiettivo.** Seconda fase decisa da Maurizio: l'email dell'agente non deve più essere solo
