@@ -2,6 +2,47 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026 17:15 – Compito 1 costruito e portato attraverso cinque giri di correzione
+
+**Obiettivo**
+Compito 1 del piano: il registro dei fatti (`seo/fatti.json`) e il controllo che ne fa valere le regole (`agente-indicizzazione/fatti.py`), cioè l'unica barriera fra l'agente automatico e le pagine pubbliche del sito.
+
+**Contesto**
+Esecuzione a sottoagenti partita: un implementer fresco per compito, un revisore fresco dopo. Il compito 1 è l'unico affrontato in questa tornata, perché la revisione ha trovato buchi veri a ogni giro e ognuno ne ha aperti altri. **Dopo la compattazione l'utente non ha scritto: nessuna nuova decisione sua in questa tornata.**
+
+**Decisioni mie in questa tornata** (tutte registrate nel ledger come `Ruling:`, da correggere se non vanno)
+- Il confronto fra testo vecchio e nuovo passa da **insieme di valori** a **sequenza ordinata** (`difflib.SequenceMatcher`), su **tutto il testo** e non per blocco: con l'insieme, uno scambio fra due valori registrati (2.200 ↔ 2.850), una duplicazione o una riga spostata altrove nella pagina passavano senza approvazione.
+- La finestra di contesto intorno a un numero **non si spezza** più a fine riga né sul punto di «art. 5»: 200 caratteri prima e 80 dopo, nel testo con i tag svuotati. Più larga = blocca di più = verso giusto.
+- **Rovesciata** la regola sulle unità di prosa: un numero in `anni`/`mesi`/`giorni` è un dato da registrare **salvo** poche forme d'età elencate (solo `anni`, solo fra 50 e 110). Conseguenza voluta: «In 3 giorni ti diciamo peso e misure» ora si ferma, ed è giusto, perché CLAUDE.md vieta di scrivere i tempi di consegna sulle pagine.
+- `controlla_modifica` si accorge **da sé** del cambio di valore di un campo dei dati strutturati (`"price": "2200"` → `"2850"`), senza che il chiamante dichiari il campo: era l'ultimo modo per cui un prezzo andava online senza approvazione.
+- Giro 5 dispacciato a un **implementer fresco su opus** e non al solito: il difetto è nei dati che il solito implementer ha scritto, e l'ha riprodotto venti volte di fila.
+
+**Stato attuale**
+- Sette commit sul ramo `claude/gifted-archimedes-hxjkb6`, tutti pushati: `7602951`+`ec74b29` (compito realizzato, 33 prove), `97e3b24` (pesi dell'autonomia al manuale), `8f5ede4` (giro 1, 48), `f06a462` (giro 2, 56), `3d372a3` (giro 3, 62), `c5cf498` (giro 4, 69).
+- Registro a **57 dati**, 4 affermazioni, 4 omissioni, 15 unità, 18 campi strutturati. Invariante tenuta: ogni riga di ogni `.html` e `.js` di `public_html/` passa il controllo, con una sola riga fuori registro (il commento con «90 giorni» nella pagina Prezzi, omissione voluta).
+- **Giro 5 in corso** (in background): legare ognuna delle 20 voci `altro-*` al suo modello, perché oggi dicono tutte «dato di un altro modello» senza contesto, e quindi `40-60 km` (Cristal e ZT63) è una forma lecita accanto al Faster, che fa 45-60 km. Difetto trovato leggendo il registro, non da un revisore.
+- Compiti 2-11: **nessuna riga scritta**.
+
+**Materiali**
+- `agente-indicizzazione/fatti.py`, `agente-indicizzazione/prove/` – il controllo e le prove (`python3 -I agente-indicizzazione/prove/tutte.py`)
+- `seo/fatti.json` – il registro
+- `docs/superpowers/plans/2026-12-01-agente-indicizzazione-azioni.md` – il piano, 11 compiti
+- `.superpowers/sdd/2026-12-01-agente-indicizzazione-azioni/` – ledger, brief, rapporti e pacchetti di revisione (git-ignorato)
+
+**Punti aperti**
+- **`seo/fatti.json` va approvato da Maurizio**, in forma leggibile e non come JSON: è la legge di tutto quello che l'agente scriverà, e un numero sbagliato lì finisce online. Nessun compito che scrive sul sito parte prima.
+- Da portare nel dispaccio del compito 8: `serve_approvazione` **senza** il parametro `campo` torna sempre «non serve approvazione», quindi chi modifica una pagina deve passare il campo toccato.
+- La correzione dei pesi in `guida/autonomia` (116/100 kg) è **da caricare sul server**: online c'è ancora la versione vecchia.
+- Frase da chiarire con l'utente: se «in 3 giorni ti diciamo peso e misure» gli va bene sul sito, va nel registro come fatto approvato, non aggirata nel codice.
+- Video di verifica del Merchant Center: solo Maurizio, in showroom. Indipendente da tutto il resto.
+
+**Prossimi passi**
+1. Rapporto del giro 5, poi ri-revisione scoperta su giri 4 e 5 insieme.
+2. Chiuso il compito 1, far approvare il registro a Maurizio in forma leggibile.
+3. Compiti 2-8, poi il 9 (tre ritmi e launchd), poi l'11 (pulsanti), poi il 10 (guardiano).
+4. Revisione finale di tutto il ramo, poi `superpowers:finishing-a-development-branch`.
+5. Maurizio: clone sul Mac, `~/.veleco/ambiente.sh` con le chiavi, prova a mano, `launchctl`.
+
 ## 01/12/2026 notte (2) – Piano scritto, approvazione dall'email con un clic
 
 **Obiettivo**
