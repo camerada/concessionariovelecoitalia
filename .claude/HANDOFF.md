@@ -2,6 +2,42 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte – L'agente è costruito, ma i 37 commit sono fuori da git
+
+**Obiettivo**
+Costruire l'agente deciso stamattina: analizza le parole chiave, prepara al massimo tre proposte a settimana, le manda a Maurizio per email con un pulsante sì e uno no, e **sul sì esegue da sé** (modifica, pubblica, commit, indicizzazione). Non decide niente.
+
+**Contesto**
+Il lavoro è stato fatto da una sessione parallela aperta stamattina (`session_01CAjD1XL2wabVERTMFAENhk`, «Veleco: agente che propone ed esegue»), nel **suo** contenitore, non in questo. Quella sessione non aveva `camerada/concessionariovelecoitalia` fra le fonti autorizzate: il clone in lettura passava, il push dava 403. Ha committato tutto in locale e, non potendo spingere, ha mandato i commit all'utente come **bundle git** (`agente-propone.bundle`, 191 KB) nella scheda file della conversazione.
+
+**Stato attuale — da leggere prima di tutto il resto**
+- In **questo** contenitore e su **GitHub** il ramo `claude/gifted-archimedes-hxjkb6` è fermo a `4d32bfd`: del codice dell'agente **non c'è una riga**. `main` è a `bdd1e46`.
+- Il contenitore della sessione parallela risulta **disconnesso dal worker**, quindi i suoi 37 commit sono quasi certamente persi con il contenitore. Non ho potuto verificarlo: i messaggi fra sessioni sono bloccati dal classificatore della modalità automatica, in tutte e due le direzioni.
+- Quindi **l'unica copia del lavoro è il file `agente-propone.bundle` nella scheda file della conversazione**. Finché quella scheda c'è, il lavoro si recupera; va scaricato e rimesso in git.
+- Quello che la sessione parallela dice di aver costruito (157 prove verdi, piano in `docs/superpowers/plans/2026-12-01-agente-propone.md`, 355 righe): `occasioni.py` (Search Console → occasioni raggruppate con punteggio), `proposte.py` (occasione → proposta ammissibile, registro `proposte.jsonl`), `applica.py` (controllo delle perdite + applicazione byte per byte), `posta.py` (email con i pulsanti), `esecuzione.py` e le bandiere nei due ritmi.
+- **L'unica cosa già online**: la pagina di conferma `public_html/approva/` è caricata su Hostinger e provata per davvero — primo clic «Confermi?», conferma «Approvata», secondo tentativo 410; il segnale in `approva/esiti/` dà 403 dal web e l'API Hostinger lo legge. Quei file stanno sul server ma **non in git**, perché sono fra i 37 commit.
+
+**Decisioni dell'utente in questa tornata**
+Nessuna: non ha scritto da quando ha approvato la direzione (propone, e sul sì esegue). Restano valide quelle della sezione precedente.
+
+**Scostamenti dal progetto deciso dalla sessione parallela** (da verificare quando il codice torna in git)
+- **Gmail al posto di Brevo** per l'email: nell'ambiente non c'è nessuna chiave SMTP di Brevo, e Gmail è già attaccato.
+- **Il sì torna indietro da dentro `public_html`**: l'API Hostinger rifiuta qualunque percorso sopra la radice del sito (422). Il verbale resta fuori; dentro c'è solo un segnale protetto da `.htaccess`. Nel repo entra solo lo sha256 del gettone, mai il gettone.
+- **Regola sulle cifre più stretta** del progetto: un numero con unità o valuta è rifiutato sempre, anche se è già sulla pagina, perché la frase dell'agente diventerebbe il secondo posto dove vive il prezzo vecchio. «4 ruote» resta utilizzabile.
+
+**Punti aperti**
+- **Il bundle va rimesso in git.** Due strade: l'utente lo ricarica come allegato in questa conversazione e lo spingo io (questa sessione ha `camerada/concessionariovelecoitalia` fra le fonti autorizzate e un ramo assegnato); oppure dal Mac, in un clone del repo, `git fetch <bundle> claude/gifted-archimedes-hxjkb6:claude/gifted-archimedes-hxjkb6` e `git push -u origin claude/...`. Sul Mac, dentro la cartella che questa sessione vede (`~/claude-access`), **non c'è né il bundle né un clone del repo**: cercati, non trovati.
+- **Non toccare i prompt delle due attività pianificate** finché il codice non è su `main`: girano da lì, e cambiarli adesso romperebbe l'agente.
+- **L'attività settimanale non porta nessun connettore** (`mcp_connections: []`): non potrebbe né mandare l'email né leggere Hostinger. Va aperta su claude.ai e attivati Gmail e Hostinger. Dall'API non si fa.
+- `/approva/` è online ma fuori da git: finché non si uniscono i commit, un `git pull` + `carica.sh` dal Mac non la cancella (carica.sh non cancella niente), ma il repo e il server restano disallineati.
+- Da prima: il file della chiave IndexNow `public_html/61862ab8789f7300e8da75ab601b1de3.txt` non è sul server; la correzione dei pesi in `guida/autonomia` da verificare online; il video di verifica del Merchant Center, solo Maurizio in showroom.
+
+**Prossimi passi**
+1. Recuperare il bundle e spingere i 37 commit: è l'unica cosa urgente, tutto il resto ne dipende.
+2. Unire il ramo in `main` (`/approva/` è già online, e la regola del repo dice di unire subito dopo ogni caricamento).
+3. Solo allora: aggiornare i prompt delle due attività e attivare Gmail e Hostinger sulla settimanale.
+4. Rileggere il codice recuperato con occhi miei prima di fidarmene: non l'ho scritto io e non l'ho visto girare.
+
 ## 01/12/2026, sera – Cambio di rotta: l'agente propone e non decide
 
 **Obiettivo**
@@ -120,122 +156,12 @@ Esecuzione a sottoagenti partita: un implementer fresco per compito, un revisore
 4. Revisione finale di tutto il ramo, poi `superpowers:finishing-a-development-branch`.
 5. Maurizio: clone sul Mac, `~/.veleco/ambiente.sh` con le chiavi, prova a mano, `launchctl`.
 
-## 01/12/2026 notte (2) – Piano scritto, approvazione dall'email con un clic
+## 01/12/2026, notte e sera (riassunto delle sezioni di quella giornata)
 
-**Obiettivo**
-Scrivere il piano di costruzione dell'agente che agisce e partire con l'esecuzione a sottoagenti.
-
-**Decisioni prese (da Maurizio, in questa tornata)**
-- **Esecuzione a sottoagenti**: un sottoagente fresco per ogni compito, un revisore fresco prima del compito dopo.
-- **L'email deve portare pulsanti cliccabili** per confermare quello che l'agente propone, comprese le cose che ritiene da migliorare ma che non fanno parte del suo programma: «così le fa in automatico».
-- **Criterio del clic**: «basta che mi spieghi cosa fa e se ritengo lo approvo». Vale per ogni categoria, prezzi e condizioni compresi. In cambio l'email porta, per ogni riga che cambia, il testo di prima e quello di dopo **scritti per intero**, e una riga marcata quando si tocca un dato commerciale. La mia proposta di tenere prezzi e condizioni solo su GitHub col diff è stata superata da questa.
-
-**Scelte mie (da correggere se non vanno)**
-- La pagina di conferma è in **due passaggi**: il pulsante dell'email porta a una pagina che ripete la spiegazione con un solo «Confermo», e solo quel passaggio scrive. Non è una cautela in più: i client di posta e gli antivirus aprono i link da soli per controllarli, quindi un link che approva al primo caricamento si approverebbe da sé, in silenzio.
-- Codice usa-e-getta per proposta, scadenza a 7 giorni, risposte scritte **fuori da `public_html`** (come faceva `invia.php` della pagina delle domande) e lette dall'agente via `ssh came`, senza nessun secondo endpoint pubblico.
-- Il ritmo mensile parte il giorno 1 alle 7:40 (il progetto prevedeva due ritmi, i `.plist` sono tre).
-
-**Stato attuale**
-- `docs/superpowers/plans/2026-12-01-agente-indicizzazione-azioni.md`, **1431 righe, 11 compiti**. L'undicesimo è quello dei pulsanti e delle proposte.
-- Tre commit sul ramo `claude/gifted-archimedes-hxjkb6`, tutti pushati.
-- **Nessuna riga del codice dell'agente è ancora scritta.** L'esecuzione a sottoagenti non è partita.
-
-**Materiali**
-- `docs/superpowers/plans/2026-12-01-agente-indicizzazione-azioni.md` – il piano
-- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` – il progetto approvato
-
-**Punti aperti**
-- Le prove si lanciano con `python3 -I agente-indicizzazione/prove/tutte.py`, **non** con `unittest discover`: nel container non c'è pytest e i metodi si chiamano `prova_*`, che unittest da solo non raccoglie.
-- `seo/fatti.json` non esiste ancora: niente che scrive sul sito parte prima che Maurizio l'abbia approvato.
-- Video di verifica del Merchant Center: solo Maurizio, in showroom. Indipendente da tutto il resto.
-
-**Prossimi passi**
-1. Esecuzione a sottoagenti dal compito 1 (lanciatore delle prove, `seo/fatti.json`, `fatti.py`).
-2. Far approvare `seo/fatti.json`.
-3. Compiti 2-8, poi l'11 (pulsanti), poi il 9 (i tre ritmi e launchd), poi il 10 (guardiano).
-4. Maurizio: clone sul Mac, `~/.veleco/ambiente.sh`, prova a mano, `launchctl`.
-
-## 01/12/2026 notte – Progetto dell'agente APPROVATO, si passa al piano
-
-**Obiettivo**
-Trasformare l'agente di indicizzazione da strumento di sola analisi (guarda e manda un'email) ad agente che compie azioni concrete sul sito, sui motori e nel browser.
-
-**Contesto**
-Dopo la diagnosi del Merchant Center (chiusa: nel feed non c'è un solo problema, manca solo il video di verifica) sono state decise le ultime questioni aperte del progetto. Maurizio ha dato il via con «parti».
-
-**Decisioni prese (da Maurizio, in questa tornata)**
-- **Progetto approvato.** Parola sua: «parti».
-- **Google Ads rimandato**: «Al momento non serve Google Ads, lo facciamo dopo.» Resta il Keyword Planner in sola lettura, che non chiede né API né developer token.
-- **Merchant Center fuori dall'agente**: «non è determinante, è una cosa in più per visibilità… indicizziamo meglio le pagine, poi ci lavoriamo». La condizione che aveva posto — «a meno che il Merchant Center non ci dia delle keyword» — è stata verificata: i report della Merchant API danno titoli di prodotto e marche della concorrenza (Wimed, VEVOR, CityCoco…), **non frasi di ricerca**. Non si realizza, quindi il Merchant resta fuori.
-- **Tre ritmi, non uno** (sostituisce «una modifica al giorno, tre a settimana»): giornaliero tecnico che agisce subito sui guasti; settimanale che **legge e accumula senza toccare niente**; mensile che fa l'infornata di modifiche ai contenuti. Motivo: con 19-36 clic a settimana la differenza settimana su settimana è rumore, e Google impiega una-tre settimane a rivalutare una pagina. Confronti sempre a 28 giorni contro i 28 precedenti.
-- **Lettura delle pagine senza vincoli**: «le può leggere tutte, tanto non le fa». Resta la distinzione fra leggere (libero) e **agire**, che è limitato a Search Console e Google Ads.
-- **Chrome vero, non dedicato**: si usa il Chrome di tutti i giorni, con le sue sessioni Google già dentro. Il Mac è sempre acceso e non va in stop.
-
-**Stato attuale**
-- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` portato a 439 righe e allineato: stato «approvato», vincoli riscritti (AppleScript invece di porta di debug e Playwright), sezione del ritmo riscritta con i tre ritmi, sezione del browser riscritta, tabella delle impostazioni sul Mac corretta.
-- Verificato sul Mac l'1/12 che le tre schede utili (Search Console Veleco, Google Ads camecomunicazione, profilo Google) si leggono con `chrome-scheda.applescript`, che trova la scheda in qualsiasi finestra.
-- **Nessuna riga del codice dell'agente è ancora scritta.**
-
-**Materiali**
-- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` – il progetto approvato
-- `seo/azioni-web-01-12-2026.md` – azioni A/B/C, con i blocchi da incollare in Claude su Chrome
-- `report/strumenti/merchant.py` – stato conto, avvisi, prodotti per codice e gravità
-- `agente-indicizzazione/` – l'agente attuale, di sola analisi
-- Sul Mac: `/Users/mauri/claude-access/veleco/chrome-scheda.applescript` (trova la scheda in qualsiasi finestra ed esegue JS) e `chrome-elenco.applescript`
-
-**Punti aperti**
-- `seo/fatti.json` non esiste ancora. È il primo passo della costruzione: senza il registro dei fatti approvato, l'agente non può scrivere una riga sul sito.
-- **Video di verifica dell'attività** sul Merchant Center: solo Maurizio, in showroom. Unica cosa che sblocca i due Faster. Google non chiede documenti, solo il video.
-- Reso a 14 giorni: impostato nel pannello ma l'API legge ancora `policy: {}`. Da ricontrollare.
-- Collegamento Merchant ↔ Google Ads: rimandato, non serve finché non si fa pubblicità.
-- Redirect dei vecchi indirizzi WordPress: proposta a priorità bassa, da approvare.
-- Connettore Gmail sulle due attività pianificate cloud: da attivare una volta su claude.ai.
-
-**Prossimi passi**
-1. Piano di costruzione con `superpowers:writing-plans`.
-2. `seo/fatti.json` compilato e fatto approvare.
-3. File dell'agente: istruzioni dei tre ritmi, `.plist` di launchd, script di avvio con log, blocco anti-sovrapposizione, `~/.veleco/permessi.json`, `mac/chrome-scheda.applescript` nel repo.
-4. Maurizio: clone sul Mac, `~/.veleco/ambiente.sh` con le chiavi, prova a mano, poi `launchctl`.
-5. In parallelo e indipendente: il video di verifica in showroom.
-
-## 01/12/2026 sera – Merchant letto dall'API, due scoperte sull'indicizzazione
-
-**Obiettivo**
-Chiudere le azioni web in sospeso (Merchant Center in testa) prima di scrivere le regole dell'agente che agisce.
-
-**Fatto in questa tornata**
-- **Progetto Cloud registrato senza passare dal pannello**: `POST accounts/v1/accounts/644395007/developerRegistration:registerGcp` con `{"developerEmail": "mcamerada@gmail.com"}` → `gcpIds: ["279492594965"]`. Esiste solo `v1` (v1beta dà 404). Poi Maurizio ha dato all'account di servizio il ruolo **API developer** dal pannello: Google vuole almeno un utente *verificato* con quel ruolo, altrimenti risponde 401 anche a progetto registrato.
-- **Merchant Center ora leggibile da qui**: `python3 -I report/strumenti/merchant.py`. Lo strumento ora raggruppa i problemi per codice e gravità (prima due avvisi sembravano venti).
-- **Esito della diagnosi, definitivo: nel feed non c'è un solo problema.** I due Faster hanno due avvisi. (1) `verification_required` DISAPPROVED su **tutte** le destinazioni, schede gratuite comprese: è l'unica cosa che tiene i prodotti fuori da Google. (2) `personal_hardships_policy_violation` solo su DISPLAY_ADS, DEMAND_GEN_ADS e DEMAND_GEN_ADS_DISCOVER_SURFACE, **non** su Shopping né sulle schede gratuite: è la policy sulla pubblicità personalizzata che Google applica agli ausili per la mobilità. **Non si inseguie**: l'unico modo di toglierla sarebbe nascondere a chi serve lo scooter.
-- **IndexNow**: la chiave era già online. Segnalate `/contatti/` e `/privacy-policy/` → Bing 200, Yandex 200.
-- Aggiornati `CLAUDE.md`, `seo/merchant-center.md` (due sezioni nuove e corretta la riga dell'8/11 su «Free shipping»: la consegna compresa non scade, scadono solo i tre accessori) e il progetto dell'agente (sezione «IndexNow: non solo le pagine cambiate»).
-- Creato `seo/azioni-web-01-12-2026.md`: azioni divise in A (solo Maurizio), B (posso io nel browser), C (blocchi pronti da incollare in Claude su Chrome).
-
-**Due scoperte da riferire**
-1. **`/contatti/` non è orfana.** La nota del 30/11 era sbagliata: **26 pagine** del sito la linkano, home compresa. La proposta di aggiungere un link interno, in attesa del via, **è inutile**. Lo stato «Discovered – currently not indexed» è una scelta di Google, non un problema di collegamenti.
-2. **Vecchi indirizzi WordPress che danno 404.** Google arriva a `/contatti/` da `/scooter-disabili-anziani/` e da `/shop/veleco-cristal-3-ruote-anziani-disabili/?add-to-cart=5974`: tutti e due 404. Il `.htaccess` copre `^shop/?$` esatto ma non `^shop/.*`. **Però**: in 480 giorni di Search Console nessuno di questi vecchi indirizzi ha una sola impressione (l'unico fuori sitemap è `http://` della home, 1 impressione). Quindi il redirect 301 serve a non far sprecare scansioni a Google, non a recuperare traffico: priorità bassa, da approvare.
-
-**Punti aperti**
-- **Reso a 14 giorni: non risulta salvato.** Maurizio ha impostato nel pannello «Window 14 days» e la Policy url con `#recesso`, ma dopo oltre cinque minuti l'API restituisce ancora `policy: {}` e `returnPolicyUri` senza l'ancora. Da ricontrollare nel pannello (`/mc/returnpolicies/adsorganic/standard/edit?a=644395007&policyId=9470088181`): forse il salvataggio è stato rifiutato da un campo obbligatorio. La Merchant API v1 non ha il PATCH, quindi da qui non si può scrivere.
-- **Verifica dei dati dell'attività**: solo Maurizio, video in showroom (martedì-sabato 10-20). È l'unica cosa che sblocca i due Faster.
-- *Shipping cost* «Incomplete» nello Store quality: la spedizione è completamente dichiarata nell'API, quindi è probabile che sia il punteggio senza dati (0 prodotti approvati). Pulsante «Fix» non ancora aperto.
-- Richiesta di indicizzazione di `/contatti/` e `/privacy-policy/` in Search Console: non fatta. Il deep link `/search-console/inspect?...` dà 404, il «Controlla URL» si usa dal campo in cima alla pagina. Resta a Maurizio col blocco C2.
-- Il progetto dell'agente **non è approvato**. Nessuna riga del codice nuovo scritta.
-- `seo/fatti.json` non esiste ancora.
-
-**Nota tecnica**
-Il Chrome del Mac si pilota solo con questa forma di comando (il `cd … && osascript …` viene negato):
-`osascript /Users/mauri/claude-access/veleco/chrome-leggi.applescript "https://…"`
-`osascript /Users/mauri/claude-access/veleco/chrome-leggi.applescript "ATTIVA" "<JS corto>"`
-JS corto e senza IIFE. Tutto ciò che clicca pulsanti o tocca permessi viene bloccato a tratti.
-
-**Prossimi passi**
-1. Far ricontrollare a Maurizio il salvataggio dei 14 giorni sul reso.
-2. Verifica dei dati dell'attività sul Merchant Center (solo lui).
-3. Richiesta di indicizzazione delle due pagine (blocco C2).
-4. Decidere sul redirect dei vecchi indirizzi WordPress (priorità bassa).
-5. Far approvare il progetto dell'agente, poi il registro dei fatti.
-6. Solo dopo: piano con `superpowers:writing-plans` e costruzione.
+- **Progetto approvato e piano scritto.** Maurizio ha approvato il progetto dell'agente e poi, la stessa notte, ha chiesto che l'approvazione delle proposte arrivasse **dall'email con un clic**, non da una risposta scritta: da qui la pagina di conferma e i pulsantini. Criterio suo: «basta che mi spieghi cosa fa e se ritengo lo approvo». Il piano di allora era a 11 compiti; è stato cancellato e riscritto a 6 quando la rotta è cambiata (sezione «Cambio di rotta»).
+- **Merchant Center leggibile dall'API.** Registrato il progetto Cloud con `registerGcp` e dato il ruolo *API developer* all'account di servizio: Google vuole almeno un utente verificato con quel ruolo. Nel feed non c'è un solo problema. I due Faster hanno due avvisi: `verification_required` su tutte le destinazioni (si toglie **solo** col video in showroom, e tiene i prodotti fuori da Google) e `personal_hardships_policy_violation` solo sulla pubblicità personalizzata, che **non si insegue**: non blocca né le schede gratuite né Shopping, e l'unico modo di toglierla sarebbe nascondere a chi serve lo scooter. Collegamento con Google Ads rimandato da Maurizio: non serve finché non si fa pubblicità. Trovato un collegamento **WooCommerce** residuo del vecchio sito WordPress, immutabile dall'API: forse è il motivo per cui Google conosce ancora i vecchi indirizzi `/shop/...`.
+- **Due scoperte sull'indicizzazione.** `/contatti/` **non è orfana**: 26 pagine del sito la linkano, home compresa — la nota del 30/11 era sbagliata e la proposta di aggiungere un link interno è archiviata. E in 480 giorni di Search Console **nessun indirizzo fuori dalla sitemap ha impressioni** tranne la home in `http://`: il redirect dei vecchi indirizzi WordPress servirebbe solo a non sprecare scansioni, priorità bassa.
+- **Pilotare Chrome sul Mac**: `osascript /Users/mauri/claude-access/veleco/chrome-scheda.applescript "<pezzo di indirizzo>" "<JS>"` trova la scheda in qualsiasi finestra e vi esegue il JavaScript. I clic passano, le letture del testo di pagina vengono spesso negate dal classificatore.
 
 ## 30/11–01/12/2026 – Riassunto delle sezioni più vecchie
 
