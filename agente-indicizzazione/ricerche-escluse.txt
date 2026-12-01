@@ -10,10 +10,15 @@
 #
 #   scooter da corsa      una ricerca (o un pezzo di ricerca) da NON lavorare mai,
 #                         anche se la regola la direbbe congrua
-#   +scooter senza patente   il contrario: da lavorare, anche se la regola la scarterebbe
+#   +scooter da giardino  il contrario: da lavorare, anche se la regola la scarterebbe
 #
 # Il confronto non guarda accenti ne' maiuscole, e basta che la voce compaia dentro la
 # ricerca: «motorino» prende anche «motorino elettrico senza patente».
 # Un «mai» batte sempre un «+».
 #
-# Per ora nessuna eccezione: la regola da sola si comporta bene sui dati veri dell'1/12/2026.
+# Deciso da Maurizio l'1/12/2026: «meglio fuori, non sono in target». Le due ricerche sul
+# «senza patente» restano fuori anche se abbiamo la pagina
+# /scooter-elettrico-senza-patente-anziani/: da sole prendono chi cerca un cinquantino.
+# Scritte qui per nome, non lasciate alla regola generale, perche' la decisione e' sua.
+scooter senza patente
+scooter elettrico senza patente e assicurazione
