@@ -245,7 +245,9 @@ negozio «online» a sufficienza.
   **Delivery time 10-90 business days**, **Shipping cost: Free shipping**. Google conferma:
   «Your shipping information has been added to Merchant Center». Il passaggio a «Free
   shipping» è stato obbligato: l'editor rifiuta lo zero come tariffa fissa («Enter a number
-  0.01 or greater»). **Da rivedere dopo il 31/12**, quando la consegna compresa finisce.
+  0.01 or greater»). ~~Da rivedere dopo il 31/12~~ — **no: «Free shipping» resta**. L'8/11
+  Maurizio ha deciso che la consegna compresa nel prezzo non è una promozione a scadenza, è
+  come lavoriamo; a scadere il 31/12 sono solo i tre accessori in regalo.
 - **Riesame chiesto**, una volta sola, l'8/11, dalla pagina «Setup and policy issues
   affecting all products» (routing `RDAX`, reference `644395007`), scegliendo **«I fixed the
   issue»** (l'altra voce è «I disagree with the issue») e spuntando «I confirm that I've
@@ -258,3 +260,53 @@ negozio «online» a sufficienza.
   progress», e un avviso giallo **«No Google Ads account linked»** visto sulla stessa pagina.
   L'account Ads «Concessionario Veleco» esiste (aperto il 3/11, vuoto): collegarlo non serve
   alle schede gratuite, è una scelta da fare quando si parlerà di campagne.
+
+### Letto dall'API l'1/12/2026
+
+Da questa data la scheda si legge con `python3 -I report/strumenti/merchant.py`, che raggruppa
+i problemi per codice e gravità. Due cose fatte una volta sola per arrivarci: il progetto Cloud
+registrato con `POST accounts/v1/accounts/644395007/developerRegistration:registerGcp`, e il
+ruolo **API developer** dato all'account di servizio dal pannello (Access and services →
+Manage), perché Google vuole almeno un utente verificato che lo abbia.
+
+**Nel feed non c'è un problema.** I due Faster hanno esattamente due avvisi:
+
+| Codice | Gravità | Destinazioni colpite |
+|---|---|---|
+| `verification_required` | DISAPPROVED | tutte, **FREE_LISTINGS compreso** |
+| `personal_hardships_policy_violation` | DISAPPROVED | solo DISPLAY_ADS, DEMAND_GEN_ADS, DEMAND_GEN_ADS_DISCOVER_SURFACE (NOT_IMPACTED su VIDEO_ADS) |
+
+Quindi **l'unica cosa che tiene i prodotti fuori da Google è la verifica dei dati
+dell'attività**. La policy sulla pubblicità personalizzata **non va inseguita**: non colpisce
+né le schede gratuite né Shopping, Google la applica agli ausili per la mobilità perché
+riguardano salute e disabilità, e l'unico modo di togliercela sarebbe nascondere a chi serve
+lo scooter.
+
+### Politica di reso: c'è, manca solo la finestra
+
+Letta dall'API (`accounts/v1/accounts/644395007/onlineReturnPolicies`, id `9470088181`), e
+combacia con l'art. 10 delle condizioni di vendita in ogni campo:
+
+| Campo | Valore | Art. 10 dice |
+|---|---|---|
+| `countries` | IT | — |
+| `returnMethods` | IN_STORE, BY_MAIL | «spedisci… oppure consegnalo a mano presso lo showroom» |
+| `itemConditions` | NEW | «in condizioni pari al nuovo, con imballo originale integro» |
+| `returnShippingFee` | CUSTOMER_PAYING_ACTUAL_FEE | «le spese di spedizione per la restituzione sono a tuo carico» |
+| `processRefundDays` | 15 | «il rimborso avviene entro 15 giorni dal ricevimento del reso» |
+| `returnPolicyUri` | `/condizioni-vendita/` | (si potrebbe puntare a `#recesso`) |
+| **`policy`** | **vuoto** | **«entro 14 giorni solari dalla data di ricevimento»** |
+
+Il campo vuoto è il motivo per cui *Return window* risulta **Incomplete**. Il valore da
+mettere, confermato da Maurizio l'1/12/2026, è **14 giorni dalla consegna** (il recesso di
+legge per i consumatori).
+
+**Non si può fare dall'API**: la Merchant API v1 ha solo lettura, creazione e cancellazione
+delle politiche di reso, non l'aggiornamento (`PATCH` risponde 404), e v1beta non è
+raggiungibile. Creare una seconda politica per l'Italia per aggirare il limite non si fa: è una
+condizione contrattuale sul conto di un cliente. Si fa dal pannello: menù **Shipping and
+returns** (oppure il pulsante **Fix** accanto a *Return window* nella Store quality), e si
+imposta la finestra di reso a **14 giorni dalla consegna**.
+
+*Shipping cost* resta **Incomplete** e non è ancora stato aperto: da guardare col pulsante
+**Fix** accanto alla voce.
