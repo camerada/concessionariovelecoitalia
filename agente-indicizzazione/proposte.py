@@ -8,7 +8,7 @@ generazione al momento dell'esecuzione.
 `prepara` non inventa il testo: lo controlla. Il testo lo scrive chi compone la proposta, con le
 parole del sito; qui si verifica che sia ammissibile, e in caso contrario si dice perche'.
 """
-import datetime, hashlib, json, os, re, sys
+import datetime, hashlib, html as modulo_html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comune as C
 import occasioni as O
@@ -38,9 +38,19 @@ REGISTRO = os.path.join(C.STATO, "proposte.jsonl")
 
 
 # ---------------------------------------------------------------- la regola sulle cifre
+def in_chiaro(testo):
+    """Il testo con le entita' HTML sciolte e i tag via.
+
+    Senza questo passaggio «2.200 &euro;» non sembra un prezzo, perche' fra il numero e la
+    parola «euro» c'e' una «&»: una proposta con un prezzo scritto con le entita' passerebbe
+    tutti i controlli. Succede davvero, perche' sul sito gli euro si scrivono cosi'.
+    """
+    return modulo_html.unescape(re.sub(r"<[^>]+>", " ", testo))
+
+
 def cifre(testo):
     """I numeri del testo, come stringhe intere: «2.200», «4», «116»."""
-    return re.findall(r"\d+(?:[.,]\d+)*", testo)
+    return re.findall(r"\d+(?:[.,]\d+)*", in_chiaro(testo))
 
 
 def con_unita(testo):
@@ -49,7 +59,7 @@ def con_unita(testo):
     Sono quelli che il progetto chiama «cifre» e che l'agente non tocca: prezzi, peso, autonomia,
     portata, tempi. «4 ruote» non e' uno di questi, perche' «ruote» non e' un'unita'.
     """
-    return CIFRA_CON_UNITA.findall(testo)
+    return CIFRA_CON_UNITA.findall(in_chiaro(testo))
 
 
 def cifre_ammesse(testo, pagina_html):

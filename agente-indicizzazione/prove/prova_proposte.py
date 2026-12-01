@@ -227,3 +227,25 @@ class ProveCifreConUnita(unittest.TestCase):
                               "<p>I rivenditori lo vendono a 2.200 €.</p>", "paragrafo",
                               '<p id="fine">', "2026-12-07")
         self.assertIn("prezzo", motivo.lower())
+
+
+class ProveCifreScritteConLeEntita(unittest.TestCase):
+    """Sul sito gli euro si scrivono «&euro;»: un prezzo cosi' non deve sfuggire."""
+
+    def prova_euro_come_entita_e_un_prezzo(self):
+        ok, numeri = P.cifre_ammesse("<p>Costa 2.200 &euro;.</p>", "<p>2.200 &euro;</p>")
+        self.assertFalse(ok)
+        self.assertIn("2.200", numeri)
+
+    def prova_euro_come_entita_numerica_e_un_prezzo(self):
+        self.assertFalse(P.cifre_ammesse("<p>Costa 2.200 &#8364;.</p>", "<p>x</p>")[0])
+
+    def prova_una_cifra_dentro_un_tag_non_si_conta(self):
+        # il «4» di un nome di classe non e' un dato della pagina
+        self.assertEqual(P.cifre('<p class="col4">niente numeri</p>'), [])
+
+    def prova_prepara_ferma_il_prezzo_scritto_con_le_entita(self):
+        p, motivo = P.prepara(occasione(), PAGINA, "<p>Un Faster costa 2.200 &euro;.</p>",
+                              "paragrafo", '<p id="fine">', "2026-12-07")
+        self.assertIsNone(p)
+        self.assertIn("prezzo", motivo.lower())

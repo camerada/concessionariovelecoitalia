@@ -327,7 +327,7 @@ Subito dopo il caricamento, unire il ramo in `main`.
   `giornaliero.py --esegui` prende gli esiti letti dalla sessione e torna cosa ha applicato e cosa
   va caricato.
 
-- [ ] **Step 1: Prove che falliscono**
+- [x] **Step 1: Prove che falliscono**
 
 Con `stato/ferma` presente, i due ritmi escono subito, non toccano niente e lo dicono. Senza esiti,
 il giornaliero fa i suoi controlli di oggi e non applica niente. Con un esito «no», la proposta
@@ -335,7 +335,7 @@ diventa `scartata` con il motivo e non si ripropone. Con un esito «sì», il gi
 l'elenco dei file da caricare e la proposta diventa `applicata` solo **dopo** che chi chiama
 conferma il caricamento.
 
-- [ ] **Step 2: Innestare**
+- [x] **Step 2: Innestare**
 
 Nel giornaliero, dopo i controlli di oggi: leggi gli esiti passati dalla sessione, applica quello
 che è approvato, torna i file da caricare. Nel settimanale, dopo l'analisi di oggi: le occasioni,
@@ -343,7 +343,8 @@ le proposte, l'email, la verifica a 28 giorni delle applicate (clic e impression
 è peggiorata, una proposta di ritorno alla versione precedente — proposta, non applicata). Il
 guardiano: se l'ultimo giro di un ritmo è più vecchio del dovuto, il resoconto lo dice in cima.
 
-- [ ] **Step 3: Aggiornare LEGGIMI e i prompt**
+- [x] **Step 3: Aggiornare LEGGIMI** — i prompt restano da aggiornare: le attività
+girano su `main` da GitHub, e finché il codice non è spinto cambiarli romperebbe l'agente.
 
 Riscrivere `LEGGIMI.md`: l'agente ora propone ed esegue sul sì, con la tabella dei freni e il modo
 di fermarlo. **Solo quando le prove passano e il giro di prova del Compito 5 è andato bene**,

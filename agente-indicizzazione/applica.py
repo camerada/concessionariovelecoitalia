@@ -203,3 +203,8 @@ def pronte(proposte_aperte, esiti, oggi):
 def da_scartare(proposte_aperte, esiti, oggi):
     """Le proposte a cui Maurizio ha detto no: si segnano e non si ripropongono mai piu'."""
     return _validi(proposte_aperte, esiti, oggi, "no")[0]
+
+
+def scadute(proposte_aperte, oggi):
+    """Gli ident delle proposte aperte il cui gettone e' scaduto senza risposta."""
+    return P.da_scadere(proposte_aperte, oggi)

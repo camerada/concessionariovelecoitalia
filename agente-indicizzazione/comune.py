@@ -132,3 +132,19 @@ def annota_storico(voce):
 
 def oggi():
     return datetime.date.today().isoformat()
+
+
+# ---------------------------------------------------------------- interruttore di stop
+def fermo(cartella=None):
+    """Vero se c'e' il file `stato/ferma`: allora nessun ritmo tocca niente."""
+    return os.path.exists(os.path.join(cartella or STATO, "ferma"))
+
+
+def motivo_fermo(cartella=None):
+    """Quello che c'e' scritto dentro `ferma`, se c'e' scritto qualcosa."""
+    p = os.path.join(cartella or STATO, "ferma")
+    try:
+        with open(p, encoding="utf-8") as f:
+            return f.read().strip()
+    except Exception:
+        return ""

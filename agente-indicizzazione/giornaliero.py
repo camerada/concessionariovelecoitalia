@@ -11,6 +11,8 @@ Uso:  python3 -I agente-indicizzazione/giornaliero.py
 import json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comune as C
+import esecuzione as E
+import proposte as P
 
 AMBITO = "https://www.googleapis.com/auth/webmasters"
 
@@ -68,7 +70,62 @@ def indexnow(indirizzi, problemi, note):
     return esiti
 
 
+RADICE_SITO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "public_html")
+
+
+def esegui():
+    """`--esegui`: applica quello che Maurizio ha approvato.
+
+    Gli esiti arrivano dallo standard input: li legge la sessione da `approva/esiti/` con il
+    connettore Hostinger, perche' da Python quel connettore non si raggiunge.
+    """
+    try:
+        esiti = json.load(sys.stdin)
+    except Exception as e:
+        print(json.dumps({"errore": "esiti illeggibili sullo standard input: %s" % e}))
+        return 1
+    if not isinstance(esiti, list):
+        esiti = [esiti]
+    r = E.esegui_approvate(esiti, C.oggi(), RADICE_SITO,
+                           percorso_letti=os.path.join(C.STATO, "esiti-letti.json"))
+    print(json.dumps(r, ensure_ascii=False, indent=1))
+    return 0
+
+
+def confermato(identificativi):
+    """`--confermato`: i file sono online, quindi adesso le proposte sono applicate.
+
+    Da qui parte anche IndexNow per le pagine toccate.
+    """
+    fatti = E.conferma_caricamento(identificativi)
+    pagine = []
+    for v in P.ultime(P.leggi_registro()):
+        if v.get("ident") in fatti and v.get("pagina"):
+            pagine.append(v["pagina"])
+    problemi, note = [], []
+    esiti = indexnow(sorted(set(pagine)), problemi, note) if pagine else []
+    print(json.dumps({"applicate": fatti, "indexnow": esiti,
+                      "problemi": problemi, "note": note}, ensure_ascii=False, indent=1))
+    return 0
+
+
 def main():
+    if "--esegui" in sys.argv:
+        return esegui()
+    if "--confermato" in sys.argv:
+        i = sys.argv.index("--confermato")
+        return confermato([a for a in sys.argv[i + 1:] if not a.startswith("--")])
+
+    if C.fermo():
+        print(json.dumps({"data": C.oggi(), "tipo": "giornaliero", "fermo": True,
+                          "problemi": [], "note": [], "righe": [
+                              "FERMO: c'e' il file agente-indicizzazione/stato/ferma%s. "
+                              "Non ho toccato niente."
+                              % ((" (" + C.motivo_fermo() + ")") if C.motivo_fermo() else "")]},
+                         ensure_ascii=False, indent=1))
+        return 0
+
     problemi = []   # (gravita, titolo, dettaglio)
     note = []
     righe = []
@@ -176,6 +233,19 @@ def main():
                                   "stato": r.get("coverageState"), "robots": r.get("robotsTxtState")})
         if ispezioni:
             righe.append("Ispezionate %d pagine nuove o modificate su Search Console." % len(ispezioni))
+
+    # ---------------------------------------------------------------- guardiano
+    storico = []
+    percorso_storico = os.path.join(C.STATO, "storico.jsonl")
+    if os.path.exists(percorso_storico):
+        with open(percorso_storico, encoding="utf-8") as f:
+            for r in f:
+                try:
+                    storico.append(json.loads(r))
+                except Exception:
+                    continue
+    for avviso in E.guardiano(storico, C.oggi()):
+        problemi.append(("media", "Un ritmo non gira", avviso))
 
     # ---------------------------------------------------------------- esito
     C.salva("sitemap-precedente.json", pagine)
