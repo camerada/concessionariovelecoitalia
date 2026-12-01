@@ -283,9 +283,11 @@ clic dal cloud non si può fare.
 - Produces: `../approvazioni/<ident>-<data>.json` (il verbale, fuori dal sito) e
   `approva/esiti/<impronta>.json` (il segnale che l'agente legge).
 
-- [ ] **Step 1: Prove che falliscono**
+- [x] **Step 1: Prove che falliscono**
 
-Le prove sono in Python e girano sul **testo** del PHP, non sul PHP (qui non c'è un interprete):
+Le prove girano **il PHP davvero**: nel contenitore c'è `php` 8.3, e la pagina si esegue a riga
+di comando riempiendo `$_GET`, `$_POST` e `$_SERVER` (niente socket, niente rete). Se il PHP non
+c'è, si saltano invece di dare un falso verde. Coprono:
 controllano che il file contenga `noindex`, che non ci sia nessun `echo` di `$_GET` senza
 `htmlspecialchars`, che il primo passo non scriva niente (si cerca che `file_put_contents` stia
 solo nel ramo del POST), che il verbale vada in un percorso che esce da `public_html`, e che il
@@ -293,7 +295,7 @@ file di `aperte/` venga cancellato quando la risposta è registrata. Più una pr
 Python che legge gli esiti: un esito la cui impronta non sta nel registro viene ignorato con una
 nota; un esito oltre la scadenza viene ignorato; due esiti uguali valgono per uno.
 
-- [ ] **Step 2: Scrivere la pagina**
+- [x] **Step 2: Scrivere la pagina**
 
 Due passi. Primo (GET): legge `p`, `g`, `r`, calcola `sha256(g)`, cerca `aperte/<impronta>.json`;
 se non c'è o è scaduto dice «questa proposta non è più aperta» e si ferma. Se c'è, rimostra la
@@ -304,7 +306,7 @@ così il gettone è usa-e-getta, e ringrazia. Stile minimo, preso dalla testata 
 cookie, niente Analytics, `noindex` nel meta e in `X-Robots-Tag`. `esiti/` e `aperte/` hanno un
 `.htaccess` che nega tutto al web: la sessione le legge con l'API, che legge il disco.
 
-- [ ] **Step 3: Caricare e provare sul serio**
+- [x] **Step 3: Caricare e provare sul serio**
 
 Caricare `approva/` con l'API Hostinger, verificare con `hosting_files_website-content` che
 `esiti/` sia leggibile dall'API mentre dal web risponde 403, fare un giro di prova con una proposta
