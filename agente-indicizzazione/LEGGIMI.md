@@ -141,6 +141,13 @@ nel browser l'1/12/2026 in tutte le forme: risponde sempre 404, mentre le altre 
 stessa applicazione rispondono. Quindi si dà l'indirizzo da copiare, non un link che si
 romperebbe in silenzio.
 
+**Chi preme il pulsante.** Non Claude Code dalla sessione cloud: il classificatore della
+modalità automatica nega qualunque scrittura nella pagina, anche il solo `focus()` sulla casella
+(provato l'1/12/2026; navigazioni e letture invece passano). Lo preme Maurizio, oppure **Claude
+nell'app desktop**, che guida Chrome: il prompt pronto è in
+`agente-indicizzazione/prompt-indicizzazione-chrome.md`, si incolla sostituendo l'elenco degli
+indirizzi con quelli dell'email.
+
 Perché non lo fa l'agente da sé: **per le pagine normali Google non ha nessuna API**.
 L'Indexing API vale solo per annunci di lavoro e dirette, e il pulsante di Search Console non
 ha un equivalente da chiamare. A Bing e Yandex invece ci pensa il controllo giornaliero da
