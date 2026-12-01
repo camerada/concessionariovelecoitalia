@@ -8,10 +8,11 @@ Il token si crea a mano (JWT firmato con openssl): non servono librerie Google.
 
 Due cose fatte il 13/11/2026 sul progetto Cloud `veleco-italia` (279492594965):
 accese `merchantapi.googleapis.com` e `shoppingcontent.googleapis.com`.
-La Content API for Shopping e' stata dismessa il 18/8/2026, quindi si usa la Merchant API,
-che pero' vuole il progetto Cloud REGISTRATO nella scheda Merchant: si fa una volta sola
-da Merchant Center (Impostazioni -> Accesso API / sviluppatori). Finche' non e' fatto,
-questo comando lo dice e si ferma.
+La Content API for Shopping e' stata dismessa il 18/8/2026, quindi si usa la Merchant API.
+Il progetto Cloud e' stato registrato l'1/12/2026 con
+`accounts/v1/accounts/644395007/developerRegistration:registerGcp`, e all'account di
+servizio e' stato dato il ruolo API developer dal pannello (serve almeno un utente
+verificato che lo abbia). Se la registrazione si perdesse, questo comando lo dice e si ferma.
 
 Uso:
     python3 -I report/strumenti/merchant.py
@@ -60,10 +61,12 @@ def non_registrato(d):
 
 
 def spiega_registrazione():
-    print("Il progetto Cloud `veleco-italia` (279492594965) non e' ancora registrato nella")
-    print("scheda Merchant 644395007. Si fa una volta sola, da Merchant Center:")
-    print("  Impostazioni -> Accesso API / sviluppatori -> collega il progetto Cloud.")
-    print("Fatto quello, questo comando legge stato del conto, avvisi e prodotti.")
+    print("Il progetto Cloud `veleco-italia` (279492594965) non risulta registrato nella")
+    print("scheda Merchant 644395007. Si rifa' con una chiamata sola:")
+    print("  POST https://merchantapi.googleapis.com/accounts/v1/accounts/644395007/" )
+    print("       developerRegistration:registerGcp   corpo: {\"developerEmail\": \"...\"}")
+    print("Poi serve che almeno un utente verificato abbia il ruolo API developer:")
+    print("  Merchant Center -> Access and services -> Manage -> API developer -> Save.")
 
 
 def main():
@@ -115,9 +118,16 @@ def main():
                 ",".join(d.get("approvedCountries") or []) or "-",
                 ",".join(d.get("disapprovedCountries") or []) or "-",
                 ",".join(d.get("pendingCountries") or []) or "-"))
+        # Un problema arriva ripetuto per ogni destinazione: si raggruppa, altrimenti
+        # due soli problemi sembrano venti.
+        agg = {}
         for q in st.get("itemLevelIssues", []) or []:
-            print("    [%s] %s" % (q.get("resolution"), q.get("description")))
-            if q.get("detail"): print("          %s" % q["detail"])
+            k = (q.get("code"), q.get("severity"), q.get("description"), q.get("detail"))
+            agg.setdefault(k, []).append(q.get("reportingContext") or "?")
+        for (code, grav, desc, dett), ctx in sorted(agg.items()):
+            print("    [%s] %s  (%s)" % (grav, desc, code))
+            print("          dove: %s" % ", ".join(sorted(set(ctx))))
+            if dett: print("          %s" % dett)
 
 
 if __name__ == "__main__":
