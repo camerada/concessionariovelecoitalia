@@ -96,8 +96,10 @@ def _numero(s):
     if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", s):
         s = s.replace(".", "")
     s = s.replace(",", ".")
-    d = decimal.Decimal(s).normalize()
-    return format(d, "f")
+    try:
+        return format(decimal.Decimal(s).normalize(), "f")
+    except decimal.InvalidOperation:  # "1.2.3 kg": non e' un numero, resta com'e' e non risultera' dal registro
+        return s
 
 
 def _normalizza(num, unita):

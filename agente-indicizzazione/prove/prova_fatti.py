@@ -167,6 +167,10 @@ class ProvaCasiLimite(unittest.TestCase):
         self.assertFalse(ok)
         self.assertTrue(any("forma" in m for m in motivi))
 
+    def prova_un_numero_strano_non_manda_in_errore(self):
+        ok, _ = fatti.controlla("Versione 1.2.3 kg e 31.12.2026 h.", R)
+        self.assertFalse(ok)
+
 
 class ProvaServeApprovazioneAltri(unittest.TestCase):
     def prova_la_home_e_una_pagina_in_sitemap(self):
