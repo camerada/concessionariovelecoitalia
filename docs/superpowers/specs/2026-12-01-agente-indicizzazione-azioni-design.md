@@ -1,6 +1,6 @@
 # Agente di indicizzazione che agisce — progetto
 
-Data: 1/12/2026 · Deciso con Maurizio in sessione · Stato: da approvare
+Data: 1/12/2026 · Deciso con Maurizio in sessione · **Stato: approvato da Maurizio l'1/12/2026**
 
 ## Intento
 
@@ -59,9 +59,9 @@ nel risultato), e frasi con molte impressioni dove siamo **a un passo** dalla pr
 | Vincolo | Verifica |
 |---|---|
 | **Google non ha API per «Richiedi indicizzazione»** | L'Indexing API vale solo per annunci di lavoro ed eventi. Il pulsante esiste solo nel browser |
-| **Una sessione cloud non può raggiungere il Mac da sola** | L'aggancio richiede un clic umano ogni volta: nessun permesso lo rende automatico |
-| **Claude in Chrome non si avvia da solo** | L'estensione la apre una persona dal pannello laterale |
-| **Chrome ≥136 ignora la porta di debug sul profilo predefinito** | Serve un profilo dedicato con `--user-data-dir` diverso ([Google](https://developer.chrome.com/blog/remote-debugging-port?hl=it)) |
+| **Una sessione cloud non può pilotare il Mac da sola** | L'aggancio richiede un clic umano ogni volta. È il motivo per cui l'agente vive sul Mac, non un problema aperto |
+| **Il Chrome di Maurizio si pilota con AppleScript** | Verificato l'1/12/2026: `osascript chrome-scheda.applescript "<pezzo di indirizzo>" "<JS>"` trova la scheda in qualsiasi finestra, la porta davanti e vi esegue JavaScript. Niente porta di debug, niente profilo dedicato, niente Playwright |
+| **Il Mac è sempre acceso, non va in stop, e Chrome resta loggato** | Dichiarato da Maurizio l'1/12/2026. Restano aperte le schede di Search Console (Veleco), Google Ads (camecomunicazione, per Keyword Planner) e il profilo Google. Tutte e tre lette e verificate l'1/12 |
 | **Claude non interattivo nega quello che non è preapprovato** | `claude -p` senza modo permessi parte in manuale e si ferma: serve l'elenco in `.claude/settings.json` |
 | L'account di servizio ha **scrittura** su Search Console | `permissionLevel: siteFullUser` |
 | Brevo manda l'email dal Mac | Relay SMTP attivo su `smtp-relay.brevo.com:587`, 300 invii/giorno sul piano gratuito |
@@ -72,7 +72,7 @@ nel risultato), e frasi con molte impressioni dove siamo **a un passo** dalla pr
 **A — Tutto sul Mac** (scelto da Maurizio). Il Mac è sempre acceso e collegato, ha il repo, la
 chiave SSH per pubblicare e il browser. `launchd` avvia Claude dal terminale; GitHub resta la
 memoria e il canale di approvazione.
-*Costo:* due installazioni in più (Chrome dedicato, Playwright) e i segreti in un file sul Mac.
+*Costo:* i segreti in un file sul Mac. (Il costo delle due installazioni in piu' — Chrome dedicato e Playwright — e' caduto l'1/12/2026: si usa il Chrome di Maurizio con AppleScript.)
 *Vantaggio:* è l'unico che fa anche i clic nel browser, e ha un cervello solo.
 
 **B — Analisi nel cloud, browser sul Mac.** Le attività pianificate cloud continuano a
@@ -256,20 +256,42 @@ l'attività** e che può fare solo Maurizio. La policy `personal_hardships_polic
 tocca solo le destinazioni pubblicitarie, non Shopping né le schede gratuite, e non si insegue.
 Dettagli campo per campo in `seo/merchant-center.md`.
 
-### Il ritmo
+### Il ritmo: tre ritmi, non uno
 
-Verifica ogni giorno, modifiche quando servono, con quattro regole:
+*Deciso con Maurizio l'1/12/2026, e sostituisce il «una modifica al giorno, tre a settimana»
+del primo giro. Motivo: con 19-36 clic a settimana la differenza fra una settimana e l'altra è
+rumore, e Google impiega da una a tre settimane a rivalutare una pagina cambiata. Decidere ogni
+giorno significa decidere sul rumore e bruciare la misura.*
+
+| Cosa | Ogni quanto | Agisce |
+|---|---|---|
+| Guasti tecnici (404, noindex, redirect, pagina sparita dall'indice, sitemap) | ogni giorno, 7:00 | sì, subito |
+| Lettura del posizionamento (query, posizioni, CTR, pagine 11-20) | ogni lunedì | no: accumula e prepara |
+| Modifiche ai contenuti | **una infornata al mese** | sì |
+
+**Giornaliero.** Verifica tecnica e IndexNow. Modifica solo per riparare un guasto.
+
+**Settimanale.** Legge e accumula: query nuove e sparite, pagine in **posizione 11-20** (a un
+passo dalla prima pagina), pagine con molte impressioni e CTR basso (è il titolo, non il testo),
+stato di indicizzazione con il motivo, Core Web Vitals, verdetto dei dati strutturati.
+Confronta **28 giorni contro i 28 precedenti**, mai settimana su settimana. Non tocca niente:
+scrive nel registro delle occasioni cosa propone per il giro mensile.
+
+**Mensile.** L'infornata: titoli e descrizioni delle pagine con CTR basso, testo e intestazioni
+delle pagine in posizione 11-20, link interni verso le pagine deboli, sitemap e IndexNow.
+Aggiunge i volumi aggiornati di Keyword Planner (letti nel browser, vedi «Il browser»).
+Poi **non si tocca più fino al mese dopo**.
+
+Quattro regole valgono sopra i tre ritmi:
 
 1. Una pagina toccata **non si tocca per 28 giorni**, la finestra con cui si misura l'effetto
    (vedi «Quando una modifica ha funzionato»). Una seconda modifica prima di allora rende la
    misura inutile: non si saprebbe quale delle due ha agito.
-2. Al massimo **una modifica al giorno** e **tre a settimana**.
-3. Se due azioni dello stesso tipo di fila non hanno dato effetto, l'agente **sospende quel tipo
+2. Se due azioni dello stesso tipo di fila non hanno dato effetto, l'agente **sospende quel tipo
    di azione per 60 giorni** e lo scrive nell'email, invece di insistere a vuoto.
-4. Niente modifiche se c'è una richiesta di approvazione aperta sulla stessa pagina.
-
-Con 24 pagine e una modifica al giorno, la regola 1 non blocca il lavoro: l'agente ha sempre
-pagine libere su cui agire mentre le altre maturano.
+3. Niente modifiche se c'è una richiesta di approvazione aperta sulla stessa pagina.
+4. **Fuori ciclo, subito:** una pagina esce dall'indice; una pagina perde più della metà dei
+   clic rispetto alla media delle 4 settimane prima; una pagina nuova va online e va segnalata.
 
 ### Il registro delle occasioni
 
@@ -300,15 +322,39 @@ Se non viene approvata resta lì. Dopo 14 giorni l'agente la ricorda una volta, 
 
 ### Il browser
 
-`mac/richiedi-indicizzazione.js`: Playwright si collega via CDP al Chrome dedicato su
-`127.0.0.1:9222`, apre lo strumento di controllo indirizzi di Search Console e chiede
-l'indicizzazione. Regole:
+Si usa **il Chrome di Maurizio**, quello di tutti i giorni, con le sue sessioni Google già
+dentro. Il Mac è sempre acceso e non va in stop, quindi le schede restano aperte e loggate.
+Si pilota con AppleScript, verificato l'1/12/2026:
 
-- Solo pagine che l'API ha confermato **non indicizzate**.
-- Al massimo **5 al giorno** (la quota di Google è intorno a 10).
-- La stessa pagina non si richiede prima di **7 giorni**.
-- Selettori per testo, non per classi: sopravvivono ai cambi di interfaccia.
-- Se qualcosa non va: schermata in `stato/`, riga nell'email, e **non riprova** nello stesso giorno.
+```
+osascript ~/veleco-agente/mac/chrome-scheda.applescript "<pezzo di indirizzo>" "<JS>"
+```
+
+Trova la scheda in qualsiasi finestra, la porta davanti ed esegue il JavaScript. Richiede una
+sola impostazione, già attiva: Chrome → Visualizza → Sviluppatore → *Consenti JavaScript dagli
+eventi Apple*.
+
+**Leggere: libero** (deciso da Maurizio l'1/12/2026). L'agente può leggere qualsiasi pagina
+aperta. **Agire — cliccare, scrivere, navigare — solo su:**
+
+- `search.google.com/search-console` — controllo indirizzi e richiesta di indicizzazione
+- `ads.google.com` — Keyword Planner, in sola consultazione
+
+Nella stessa finestra ci sono anche Gmail e il profilo Google dell'attività: l'agente non vi
+esegue nessuna azione.
+
+**A cosa serve, in concreto:**
+
+1. **Richiesta di indicizzazione** in Search Console (non esiste API). Solo pagine che l'API ha
+   confermato non indicizzate, al massimo **5 al giorno** (la quota di Google è intorno a 10),
+   la stessa pagina non prima di **7 giorni**.
+2. **Volumi delle parole chiave** da Keyword Planner, una volta al mese. È ciò che rende inutile
+   il developer token dell'API di Google Ads, che avrebbe richiesto l'approvazione di Google.
+
+Regole comuni: selettori per testo, non per classi, così sopravvivono ai cambi di interfaccia;
+se compare una schermata di accesso l'agente **non insiste e non inventa**, salta il passo, lo
+scrive in chiaro nell'email e riprova il giorno dopo; se qualcosa non va, schermata in `stato/`,
+riga nell'email, e non riprova nello stesso giorno.
 
 È il pezzo più fragile del progetto e va trattato come tale: se si rompe, tutto il resto
 continua a funzionare.
@@ -364,8 +410,8 @@ che spegne l'agente e non si riaccende più.
 | 2 | `~/.veleco/ambiente.sh` (permessi 600) con `GOOGLE_SERVICE_ACCOUNT_JSON_B64` e `BREVO_SMTP_KEY` | Maurizio |
 | 3 | Elenco dei comandi preapprovati in `~/.veleco/permessi.json`, **fuori dal repo** e passato al comando *(mia scelta)*. Nel `.claude/settings.json` del repository darebbe a ogni sessione futura il permesso di pubblicare sul sito senza chiedere | agente |
 | 4 | Due job `launchd` (giornaliero 7:00, settimanale lunedì 7:20) con blocco anti-sovrapposizione, log in `~/Library/Logs/veleco/`, percorsi assoluti | agente scrive, Maurizio carica |
-| 5 | Chrome dedicato: profilo `~/.veleco/chrome`, porta 9222, avvio al login, ingresso in Google una volta a mano | agente scrive, Maurizio entra |
-| 6 | `npm i playwright` (solo il pacchetto: usa il Chrome del Mac, non scarica browser) | Maurizio, un comando |
+| 5 | Chrome di Maurizio sempre aperto con le schede di Search Console e Google Ads loggate, e *Consenti JavaScript dagli eventi Apple* attivo — **già così** | — |
+| 6 | Clone dedicato `~/veleco-agente` (`git clone`), separato dal clone di lavoro | Maurizio, un comando |
 | 6b | **`gh` autenticato su GitHub**, per aprire le richieste di approvazione. Senza, il canale di approvazione non esiste e resta solo il diff per email. Da dichiarare: sul Mac c'è un accesso che può scrivere su `main` | Maurizio, una volta |
 | 7 | `carica.sh`: modalità non interattiva su elenco di file, senza toccare il comportamento di oggi | agente |
 | 8 | **`seo/fatti.json` letto e approvato una volta**: diventa la legge di tutto quello che l'agente scriverà | agente lo compila, Maurizio lo approva |

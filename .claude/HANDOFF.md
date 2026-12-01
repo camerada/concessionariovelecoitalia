@@ -2,6 +2,49 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026 notte – Progetto dell'agente APPROVATO, si passa al piano
+
+**Obiettivo**
+Trasformare l'agente di indicizzazione da strumento di sola analisi (guarda e manda un'email) ad agente che compie azioni concrete sul sito, sui motori e nel browser.
+
+**Contesto**
+Dopo la diagnosi del Merchant Center (chiusa: nel feed non c'è un solo problema, manca solo il video di verifica) sono state decise le ultime questioni aperte del progetto. Maurizio ha dato il via con «parti».
+
+**Decisioni prese (da Maurizio, in questa tornata)**
+- **Progetto approvato.** Parola sua: «parti».
+- **Google Ads rimandato**: «Al momento non serve Google Ads, lo facciamo dopo.» Resta il Keyword Planner in sola lettura, che non chiede né API né developer token.
+- **Merchant Center fuori dall'agente**: «non è determinante, è una cosa in più per visibilità… indicizziamo meglio le pagine, poi ci lavoriamo». La condizione che aveva posto — «a meno che il Merchant Center non ci dia delle keyword» — è stata verificata: i report della Merchant API danno titoli di prodotto e marche della concorrenza (Wimed, VEVOR, CityCoco…), **non frasi di ricerca**. Non si realizza, quindi il Merchant resta fuori.
+- **Tre ritmi, non uno** (sostituisce «una modifica al giorno, tre a settimana»): giornaliero tecnico che agisce subito sui guasti; settimanale che **legge e accumula senza toccare niente**; mensile che fa l'infornata di modifiche ai contenuti. Motivo: con 19-36 clic a settimana la differenza settimana su settimana è rumore, e Google impiega una-tre settimane a rivalutare una pagina. Confronti sempre a 28 giorni contro i 28 precedenti.
+- **Lettura delle pagine senza vincoli**: «le può leggere tutte, tanto non le fa». Resta la distinzione fra leggere (libero) e **agire**, che è limitato a Search Console e Google Ads.
+- **Chrome vero, non dedicato**: si usa il Chrome di tutti i giorni, con le sue sessioni Google già dentro. Il Mac è sempre acceso e non va in stop.
+
+**Stato attuale**
+- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` portato a 439 righe e allineato: stato «approvato», vincoli riscritti (AppleScript invece di porta di debug e Playwright), sezione del ritmo riscritta con i tre ritmi, sezione del browser riscritta, tabella delle impostazioni sul Mac corretta.
+- Verificato sul Mac l'1/12 che le tre schede utili (Search Console Veleco, Google Ads camecomunicazione, profilo Google) si leggono con `chrome-scheda.applescript`, che trova la scheda in qualsiasi finestra.
+- **Nessuna riga del codice dell'agente è ancora scritta.**
+
+**Materiali**
+- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` – il progetto approvato
+- `seo/azioni-web-01-12-2026.md` – azioni A/B/C, con i blocchi da incollare in Claude su Chrome
+- `report/strumenti/merchant.py` – stato conto, avvisi, prodotti per codice e gravità
+- `agente-indicizzazione/` – l'agente attuale, di sola analisi
+- Sul Mac: `/Users/mauri/claude-access/veleco/chrome-scheda.applescript` (trova la scheda in qualsiasi finestra ed esegue JS) e `chrome-elenco.applescript`
+
+**Punti aperti**
+- `seo/fatti.json` non esiste ancora. È il primo passo della costruzione: senza il registro dei fatti approvato, l'agente non può scrivere una riga sul sito.
+- **Video di verifica dell'attività** sul Merchant Center: solo Maurizio, in showroom. Unica cosa che sblocca i due Faster. Google non chiede documenti, solo il video.
+- Reso a 14 giorni: impostato nel pannello ma l'API legge ancora `policy: {}`. Da ricontrollare.
+- Collegamento Merchant ↔ Google Ads: rimandato, non serve finché non si fa pubblicità.
+- Redirect dei vecchi indirizzi WordPress: proposta a priorità bassa, da approvare.
+- Connettore Gmail sulle due attività pianificate cloud: da attivare una volta su claude.ai.
+
+**Prossimi passi**
+1. Piano di costruzione con `superpowers:writing-plans`.
+2. `seo/fatti.json` compilato e fatto approvare.
+3. File dell'agente: istruzioni dei tre ritmi, `.plist` di launchd, script di avvio con log, blocco anti-sovrapposizione, `~/.veleco/permessi.json`, `mac/chrome-scheda.applescript` nel repo.
+4. Maurizio: clone sul Mac, `~/.veleco/ambiente.sh` con le chiavi, prova a mano, poi `launchctl`.
+5. In parallelo e indipendente: il video di verifica in showroom.
+
 ## 01/12/2026 sera – Merchant letto dall'API, due scoperte sull'indicizzazione
 
 **Obiettivo**
