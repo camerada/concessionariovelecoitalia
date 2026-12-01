@@ -2,6 +2,68 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, sera (3) – Agente armato: codice letto, prompt riscritti, primo giro vero
+
+**Obiettivo.** Chiudere l'ultimo passo: leggere il codice recuperato con occhi miei e armare
+le due attività pianificate, finora costruite ma spente.
+
+**Fatto**
+
+1. **Connettori verificati.** L'attività settimanale (`trig_019Uezqws1JGS5zwAm1oqM1F`) adesso
+   porta **Hostinger, Gmail, Notion e Slack** (prima nessuno); la giornaliera li aveva già.
+   Entrambe abilitate. Repository raggiungibile: la giornaliera dell'1/12 è girata su `main` e
+   ha chiuso bene.
+
+2. **Codice letto riga per riga** (`applica.py`, `proposte.py`, `occasioni.py`, `posta.py`,
+   `esecuzione.py`, i due ritmi). Regge. I freni ci sono davvero: il testo approvato si applica
+   byte per byte, l'impronta della pagina blocca una modifica fatta nel frattempo, le cifre si
+   ricontrollano al momento di applicare, l'ancora deve comparire una volta sola, il controllo
+   delle perdite guarda titolo, h1, link, immagini, dati strutturati, canonical, noindex e il
+   15% delle parole. `in_chiaro` scioglie le entità HTML prima di cercare i prezzi, quindi
+   «2.200 &euro;» viene riconosciuto come prezzo: dettaglio che sul nostro sito serve davvero.
+   Se Search Console non risponde, il settimanale non propone niente invece di concludere «non
+   c'è nulla da fare».
+
+3. **Tre cose trovate, scritte in `LEGGIMI.md`** (sezione «Tre dettagli che si scoprono solo
+   leggendo il codice»):
+   - `titolo` e `meta-description` **sostituiscono il testo, non il tag**: `<meta …>` nel testo
+     fa rifiutare la proposta. Il `punto` è la frase vecchia nuda, il `testo` quella nuova.
+   - **L'impronta della pagina è sul file locale, non su quello online**: Python non vede il
+     server. Se qualcuno modifica una pagina a mano su Hostinger, il controllo non lo vede. Per
+     questo il prompt della giornaliera impone, prima di ogni caricamento, di confrontare la
+     versione online con `git show HEAD:<percorso>` e di non caricare niente se differiscono.
+   - **Gli esiti vanno passati col nome del file**: `approva/index.php` scrive solo `ident`,
+     `impronta`, `risposta`, `quando`. Il campo `file` lo aggiunge la sessione, altrimenti
+     `esiti-letti.json` non funziona e ogni mattina ricompare la stessa nota.
+
+4. **Primo giro vero, in sola lettura**: `settimanale.py --occasioni` ha letto Search Console e
+   trovato **157 occasioni**, scegliendone tre. La seconda è un ritrovamento concreto: la pagina
+   `/rivenditori-veleco-italia/` sta in **posizione 2,8** per «veleco rivenditori» con 92
+   impressioni e **1 solo clic**, e la parola «rivenditori» **non compare in nessun punto
+   leggibile** — sta solo dentro gli indirizzi (canonical, og:url, un link nel piè). Titolo e H1
+   dicono «Dove comprare». Verificato a mano, non è un falso positivo.
+
+5. **I due prompt riscritti e messi nelle attività.** Via la regola «non modificare mai il
+   sito», che era superata; via il ramo fisso `claude/laughing-wozniak-q8lzcp` (ogni sessione
+   usa il ramo che le viene assegnato, poi unisce in `main`).
+   - **Settimanale**: le proposte per prime (l'ispezione è lenta e i gettoni non si
+     rigenerano), poi il controllo di sempre. Due email distinte: quella delle proposte coi
+     pulsanti, e il resoconto tecnico.
+   - **Giornaliera**: legge `approva/esiti/`, esegue, **confronta online contro git prima di
+     caricare**, carica, conferma, IndexNow, commit e unione in `main`.
+
+**Stato.** L'agente è armato. Prossima partenza: giornaliera **2/12 alle 7:00** (senza sì da
+eseguire non farà niente di nuovo), settimanale **lunedì 7/12 alle 7:20**, che manderà la prima
+email di proposte.
+
+**Punti aperti**
+- La prima email di proposte non l'ha ancora vista nessuno: conviene far girare il settimanale
+  a mano prima di lunedì e guardarla.
+- Richiesta di indicizzazione a mano per `/contatti/` e `/privacy-policy/`: non fatta.
+- Merchant Center: resta il video di verifica in showroom, solo Maurizio. E il reso a 14 giorni
+  che il pannello non ha salvato.
+- Frase in sospeso da confermare con Valentina: «in 3 giorni ti diciamo peso e misure».
+
 ## 01/12/2026, notte (2) – Lavoro recuperato dal bundle, in git e su `main`
 
 **Fatto.** Maurizio ha ricaricato `agente-propone.bundle` nella conversazione. Bundle verificato (testa `33ba4b9`, chiedeva `bdd1e46`, che c'era), portato dentro su un riferimento di recupero, unito nel ramo senza conflitti (i miei due commit toccavano altri file), **157 prove verdi** fatte girare da me, spinto su GitHub e unito in **`main`** (`eb99a6c`). I sette commit recuperati sono il piano e i sei compiti; in tutto 20 file e 3.032 righe.

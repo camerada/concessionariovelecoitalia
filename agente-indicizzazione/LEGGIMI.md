@@ -150,3 +150,30 @@ Console. IndexNow serve a Bing e Yandex, non a Google.
 
 **PageSpeed senza chiave ha una quota piccola** e ogni tanto risponde 429. L'agente
 riprova una volta e poi lo annota. Se dà fastidio, si aggiunge una chiave API gratuita.
+
+## Tre dettagli che si scoprono solo leggendo il codice
+
+**`titolo` e `meta-description` sostituiscono il testo, non il tag.** Il controllo
+`testo_ben_formato` rifiuta un testo che contenga `<meta`, `<link `, `<script`, `<style`,
+`<iframe` o un tag di chiusura della pagina: una proposta aggiunge parole, non comportamenti.
+Quindi per questi due tipi il `punto` è il **titolo vecchio** (o la descrizione vecchia) nudo,
+e il `testo` è quello **nuovo**, anch'esso nudo. Passare `<meta name="description" …>` fa
+rifiutare la proposta con «il testo contiene «meta»». Per tutti gli altri tipi il testo viene
+inserito **subito prima** dell'ancora, così l'ancora resta intera.
+
+**L'impronta della pagina è calcolata sul file locale, non su quello online.**
+`applica_testo` rifiuta di scrivere se il file del repository non è più quello su cui era
+stata fatta la proposta — ma non sa niente del server. Se qualcuno ha modificato la pagina
+**online** a mano, il controllo non lo vede. Per questo il prompt dell'attività giornaliera
+impone, prima di ogni caricamento, di scaricare la versione online e confrontarla con
+`git show HEAD:<percorso>`, cioè con la versione di partenza: se differiscono non si carica
+niente e lo si scrive nell'email. È lo stesso controllo che `CLAUDE.md` chiede per ogni
+caricamento via API, e qui è l'unica cosa che impedisce di sovrascrivere il lavoro di un
+altro.
+
+**Gli esiti vanno passati col nome del file.** La pagina `approva/index.php` scrive un
+segnale con `ident`, `impronta`, `risposta` e `quando`, e nient'altro. Il campo `file` lo
+aggiunge la sessione, col nome del file letto da `approva/esiti/`: serve a
+`stato/esiti-letti.json` per non rileggere due volte lo stesso sì. Un esito senza `file`
+viene considerato nuovo ogni giorno; non combina guai (la seconda volta l'impronta della
+pagina non torna e la modifica viene rifiutata) ma fa comparire ogni mattina la stessa nota.
