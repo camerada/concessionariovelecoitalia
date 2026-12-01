@@ -40,7 +40,8 @@ nel risultato), e frasi con molte impressioni dove siamo **a un passo** dalla pr
 ## Non obiettivi
 
 - Non è un generatore di contenuti: non scrive articoli nuovi né post social.
-- Non tocca Merchant Center, la scheda Google, Instagram, Metricool.
+- Non tocca la scheda Google, Instagram, Metricool. **Il Merchant Center sì**, ma in lettura:
+  controlla e propone, non scrive nel feed (vedi «Merchant Center»).
 - Non inventa pagine nuove da sé (vedi «le pagine nuove» più sotto).
 - Non ottimizza la velocità del sito: la misura e la segnala.
 
@@ -156,6 +157,95 @@ Prima di pubblicare, su ogni riga di testo che cambia:
 - Qualunque modifica su cui il controllo del registro **non sa decidere**. Il dubbio vale come
   «da approvare».
 
+### Ogni azione ha una motivazione
+
+*Richiesta di Maurizio, 1/12/2026: «tutti i dati in qualche modo devono essere motivati, deve
+avere un senso quello che fa».*
+
+Nessuna azione parte senza un perché scritto in tre parti:
+
+1. **Il segnale** — il dato che l'ha fatta scattare, con la data: la frase di ricerca con
+   impressioni e posizione, l'avviso di Google, il campo mancante.
+2. **L'attesa** — cosa dovrebbe cambiare e di quanto.
+3. **Il controllo** — come si verifica a 28 giorni.
+
+Un'occasione per cui l'agente non sa compilare le tre parti **non si esegue**: resta nel registro
+come «senza motivazione» e finisce nell'email. Vale anche per le richieste di approvazione: la
+richiesta porta le tre parti, così Maurizio approva leggendo un perché, non un diff.
+
+### Il registro dice anche quello che non si dice
+
+`seo/fatti.json` ha due parti: i **dati** e le **omissioni deliberate**, ognuna con il motivo e
+la data della decisione. Almeno queste:
+
+| Omissione | Motivo | Quando |
+|---|---|---|
+| `deliveryTime` nei dati strutturati | i tempi si dicono all'ordine | 4/11/2026 |
+| tempi di consegna sulle pagine | 90 giorni dalla fabbrica, non si scrivono | 4/11/2026 |
+| magazzino e scorte nelle pagine e nei post | non si dichiarano | 4/11/2026 |
+| numero di telefono nei post della scheda Google | Google li rimuove | 5/11/2026 |
+
+Un campo che sta in questo elenco **l'agente non lo aggiunge**, nemmeno se Google lo segnala
+come mancante. Lo scrive nell'email una volta sola, con il motivo per cui non lo mettiamo.
+
+È il contrappeso necessario all'ottimizzazione automatica: senza, un agente che «colma quello
+che manca» avrebbe aggiunto `deliveryTime` ai dati strutturati il primo giorno, disfacendo una
+decisione presa.
+
+### Dati strutturati: come si provano
+
+Non serve il browser. L'API di controllo indirizzi di Search Console restituisce **il verdetto di
+Google sui risultati arricchiti**, con i campi mancanti per ogni prodotto. *Verificato sulla
+pagina Prezzi il 1/12/2026:*
+
+- Snippet prodotto: verdetto PASS, mancano `aggregateRating` e `review` sui due Faster (avviso).
+- Schede commercianti: mancano `validFrom`, `deliveryTime`, `returnShippingFeesAmount`.
+
+Cosa fa l'agente con questo:
+
+- **Controlla ogni settimana** il verdetto di tutte le pagine con dati strutturati, e segnala i
+  peggioramenti subito: un campo che sparisce è un prodotto che rischia di uscire da Google.
+- **Non aggiunge** i campi che stanno fra le omissioni (`deliveryTime`).
+- **Non inventa** `aggregateRating`. Le 8 recensioni a 5,0 sono recensioni Google sull'attività,
+  non sul prodotto: usarle come voto del prodotto è al limite delle regole di Google. L'agente
+  propone di raccogliere recensioni vere sul prodotto, e lo mette fra le cose da decidere.
+- **Propone** i campi legittimi che mancano (`validFrom`, `returnShippingFeesAmount`) come
+  richiesta di approvazione, perché sono dati commerciali.
+
+### Merchant Center
+
+**Stato verificato il 1/12/2026: l'agente non lo può leggere.** Il progetto Cloud `veleco-italia`
+(279492594965) non è registrato nella scheda Merchant `644395007`. La Content API for Shopping è
+stata dismessa il 18/8/2026, quindi vale la Merchant API, che pretende quella registrazione.
+Lo strumento `report/strumenti/merchant.py` è pronto e lo dice da sé.
+
+**Serve Maurizio, una volta:** Merchant Center → Impostazioni → Accesso API / sviluppatori →
+collega il progetto Cloud. Finché non è fatto, l'agente scrive nell'email che sul Merchant è
+cieco e fa tutto il resto.
+
+Al 13/11/2026 la scheda era **sospesa** per «Unverified Business Details» (gravità critica, su
+tutte le destinazioni): nessun prodotto compariva in nessun Paese. Al primo giro utile l'agente
+dirà se è stata sbloccata.
+
+**Cosa controlla, ogni giorno:**
+
+1. Il conto è attivo o sospeso, e perché.
+2. I due prodotti (`faster-piombo` 2.200 €, `faster-litio` 2.850 €) ci sono e sono approvati.
+3. Gli avvisi per prodotto e per conto, in ordine di gravità.
+4. I campi del feed vuoti o deboli, confrontati con la scheda in `seo/merchant-center.md`.
+5. **La congruenza fra feed e pagina di destinazione** — prezzo, disponibilità, spedizione. È il
+   controllo che Google fa da sé e che fa sparire i prodotti quando non torna; è anche il punto
+   in cui il sito e il feed divergono senza che nessuno se ne accorga.
+6. Che il sito dichiarato nella scheda sia quello giusto: al 13/11 era
+   `https://concessionariovelecoitalia.it/modelli-veleco/`, una pagina interna invece della radice.
+
+**Cosa può fare da solo:** quando feed e pagina non tornano **e la pagina è in torto**, allinea la
+pagina — è sito, e vale la regola del registro. Niente altro.
+
+**Cosa diventa una richiesta da approvare:** ogni modifica al feed, ai prezzi, alla disponibilità,
+alla spedizione e alle impostazioni della scheda. Sono dati commerciali e la scrittura nel feed non
+è nemmeno possibile finché il progetto non è registrato.
+
 ### Il ritmo
 
 Verifica ogni giorno, modifiche quando servono, con quattro regole:
@@ -268,6 +358,7 @@ che spegne l'agente e non si riaccende più.
 | 6 | `npm i playwright` (solo il pacchetto: usa il Chrome del Mac, non scarica browser) | Maurizio, un comando |
 | 6b | **`gh` autenticato su GitHub**, per aprire le richieste di approvazione. Senza, il canale di approvazione non esiste e resta solo il diff per email. Da dichiarare: sul Mac c'è un accesso che può scrivere su `main` | Maurizio, una volta |
 | 7 | `carica.sh`: modalità non interattiva su elenco di file, senza toccare il comportamento di oggi | agente |
+| 9 | **Progetto Cloud collegato alla scheda Merchant** (Merchant Center → Impostazioni → Accesso API / sviluppatori). Senza, l'agente non vede il Merchant | Maurizio, una volta |
 | 8 | **`seo/fatti.json` letto e approvato una volta**: diventa la legge di tutto quello che l'agente scriverà | agente lo compila, Maurizio lo approva |
 
 Se un pezzo manca, l'agente fa tutto il resto e lo scrive nell'email: non si blocca.
