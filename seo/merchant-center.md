@@ -310,3 +310,47 @@ imposta la finestra di reso a **14 giorni dalla consegna**.
 
 *Shipping cost* resta **Incomplete** e non è ancora stato aperto: da guardare col pulsante
 **Fix** accanto alla voce.
+
+## I due fix rimasti (1/12/2026)
+
+Aperto il flusso **Verify now** dal pannello. Maurizio ha verificato cosa chiede Google:
+**solo l'identificazione con un video girato dentro l'attività**. Nessun documento,
+nessun altro campo. Tutto il resto del conto risulta a posto.
+
+Finché quel video non è fatto e accettato, `verification_required` tiene i due Faster
+fuori da **tutte** le destinazioni, schede gratuite comprese.
+
+Secondo fix, minore: **nessun account Google Ads collegato**.
+- Dall'API non si fa: `accounts/v1/accounts/644395007/services` elenca i servizi
+  esistenti ma non c'è un metodo per crearne uno verso Google Ads.
+- Dal pannello: Settings → Linked accounts → Google Ads → numero cliente (10 cifre),
+  poi approvazione dentro Google Ads (Strumenti → Account collegati → Merchant Center).
+- **Rimandato da Maurizio l'1/12/2026**: non serve finché non si fa pubblicità.
+
+### Collegamento WooCommerce, residuo del vecchio sito
+
+Leggendo i servizi del conto è saltato fuori un collegamento che non risultava da nessuna parte:
+
+| campo | valore |
+|---|---|
+| provider | WooCommerce (`providers/260367925`) |
+| id esterno | `8037315479` |
+| tipo | `accountAggregation` |
+| handshake | ESTABLISHED, stabilito da `OTHER_PARTY` |
+| mutabilità | **IMMUTABLE** |
+
+È un residuo del vecchio sito WordPress con il negozio. Dall'API non si può togliere.
+Potrebbe essere il motivo per cui Google conosce ancora i vecchi indirizzi `/shop/...`
+che oggi danno 404. Non blocca niente: si toglie solo scrivendo all'assistenza Google.
+
+### Reso a 14 giorni: non risulta salvato
+
+Il salvataggio fatto nel pannello (Window 14 days + Policy url con `#recesso`) non è
+arrivato all'API: a ore di distanza `onlineReturnPolicies` legge ancora `policy: {}` e
+`returnPolicyUri` senza l'ancora. Da ricontrollare in
+`/mc/returnpolicies/adsorganic/standard/edit?a=644395007&policyId=9470088181`,
+scorrendo tutto il modulo prima di salvare: è probabile che il Save sia stato rifiutato
+da un campo obbligatorio più in basso.
+
+Da qui non si scrive: la Merchant API v1 non ha il `PATCH` sulle politiche di reso
+(404 con e senza `updateMask`) e v1beta non esiste.
