@@ -1,0 +1,566 @@
+{
+ "dati": [
+  {
+   "id": "prezzo-piombo",
+   "forme": [
+    "2.200 €"
+   ],
+   "normale": "2200EUR",
+   "fonte": "CLAUDE.md, seo/merchant-center.md, pagina Prezzi",
+   "nota": "Faster Piombo Gel, IVA 22% inclusa"
+  },
+  {
+   "id": "prezzo-litio",
+   "forme": [
+    "2.850 €"
+   ],
+   "normale": "2850EUR",
+   "fonte": "CLAUDE.md, seo/merchant-center.md, pagina Prezzi",
+   "nota": "Faster Litio, IVA 22% inclusa"
+  },
+  {
+   "id": "differenza-litio-piombo",
+   "forme": [
+    "650 €"
+   ],
+   "normale": "650EUR",
+   "fonte": "guida/autonomia-scooter-elettrico-anziani",
+   "nota": "differenza fra Litio e Piombo Gel (2.850 - 2.200)"
+  },
+  {
+   "id": "prezzo-amazon",
+   "forme": [
+    "1.880 €"
+   ],
+   "normale": "1880EUR",
+   "fonte": "CLAUDE.md, pagina Prezzi",
+   "nota": "prezzo indicativo del Faster Piombo su Amazon, citato nel confronto"
+  },
+  {
+   "id": "differenza-amazon",
+   "forme": [
+    "320 €"
+   ],
+   "normale": "320EUR",
+   "fonte": "CLAUDE.md, pagina Prezzi",
+   "nota": "differenza fra il nostro prezzo e Amazon (2.200 - 1.880)"
+  },
+  {
+   "id": "risparmio-piombo",
+   "forme": [
+    "300 €"
+   ],
+   "normale": "300EUR",
+   "fonte": "home",
+   "nota": "risparmio con il Piombo Gel rispetto al Litio, detto in forma arrotondata ('oltre 300 €')"
+  },
+  {
+   "id": "consegna-zero",
+   "forme": [
+    "0 €"
+   ],
+   "normale": "0EUR",
+   "fonte": "pagina Prezzi",
+   "nota": "costo della consegna a casa in Italia continentale: sempre compresa nel prezzo"
+  },
+  {
+   "id": "peso-piombo",
+   "forme": [
+    "116 kg"
+   ],
+   "normale": "116KG",
+   "fonte": "seo/specifiche-faster-manuale.md, pagina Prezzi",
+   "nota": "massa totale con batteria piombo-acido; il 133 kg di prima non e' piu' valido (deciso l'8/11/2026)"
+  },
+  {
+   "id": "peso-litio",
+   "forme": [
+    "100 kg"
+   ],
+   "normale": "100KG",
+   "fonte": "seo/specifiche-faster-manuale.md, pagina Prezzi",
+   "nota": "massa totale con batteria al litio; il 117 kg di prima non e' piu' valido (deciso l'8/11/2026)"
+  },
+  {
+   "id": "potenza",
+   "forme": [
+    "1000 W",
+    "1000W"
+   ],
+   "normale": "1000W",
+   "fonte": "seo/specifiche-faster-manuale.md",
+   "nota": "potenza del motore brushless; il sito usa entrambe le scritture"
+  },
+  {
+   "id": "tensione",
+   "forme": [
+    "60 V"
+   ],
+   "normale": "60V",
+   "fonte": "seo/specifiche-faster-manuale.md",
+   "nota": "tensione della batteria"
+  },
+  {
+   "id": "capacita-batteria",
+   "forme": [
+    "20 Ah"
+   ],
+   "normale": "20AH",
+   "fonte": "seo/specifiche-faster-manuale.md",
+   "nota": "capacita' della batteria"
+  },
+  {
+   "id": "autonomia",
+   "forme": [
+    "45-60 km",
+    "45–60 km"
+   ],
+   "normale": "45-60KM",
+   "fonte": "seo/specifiche-faster-manuale.md, home",
+   "nota": "autonomia dichiarata; il sito usa trattino e trattino lungo"
+  },
+  {
+   "id": "autonomia-minima",
+   "forme": [
+    "45 km"
+   ],
+   "normale": "45KM",
+   "fonte": "pagine regionali",
+   "nota": "estremo basso dell'autonomia, citato da solo"
+  },
+  {
+   "id": "autonomia-massima",
+   "forme": [
+    "60 km"
+   ],
+   "normale": "60KM",
+   "fonte": "guida/autonomia-scooter-elettrico-anziani",
+   "nota": "estremo alto dell'autonomia, citato da solo"
+  },
+  {
+   "id": "velocita",
+   "forme": [
+    "12 km/h"
+   ],
+   "normale": "12KM/H",
+   "fonte": "seo/specifiche-faster-manuale.md",
+   "nota": "velocita' massima"
+  },
+  {
+   "id": "pendenza-gradi",
+   "forme": [
+    "17°"
+   ],
+   "normale": "17°",
+   "fonte": "seo/specifiche-faster-manuale.md",
+   "nota": "pendenza superabile secondo il manuale"
+  },
+  {
+   "id": "pendenza-percento",
+   "forme": [
+    "30%"
+   ],
+   "normale": "30%",
+   "fonte": "home, pagine regionali",
+   "nota": "pendenza superabile come la scrive il sito (17° circa 30%)"
+  },
+  {
+   "id": "portata",
+   "forme": [
+    "160 kg"
+   ],
+   "normale": "160KG",
+   "fonte": "seo/specifiche-faster-manuale.md",
+   "nota": "portata massima"
+  },
+  {
+   "id": "carica",
+   "forme": [
+    "8 h"
+   ],
+   "normale": "8H",
+   "fonte": "seo/specifiche-faster-manuale.md",
+   "nota": "tempo di carica completa, circa"
+  },
+  {
+   "id": "iva-agevolata",
+   "forme": [
+    "4%"
+   ],
+   "normale": "4%",
+   "fonte": "CLAUDE.md, home",
+   "nota": "IVA agevolata per i dispositivi medici, se ci sono i requisiti: si verifica prima dell'ordine"
+  },
+  {
+   "id": "iva-ordinaria",
+   "forme": [
+    "22%"
+   ],
+   "normale": "22%",
+   "fonte": "home, pagina Prezzi",
+   "nota": "IVA ordinaria compresa nei prezzi di listino"
+  },
+  {
+   "id": "detrazione-irpef",
+   "forme": [
+    "19%"
+   ],
+   "normale": "19%",
+   "fonte": "home",
+   "nota": "detrazione IRPEF sulle spese sanitarie (art. 15 TUIR)"
+  },
+  {
+   "id": "franchigia",
+   "forme": [
+    "129,11 €",
+    "129,11 euro"
+   ],
+   "normale": "129.11EUR",
+   "fonte": "home",
+   "nota": "franchigia che non si applica alle spese sanitarie dei dispositivi medici"
+  },
+  {
+   "id": "garanzia",
+   "forme": [
+    "2 anni"
+   ],
+   "normale": "2ANNI",
+   "fonte": "CLAUDE.md, pagina Prezzi",
+   "nota": "garanzia legale gestita da noi"
+  },
+  {
+   "id": "difetto-denuncia",
+   "forme": [
+    "2 mesi"
+   ],
+   "normale": "2MESI",
+   "fonte": "condizioni-vendita",
+   "nota": "termine per denunciare il difetto dalla scoperta"
+  },
+  {
+   "id": "onere-prova",
+   "forme": [
+    "6 mesi"
+   ],
+   "normale": "6MESI",
+   "fonte": "condizioni-vendita",
+   "nota": "i difetti nei primi 6 mesi si presumono esistenti alla consegna"
+  },
+  {
+   "id": "recesso",
+   "forme": [
+    "14 giorni"
+   ],
+   "normale": "14GIORNI",
+   "fonte": "pagina Prezzi, condizioni-vendita",
+   "nota": "diritto di recesso"
+  },
+  {
+   "id": "rimborso-reso",
+   "forme": [
+    "15 giorni"
+   ],
+   "normale": "15GIORNI",
+   "fonte": "condizioni-vendita",
+   "nota": "rimborso del prezzo dal ricevimento del reso"
+  },
+  {
+   "id": "consegna-termine-massimo",
+   "forme": [
+    "120 giorni"
+   ],
+   "normale": "120GIORNI",
+   "fonte": "condizioni-vendita (art. 9)",
+   "nota": "termine massimo di consegna dalla conclusione del contratto"
+  },
+  {
+   "id": "contanti-limite",
+   "forme": [
+    "100 €"
+   ],
+   "normale": "100EUR",
+   "fonte": "condizioni-vendita",
+   "nota": "valore oltre il quale il reso va spedito con un metodo tracciato"
+  },
+  {
+   "id": "contanti-tetto",
+   "forme": [
+    "5.000 €"
+   ],
+   "normale": "5000EUR",
+   "fonte": "condizioni-vendita",
+   "nota": "soglia delle controversie di modesta entita' (Regolamento CE 861/2007)"
+  },
+  {
+   "id": "risposta-reclami",
+   "forme": [
+    "5 giorni"
+   ],
+   "normale": "5GIORNI",
+   "fonte": "condizioni-vendita",
+   "nota": "tempo di risposta ai reclami"
+  },
+  {
+   "id": "conservazione-contabile",
+   "forme": [
+    "10 anni"
+   ],
+   "normale": "10ANNI",
+   "fonte": "privacy-policy",
+   "nota": "conservazione della documentazione contabile"
+  },
+  {
+   "id": "conservazione-analytics",
+   "forme": [
+    "14 mesi"
+   ],
+   "normale": "14MESI",
+   "fonte": "privacy-policy, CLAUDE.md",
+   "nota": "conservazione dei dati di Google Analytics"
+  },
+  {
+   "id": "altro-10-15km-h",
+   "forme": [
+    "10-15 km/h"
+   ],
+   "normale": "10-15KM/H",
+   "fonte": "pagine del sito (mobility scooter in generale)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-15km-h",
+   "forme": [
+    "15 km/h"
+   ],
+   "normale": "15KM/H",
+   "fonte": "pagine del sito (mobility scooter in generale)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-25-30km",
+   "forme": [
+    "25-30 km"
+   ],
+   "normale": "25-30KM",
+   "fonte": "pagine del sito (ZT16)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-40-60km",
+   "forme": [
+    "40-60 km"
+   ],
+   "normale": "40-60KM",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-45-50km",
+   "forme": [
+    "45-50 km"
+   ],
+   "normale": "45-50KM",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-40km",
+   "forme": [
+    "40 km"
+   ],
+   "normale": "40KM",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-50km",
+   "forme": [
+    "50 km"
+   ],
+   "normale": "50KM",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-15km",
+   "forme": [
+    "15 km"
+   ],
+   "normale": "15KM",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-10km",
+   "forme": [
+    "10 km"
+   ],
+   "normale": "10KM",
+   "fonte": "pagine del sito (guida)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-20km",
+   "forme": [
+    "20 km"
+   ],
+   "normale": "20KM",
+   "fonte": "pagine del sito (guida)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-5km",
+   "forme": [
+    "5 km"
+   ],
+   "normale": "5KM",
+   "fonte": "pagine del sito (guida)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-6km-h",
+   "forme": [
+    "6 km/h"
+   ],
+   "normale": "6KM/H",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-10km-h",
+   "forme": [
+    "10 km/h"
+   ],
+   "normale": "10KM/H",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-120kg",
+   "forme": [
+    "120 kg"
+   ],
+   "normale": "120KG",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-180kg",
+   "forme": [
+    "180 kg"
+   ],
+   "normale": "180KG",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-199kg",
+   "forme": [
+    "199 kg"
+   ],
+   "normale": "199KG",
+   "fonte": "pagine del sito (modelli-veleco)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-200kg",
+   "forme": [
+    "200 kg"
+   ],
+   "normale": "200KG",
+   "fonte": "pagine del sito (guida/mobility-scooter-cosa-sono)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-51kg",
+   "forme": [
+    "51 kg"
+   ],
+   "normale": "51KG",
+   "fonte": "pagine del sito (Cosmo e ZT16)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-30kg",
+   "forme": [
+    "30 kg"
+   ],
+   "normale": "30KG",
+   "fonte": "pagine del sito (guida/mobility-scooter-cosa-sono)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  },
+  {
+   "id": "altro-16kg",
+   "forme": [
+    "16 kg"
+   ],
+   "normale": "16KG",
+   "fonte": "pagine del sito (guida/autonomia: differenza di peso fra Piombo e Litio, 116 - 100)",
+   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+  }
+ ],
+ "affermazioni": [
+  {
+   "id": "accessori-in-regalo",
+   "testo": "Con ogni Faster, tre accessori Veleco in regalo (borsa da bracciolo, supporto per il telefono, copertura impermeabile), fino al 31/12/2026. Solo gli accessori scadono.",
+   "fonte": "CLAUDE.md (4/11/2026, 8/11/2026)"
+  },
+  {
+   "id": "consegna-compresa",
+   "testo": "La consegna a domicilio in Italia continentale e' compresa nel prezzo e non ha scadenza.",
+   "fonte": "CLAUDE.md (8/11/2026, 10/11/2026), condizioni-vendita art. 9"
+  },
+  {
+   "id": "isole-caso-per-caso",
+   "testo": "Sicilia e Sardegna: si valuta caso per caso.",
+   "fonte": "CLAUDE.md (16/10/2026)"
+  },
+  {
+   "id": "sedi",
+   "testo": "Showroom a Genova Nervi: nessuna altra sede. Per le regioni ci sono solo pagine informative su consegna e uso.",
+   "fonte": "CLAUDE.md"
+  }
+ ],
+ "omissioni": [
+  {
+   "campo": "deliveryTime",
+   "motivo": "i tempi si dicono all'ordine",
+   "dove": "dati strutturati di home e pagina Prezzi",
+   "quando": "2026-11-04"
+  },
+  {
+   "campo": "tempi-di-consegna",
+   "motivo": "i tempi di consegna dalla fabbrica non si scrivono sulle pagine: si dicono al momento dell'ordine",
+   "dove": "tutte le pagine",
+   "quando": "2026-11-04"
+  },
+  {
+   "campo": "magazzino",
+   "motivo": "il magazzino e le scorte non si dichiarano ne' si promettono arrivi entro una data",
+   "dove": "pagine e post",
+   "quando": "2026-11-04"
+  },
+  {
+   "campo": "telefono-post-google",
+   "motivo": "nel testo dei post della scheda Google non va il numero di telefono: Google rimuove il post",
+   "dove": "post della scheda Google",
+   "quando": "2026-11-05"
+  }
+ ],
+ "unita": [
+  "€",
+  "euro",
+  "%",
+  "kg",
+  "km/h",
+  "km",
+  "W",
+  "V",
+  "Ah",
+  "h",
+  "°",
+  "anni",
+  "mesi",
+  "giorni"
+ ]
+}

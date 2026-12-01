@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+import unittest
+import fatti
+
+R = fatti.carica_registro()
+
+
+class ProvaEstrazione(unittest.TestCase):
+    def prova_trova_il_prezzo(self):
+        trovati = dict(fatti.dati_nel_testo("Il Faster costa 2.200 €."))
+        self.assertIn("2.200 €", trovati)
+
+    def prova_ignora_i_numeri_senza_unita(self):
+        # Review Focus 2: se questi contassero, l'agente non potrebbe mai scrivere niente
+        for testo in ["Lo scooter a 3 ruote", "La guida ha 10 domande",
+                      "Genova Nervi, 16167", "Chiama il 328 975 4412"]:
+            self.assertEqual(fatti.dati_nel_testo(testo), [], testo)
+
+
+class ProvaControllo(unittest.TestCase):
+    def prova_passa_il_dato_del_registro(self):
+        ok, motivi = fatti.controlla("Il Faster Piombo Gel costa 2.200 €.", R)
+        self.assertTrue(ok, motivi)
+
+    def prova_blocca_il_valore_inventato(self):
+        ok, motivi = fatti.controlla("Il Faster costa 2.300 €.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("2.300 €" in m for m in motivi))
+
+    def prova_blocca_la_forma_diversa(self):
+        # Review Focus 1: il valore e' giusto, la forma no
+        for forma in ["2200 €", "€ 2.200", "2.200€", "2200 euro"]:
+            ok, motivi = fatti.controlla("Costa %s." % forma, R)
+            self.assertFalse(ok, forma)
+            self.assertTrue(any("forma" in m for m in motivi), (forma, motivi))
+
+    def prova_la_V_di_Veleco_non_e_un_dato(self):
+        ok, motivi = fatti.controlla("Il Veleco Faster e' un mezzo per anziani.", R)
+        self.assertTrue(ok, motivi)
+
+    def prova_blocca_il_peso_vecchio(self):
+        ok, _ = fatti.controlla("Pesa 133 kg.", R)
+        self.assertFalse(ok)
+
+    def prova_passa_il_peso_del_manuale(self):
+        ok, motivi = fatti.controlla("Pesa 116 kg nella versione a piombo.", R)
+        self.assertTrue(ok, motivi)
+
+
+class ProvaModifica(unittest.TestCase):
+    def prova_guarda_solo_le_righe_cambiate(self):
+        prima = "Costa 2.200 €.\nConsegna compresa."
+        dopo = "Costa 2.200 €.\nConsegna compresa in tutta Italia continentale."
+        ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+        self.assertTrue(ok, motivi)
+
+    def prova_blocca_una_riga_cambiata_con_un_valore_nuovo(self):
+        prima = "Costa 2.200 €."
+        dopo = "Costa 1.999 €."
+        ok, _ = fatti.controlla_modifica(prima, dopo, R)
+        self.assertFalse(ok)
+
+
+class ProvaOmissioni(unittest.TestCase):
+    def prova_delivery_time_e_una_omissione_deliberata(self):
+        o = fatti.omissione("deliveryTime", R)
+        self.assertIsNotNone(o)
+        self.assertEqual(o["quando"], "2026-11-04")
+
+
+class ProvaServeApprovazione(unittest.TestCase):
+    def prova_le_pagine_legali_sempre(self):
+        for pagina in ("condizioni-vendita", "privacy-policy", "cookie-policy"):
+            serve, motivo = fatti.serve_approvazione("public_html/%s/index.html" % pagina)
+            self.assertTrue(serve, pagina)
+            self.assertIn("legale", motivo.lower())
+
+    def prova_una_pagina_normale_no(self):
+        serve, _ = fatti.serve_approvazione("public_html/chi-siamo/index.html")
+        self.assertFalse(serve)
+
+    def prova_una_pagina_nuova_sempre(self):
+        serve, motivo = fatti.serve_approvazione("public_html/guida/nuovo-articolo/index.html")
+        self.assertTrue(serve)
+        self.assertIn("nuova", motivo.lower())
+
+    def prova_i_campi_dei_dati_strutturati_sempre(self):
+        for campo in ("price", "availability", "shippingRate", "weight", "offers", "sku", "mpn"):
+            serve, _ = fatti.serve_approvazione("public_html/index.html", campo=campo)
+            self.assertTrue(serve, campo)
+
+    def prova_un_campo_fra_le_omissioni_non_si_aggiunge(self):
+        serve, motivo = fatti.serve_approvazione("public_html/index.html",
+                                                 campo="deliveryTime", registro=R)
+        self.assertTrue(serve)
+        self.assertIn("i tempi si dicono all'ordine", motivo)
+
+
+class ProvaRegistro(unittest.TestCase):
+    def prova_ogni_dato_ha_i_campi_e_la_normale_coerente(self):
+        ids = set()
+        for d in R["dati"]:
+            for campo in ("id", "forme", "normale", "fonte", "nota"):
+                self.assertIn(campo, d, d.get("id"))
+            self.assertNotIn(d["id"], ids)
+            ids.add(d["id"])
+            for forma in d["forme"]:
+                self.assertEqual(fatti.dati_nel_testo(forma), [(forma, d["normale"])], forma)
+
+    def prova_le_unita_del_registro_sono_quelle_del_codice(self):
+        self.assertEqual(R["unita"], fatti.UNITA)
+
+    def prova_copre_i_valori_del_progetto(self):
+        da_coprire = ["2.200 €", "2.850 €", "116 kg", "100 kg", "1000 W", "60 V", "20 Ah", "45-60 km",
+                      "12 km/h", "17°", "160 kg", "8 h", "4%", "2 anni"]
+        for forma in da_coprire:
+            ok, motivi = fatti.controlla("Dato: %s." % forma, R)
+            self.assertTrue(ok, (forma, motivi))
+
+    def prova_ha_le_quattro_omissioni_e_le_affermazioni(self):
+        campi = {o["campo"] for o in R["omissioni"]}
+        self.assertTrue({"deliveryTime", "tempi-di-consegna", "magazzino", "telefono-post-google"} <= campi)
+        testo = " ".join(a["testo"] for a in R["affermazioni"])
+        for pezzo in ("31/12/2026", "Italia continentale", "Sicilia e Sardegna"):
+            self.assertIn(pezzo, testo)
+
+
+class ProvaCasiLimite(unittest.TestCase):
+    def prova_il_valore_giusto_in_maiuscolo_o_con_decimali_e_forma_sbagliata(self):
+        for testo in ["Pesa 116 KG.", "Costa 2.200,00 €.", "Costa 2.200 EURO.", "Il 4 % di IVA."]:
+            ok, motivi = fatti.controlla(testo, R)
+            self.assertFalse(ok, testo)
+            self.assertTrue(any("forma" in m for m in motivi), (testo, motivi))
+
+    def prova_i_valori_vicini_non_sono_il_dato(self):
+        for testo in ["Pesa 117 kg.", "Autonomia 45-70 km.", "Garanzia 3 anni.", "IVA al 5%.", "Costa 2.200 $."]:
+            ok, motivi = fatti.controlla(testo, R)
+            if "$" in testo:  # il dollaro non e' un'unita': nessun dato, nessun blocco
+                self.assertTrue(ok, motivi)
+            else:
+                self.assertFalse(ok, testo)
+
+    def prova_la_forma_del_sito_con_il_trattino_lungo_passa(self):
+        ok, motivi = fatti.controlla("Autonomia 45–60 km e 1000W di potenza.", R)
+        self.assertTrue(ok, motivi)
+
+    def prova_il_codice_della_pagina_non_e_un_dato(self):
+        riga = ('<div style="width:100%;height:100%" class="x">1° gennaio</div>'
+                '<path d="M10 10h-8.979c-6.4 0-11.5h8"/>'
+                '<style>.a{background:linear-gradient(160deg,var(--v) 0%,var(--w) 100%)}</style>'
+                '<img src="data:image/png;base64,AAA100kg">')
+        self.assertEqual(fatti.dati_nel_testo(riga), [])
+
+    def prova_il_dato_dentro_i_dati_strutturati_si_controlla(self):
+        riga = '{"@type":"Answer","text":"Il Faster costa 2.300 € con la batteria al litio."}'
+        ok, _ = fatti.controlla(riga, R)
+        self.assertFalse(ok)
+
+    def prova_una_modifica_senza_dati_passa_anche_se_il_resto_ne_ha(self):
+        prima = "Il Faster costa 2.200 €.\nUna riga."
+        dopo = "Il Faster costa 2.200 €.\nUna riga piu' lunga e senza numeri."
+        ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+        self.assertTrue(ok, motivi)
+
+    def prova_la_riga_cambiata_con_il_dato_nella_forma_sbagliata_si_blocca(self):
+        ok, motivi = fatti.controlla_modifica("Costa 2.200 €.", "Costa 2200 €.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("forma" in m for m in motivi))
+
+
+class ProvaServeApprovazioneAltri(unittest.TestCase):
+    def prova_la_home_e_una_pagina_in_sitemap(self):
+        serve, _ = fatti.serve_approvazione("public_html/index.html")
+        self.assertFalse(serve)
+
+    def prova_i_file_che_non_sono_pagine_non_sono_pagine_nuove(self):
+        for f in ("public_html/404.html", "public_html/assets/promo.js", "public_html/robots.txt"):
+            serve, _ = fatti.serve_approvazione(f)
+            self.assertFalse(serve, f)
+
+    def prova_le_omissioni_valgono_anche_senza_passare_il_registro(self):
+        serve, motivo = fatti.serve_approvazione("public_html/index.html", campo="deliveryTime")
+        self.assertTrue(serve)
+        self.assertIn("2026-11-04", motivo)
+
+    def prova_percorso_assoluto_di_una_pagina_legale(self):
+        serve, motivo = fatti.serve_approvazione("/home/x/repo/public_html/privacy-policy/index.html")
+        self.assertTrue(serve)
+        self.assertIn("legale", motivo)
+
+    def prova_un_campo_qualunque_su_pagina_normale_no(self):
+        serve, _ = fatti.serve_approvazione("public_html/chi-siamo/index.html", campo="title", registro=R)
+        self.assertFalse(serve)
