@@ -210,7 +210,7 @@ proposta in `stato/proposte.jsonl`, stati `proposta`, `approvata`, `applicata`, 
   - `pronte(registro, esiti, oggi) -> tuple[list[dict], list[str]]` — le proposte approvate da
     eseguire oggi, e le note.
 
-- [ ] **Step 1: Prove che falliscono**
+- [x] **Step 1: Prove che falliscono**
 
 Su HTML sintetico: un inserimento pulito passa e l'inventario resta uguale. Un `punto` che non si
 trova nell'HTML → rifiuto. Un `punto` che compare due volte → rifiuto (non si indovina quale).
@@ -220,14 +220,16 @@ segnalata. Aggiungere `noindex` → perdita segnalata. Perdere il 16% delle paro
 → passa. Un `punto` dentro una riga che contiene una cifra → rifiuto. Una proposta già `applicata`
 non si applica una seconda volta.
 
-- [ ] **Step 2: Scrivere `applica.py`**
+- [x] **Step 2: Scrivere `applica.py`**
 
-`applica_testo` inserisce `proposta["testo"]` subito dopo l'unica occorrenza di `proposta["punto"]`,
+`applica_testo` inserisce `proposta["testo"]` subito **prima** dell'unica occorrenza di
+`proposta["punto"]`, così l'ancora resta intera (inserire dopo `<p id="fine">` metterebbe il
+paragrafo nuovo dentro quel tag),
 poi passa da `perdite`, e torna `None` al primo problema. Per `titolo` e `meta-description` la
 modifica è una sostituzione del solo tag, con lo stesso controllo. Nessuna scrittura su disco qui:
 `applica.py` torna il testo nuovo, chi lo chiama lo scrive.
 
-- [ ] **Step 3: Far passare le prove**
+- [x] **Step 3: Far passare le prove**
 
 ---
 

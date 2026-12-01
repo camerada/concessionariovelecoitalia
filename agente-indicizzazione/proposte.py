@@ -147,8 +147,10 @@ def prepara(occasione, pagina_html, testo, tipo, punto, oggi):
         "posizione": occasione.get("posizione", 0), "gruppo": occasione.get("gruppo", []),
         "mancanti": mancanti,
         "tipo": tipo, "testo": testo, "punto": punto,
+        # il testo va subito PRIMA dell'ancora, cosi' l'ancora resta intera: il confronto
+        # leggibile deve mostrarlo nello stesso ordine in cui finira' nella pagina
         "prima": riga.strip(),
-        "dopo": (riga.strip() + "\n" + testo.strip()) if tipo not in ("titolo", "meta-description")
+        "dopo": (testo.strip() + "\n" + riga.strip()) if tipo not in ("titolo", "meta-description")
                 else testo.strip(),
         "impronta_pagina": impronta_testo(pagina_html),
         "scadenza": (datetime.date.fromisoformat(oggi)
