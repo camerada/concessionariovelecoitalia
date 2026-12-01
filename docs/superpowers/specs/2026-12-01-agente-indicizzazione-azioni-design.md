@@ -104,6 +104,25 @@ se una modifica è «libera» o «da approvare», cosa scrivere nell'email.
 strumenti Python e prende le decisioni. Niente che possa essere deterministico viene lasciato
 al giudizio.
 
+### IndexNow: non solo le pagine cambiate
+
+*Correzione dell'1/12/2026, trovata provando l'agente di oggi.*
+
+Oggi `giornaliero.py` segnala a IndexNow solo le pagine **nuove o modificate** rispetto alla
+sitemap del giorno prima. La regola nasce da un'indicazione giusta di Maurizio («non richiedere
+l'indicizzazione della stessa pagina più volte se non è cambiata»), ma lasciata così ha un buco:
+una pagina che Google **non indicizza** non cambia mai, quindi non viene segnalata mai. Il 30/11
+IndexNow ha ricevuto 4 indirizzi, e non c'erano né `/contatti/` né `/privacy-policy/`, cioè
+esattamente le due pagine con il problema.
+
+Regola corretta: l'agente segnala una pagina quando è **nuova, modificata, oppure riportata come
+non indicizzata da Search Console e non ancora segnalata per quel motivo**. Resta il divieto di
+rimandare la stessa pagina senza una ragione nuova: una segnalazione per «non indicizzata» si fa
+una volta, e si ripete solo se l'ispezione cambia verdetto e poi torna indietro.
+
+L'1/12/2026 le due pagine sono state segnalate a mano con la funzione dell'agente: Bing 200,
+Yandex 200, e `stato/indexnow-inviati.json` aggiornato.
+
 ### La regola unica: comporre libero, non alterare nessun dato
 
 *Deciso da Maurizio il 1/12/2026, e sostituisce la divisione verde/rossa per parole sentinella
