@@ -270,11 +270,11 @@ class ProvaSostituzione(unittest.TestCase):
         for prima, dopo in casi:
             ok, motivi = fatti.controlla_modifica(prima, dopo, R)
             self.assertFalse(ok, (prima, dopo))
-            self.assertTrue(any("sostituito da" in m for m in motivi), (dopo, motivi))
+            self.assertTrue(any("toglie" in m and "mette" in m for m in motivi), (dopo, motivi))
 
     def prova_il_motivo_nomina_tutti_e_due_i_valori(self):
         _, motivi = fatti.controlla_modifica("Una\nB\nCosta 2.200 €.", "Una\nB\nCosta 1.880 €.", R)
-        self.assertIn("riga 3: «2.200 €» sostituito da «1.880 €»", motivi)
+        self.assertIn("riga 3: toglie «2.200 €», mette «1.880 €»", motivi)
 
     def prova_togliere_un_valore_e_libero(self):
         ok, motivi = fatti.controlla_modifica("Costa 2.200 € con la consegna.", "Costa con la consegna.", R)
@@ -291,7 +291,7 @@ class ProvaSostituzione(unittest.TestCase):
     def prova_lo_scambio_sulla_stessa_riga_non_passa(self):
         ok, motivi = fatti.controlla_modifica("Piombo 2.200 €, Litio 2.850 €.", "Piombo 2.850 €, Litio 2.200 €.", R)
         self.assertFalse(ok)
-        self.assertTrue(any("sostituito da" in m for m in motivi), motivi)
+        self.assertTrue(any("toglie" in m and "mette" in m for m in motivi), motivi)
 
     def prova_lo_scambio_su_due_righe_dello_stesso_blocco_non_passa(self):
         prima = "Piombo 2.200 €.\nLitio 2.850 €."
@@ -306,7 +306,7 @@ class ProvaSostituzione(unittest.TestCase):
     def prova_il_cambio_di_unita_non_passa(self):
         ok, motivi = fatti.controlla_modifica("Costa 2.200 €.", "Costa 1000 W.", R)
         self.assertFalse(ok)
-        self.assertTrue(any("sostituito da" in m for m in motivi), motivi)
+        self.assertTrue(any("toglie" in m and "mette" in m for m in motivi), motivi)
 
     def prova_spostare_i_valori_senza_cambiarne_l_ordine_passa(self):
         ok, motivi = fatti.controlla_modifica("Piombo 2.200 €, Litio 2.850 €.",
@@ -322,7 +322,7 @@ class ProvaSostituzione(unittest.TestCase):
         for prima, dopo in casi:
             ok, motivi = fatti.controlla_modifica(prima, dopo, R)
             self.assertFalse(ok, dopo)
-            self.assertTrue(any("sostituito da" in m for m in motivi), motivi)
+            self.assertTrue(any("toglie" in m and "mette" in m for m in motivi), motivi)
 
     def prova_spostare_una_riga_con_un_prezzo_senza_cambiarlo_passa(self):
         prima = "<p>Piombo 2.200 €</p>\n<p>x</p>\n<p>y</p>"
@@ -342,11 +342,11 @@ class ProvaSostituzione(unittest.TestCase):
         self.assertTrue(any("«2 200 €»" in m and "forma" in m for m in motivi), motivi)
 
     def prova_una_modifica_al_price_dei_dati_strutturati_vuole_l_approvazione(self):
-        # il riconoscimento dei dati pretende un'unita': "price" senza unita' non lo vede...
+        # il riconoscimento dei dati pretende un'unita', ma il campo strutturato lo vede da se'...
         riga = '"price": "%s",'
         ok, _ = fatti.controlla_modifica(riga % "2200", riga % "2850", R)
-        self.assertTrue(ok)
-        # ...ma serve_approvazione manda in approvazione qualunque modifica al campo (lo passa il chiamante)
+        self.assertFalse(ok)
+        # ...e serve_approvazione resta per chi sa gia' quale campo tocca
         for file in ("public_html/index.html", "public_html/scooter-elettrico-anziani-prezzi/index.html"):
             serve, motivo = fatti.serve_approvazione(file, campo="price", registro=R)
             self.assertTrue(serve, file)
@@ -363,6 +363,49 @@ class ProvaSostituzione(unittest.TestCase):
 
     def prova_una_riga_riscritta_senza_cambiare_i_valori_passa(self):
         ok, motivi = fatti.controlla_modifica("Costa 2.200 € tutto compreso.", "Tutto compreso a 2.200 €.", R)
+        self.assertTrue(ok, motivi)
+
+
+class ProvaCampiStrutturati(unittest.TestCase):
+    """Contratto: cambiare il valore di un campo strutturato non passa, senza che il chiamante dichiari il campo."""
+
+    def prova_price_json_con_virgolette(self):
+        ok, motivi = fatti.controlla_modifica('"price": "2200",', '"price": "2850",', R)
+        self.assertFalse(ok)
+        self.assertIn('campo strutturato "price": "2200" sostituito da "2850"', motivi)
+
+    def prova_price_json_senza_virgolette_e_senza_spazi(self):
+        for prima, dopo in [('"price": 2200,', '"price": 2850,'), ('"price":2200}', '"price":2850}'),
+                            ('"Price" : "2200"', '"price":"2850"')]:
+            ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+            self.assertFalse(ok, (prima, dopo))
+            self.assertTrue(any("campo strutturato" in m for m in motivi), motivi)
+
+    def prova_price_in_un_meta(self):
+        ok, motivi = fatti.controlla_modifica('<meta itemprop="price" content="2200">',
+                                              '<meta itemprop="price" content="2850">', R)
+        self.assertFalse(ok)
+        self.assertTrue(any('"price"' in m and "2200" in m and "2850" in m for m in motivi), motivi)
+
+    def prova_un_valore_che_non_cambia_dentro_una_modifica_di_testo_passa(self):
+        prima = '<p>Ciao</p>\n<script>{"price": "2200", "sku": "FASTER-PB"}</script>'
+        dopo = '<p>Ciao a tutti</p>\n<script>{"price":2200,"sku":"FASTER-PB"}</script>'
+        ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+        self.assertTrue(ok, motivi)
+
+    def prova_un_campo_con_oggetto_che_cambia_si_ferma(self):
+        ok, motivi = fatti.controlla_modifica('"weight": {"value": "116"}', '"weight": {"value": "100"}', R)
+        self.assertFalse(ok)
+        self.assertTrue(any("weight" in m for m in motivi), motivi)
+
+    def prova_un_campo_non_strutturato_non_scatta_per_questo_motivo(self):
+        ok, motivi = fatti.controlla_modifica('"description": "Scooter per anziani"',
+                                              '"description": "Scooter elettrico a 4 ruote"', R)
+        self.assertTrue(ok, motivi)
+
+    def prova_senza_campi_strutturati_si_comporta_come_prima(self):
+        ok, motivi = fatti.controlla_modifica("Costa 2.200 €.\nConsegna compresa.",
+                                              "Costa 2.200 €.\nConsegna compresa in Italia continentale.", R)
         self.assertTrue(ok, motivi)
 
 

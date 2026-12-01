@@ -213,11 +213,64 @@ def _blocchi_cambiati(prima, dopo):
             yield j1 + 1, p[i1:i2], d[j1:j2]
 
 
+def _valore_json(testo, pos):
+    """Il valore che comincia in `pos`: stringa, numero oppure oggetto/lista (fino alla chiusura)."""
+    if testo[pos:pos + 1] in "{[":
+        chiusura, profondita = {"{": "}", "[": "]"}[testo[pos]], 0
+        for i in range(pos, len(testo)):
+            profondita += testo[i] in "{["
+            profondita -= testo[i] in "}]"
+            if profondita == 0:
+                return re.sub(r"\s+", "", testo[pos:i + 1])
+        return re.sub(r"\s+", "", testo[pos:])
+    m = re.match(r"\"((?:[^\"\\]|\\.)*)\"|([^,\s}\]<]+)", testo[pos:])
+    return (m.group(1) if m.group(1) is not None else m.group(2)).strip() if m else ""
+
+
+def _campi_strutturati_nel_testo(testo, registro):
+    """{campo: [valori]} dei campi del registro (`campi_strutturati`) che compaiono come chiave JSON-LD
+    (`"price": "2200"`, `"price":2200`) o come attributo di un meta (`itemprop="price" content="2200"`).
+    Il nome si confronta senza distinguere le maiuscole; il valore senza virgolette ne' spazi intorno."""
+    trovati = {}
+    for campo in registro.get("campi_strutturati", []):
+        nome = re.escape(campo)
+        valori = []
+        for m in re.finditer(r'"%s"\s*:\s*' % nome, testo, re.I):
+            valori.append(_valore_json(testo, m.end()))
+        for m in re.finditer(r"<[^>]*\b(?:itemprop|property|name)\s*=\s*[\"']%s[\"'][^>]*>" % nome, testo, re.I):
+            c = re.search(r"\bcontent\s*=\s*[\"']([^\"']*)[\"']", m.group(0), re.I)
+            if c:
+                valori.append(c.group(1).strip())
+        if valori:
+            trovati[campo] = valori
+    return trovati
+
+
+def _campi_strutturati_cambiati(prima, dopo, registro):
+    """Motivi per i campi strutturati il cui valore e' stato sostituito da un altro."""
+    p = _campi_strutturati_nel_testo(prima, registro)
+    d = _campi_strutturati_nel_testo(dopo, registro)
+    motivi = []
+    for campo in sorted(set(p) & set(d)):
+        uguali = difflib.SequenceMatcher(None, p[campo], d[campo], autojunk=False).get_matching_blocks()
+        tenuti_p = {i + k for i, _, n in uguali for k in range(n)}
+        tenuti_d = {j + k for _, j, n in uguali for k in range(n)}
+        tolti = [v for i, v in enumerate(p[campo]) if i not in tenuti_p]
+        messi = [v for j, v in enumerate(d[campo]) if j not in tenuti_d]
+        if tolti and messi:
+            breve = lambda v: v if len(v) <= 60 else v[:60] + "..."  # un oggetto intero non e' leggibile
+            motivi.append('campo strutturato "%s": %s sostituito da %s' % (
+                campo, " e ".join('"%s"' % breve(v) for v in tolti), " e ".join('"%s"' % breve(v) for v in messi)))
+    return motivi
+
+
 def controlla_modifica(prima, dopo, registro):
     """I dati delle righe aggiunte o cambiate devono stare nel registro. Poi i dati di TUTTO il testo
     prima e dopo si allineano una volta sola, in ordine: se la modifica toglie un dato e ne mette un
-    altro, in qualunque punto e di qualunque unita' (scambi compresi), non passa. Solo togliere, solo
-    aggiungere o riscrivere con gli stessi valori nello stesso ordine e' libero: cambiare un valore no."""
+    altro, in qualunque punto e di qualunque unita' (scambi compresi), non passa. Cambiare il valore
+    di un campo strutturato (`campi_strutturati` del registro) non passa mai, anche senza unita'
+    ("price": "2200"): non dipende dal chiamante che dichiari il campo. Solo togliere, solo
+    aggiungere o riscrivere con gli stessi valori nello stesso ordine e' libero."""
     motivi = []
     for _, _, nuove in _blocchi_cambiati(prima, dopo):
         motivi.extend(controlla("\n".join(nuove), registro)[1])
@@ -229,9 +282,11 @@ def controlla_modifica(prima, dopo, registro):
     tolti = [d[0] for i, d in enumerate(prima_d) if i not in tenuti_p]
     messi = [(d[0], dopo[:d[4]].count("\n") + 1) for j, d in enumerate(dopo_d) if j not in tenuti_d]
     if tolti and messi:
-        # la riga e' quella del primo valore messo, nel testo ripulito (stessa lunghezza dell'originale)
-        motivi.append("riga %d: %s sostituito da %s" % (
-            messi[0][1], " e ".join("«%s»" % f for f in tolti), " e ".join("«%s»" % f for f, _ in messi)))
+        # due elenchi, veri anche quando l'allineamento non sa accoppiare i valori; la riga e' quella
+        # del primo valore messo, nel testo ripulito (stessa lunghezza dell'originale)
+        motivi.append("riga %d: toglie %s, mette %s" % (
+            messi[0][1], ", ".join("«%s»" % f for f in tolti), ", ".join("«%s»" % f for f, _ in messi)))
+    motivi.extend(_campi_strutturati_cambiati(prima, dopo, registro))
     return (not motivi), motivi
 
 
