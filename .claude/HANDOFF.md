@@ -2,6 +2,36 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, sera – Cambio di rotta: l'agente propone e non decide
+
+**Obiettivo**
+Un agente che fa salire le pagine nelle ricerche lavorando sulle **parole chiave**: legge i dati, capisce che cosa la gente cerca, e **sottopone una proposta a Maurizio**. Non scrive sul sito.
+
+**Decisioni dell'utente in questa tornata** (sono due messaggi suoi, e cambiano l'impianto)
+1. «Tutto questo lavoro mi sembra un po' esagerato», «mi stai un po' andando fuori rotta». L'agente **non deve scrivere né ragionare su prezzi e dati tecnici**: sono già sul sito. Deve lavorare sulle parole chiave, che «non parlano di prezzi, ma sono pensieri della gente che cerca», e «scrivere eventualmente delle frasi all'interno o i titoli» che permettano l'indicizzazione.
+2. **«Partiamo da un altro presupposto: tutto questo documento, tutta questa roba la cancelliamo. L'agente fa un'analisi della situazione, tira giù una proposta e me la sottopone. Quindi non decide niente. Partiamo da questo, vediamo come funziona e poi semmai lo lasciamo decidere.»**
+
+**Conseguenza: cade tutto l'impianto costruito per far scrivere l'agente da solo**
+- `seo/fatti.json` (il registro dei 58 dati), `agente-indicizzazione/fatti.py` e le 92 prove: erano il freno fra l'agente e le pagine. Se non scrive, non serve un freno.
+- La pagina del registro da approvare (artifact https://claude.ai/artifact/Qb7Y58fhL3cGx86gUZnLPr): non serve più l'approvazione.
+- Del piano a 11 compiti restano 4: leggere le parole chiave da Search Console, scrivere la proposta, mandare l'email, far girare i tre ritmi sul Mac. Cadono: pubblicazione non interattiva (5), approvazioni su GitHub (6), pulsanti cliccabili nell'email (11), guardiano nel cloud (10).
+- **Niente è ancora stato cancellato**: aspetto il via, perché sono dieci commit del ramo.
+
+**Stato attuale**
+- Ramo `claude/gifted-archimedes-hxjkb6`, HEAD `fb86791`, pushato. Ultimo commit utile: il contesto del dato sul freddo diventa la frase «la batteria rende sensibilmente meno» (con «batteria», prosa comune, passava «supera pendenze di 5 gradi con la batteria carica», che è falsa: la pendenza è 17°). 92 prove verdi, invariante del sito a 13 righe.
+- In `git stash`: il taglio a metà di `controlla_modifica` (regola «solo aggiunte»), **sospeso**. Se l'agente non scrive, si butta con il resto.
+- Letta la ricerca sui progetti SEO open source (doc di Claude Docs, artifact `4xb4pwK12jtoiftV9aggNs`). Quello che resta valido nel nuovo impianto: i **quattro gruppi di query** di Search Console da cui nascono le proposte (quasi-prima-pagina 5–20, domande, in crescita +50%, scoperte senza pagina), punteggio impressioni × opportunità; «query per cui la pagina compare ma che non nomina mai» (iannuttall) = la fonte dei paragrafi nuovi; una sola parola chiave principale per pagina; una sezione per gruppo di query, mai una pagina per query; **registro delle proposte con lo stato «scartata + motivo»**, così il ritmo settimanale non ripropone ciò che Maurizio ha già rifiutato; osservazione di 28 giorni dopo ogni modifica, senza ritocchi; soglie tarate sui numeri piccoli (20–40 clic a settimana).
+
+**Punti aperti**
+- **Domanda fatta a Maurizio, in attesa**: il clic su «Richiedi indicizzazione» in Search Console e il ping IndexNow a Bing sono azioni che non cambiano il sito. Si tengono o diventano anche quelli una voce nell'email?
+- La correzione dei pesi in `guida/autonomia` (116/100 kg) è ancora **da caricare sul server**.
+- Video di verifica del Merchant Center: solo Maurizio, in showroom. Indipendente.
+
+**Prossimi passi**
+1. Via libera di Maurizio: cancellare registro, controllo, prove e la parte del piano che non serve più.
+2. Riscrivere il progetto e il piano sul nuovo presupposto (4 compiti), e farli approvare.
+3. Costruire: lettura delle parole chiave, proposta scritta, email, tre ritmi sul Mac.
+
 ## 01/12/2026, dopo la seconda compattazione – Compito 1 al sesto giro, ri-revisione in corso
 
 **Obiettivo**
