@@ -2,6 +2,65 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte (6) – L'email diventa un'analisi, e un secondo agente per i concorrenti
+
+**Obiettivo.** Seconda fase decisa da Maurizio: l'email dell'agente non deve più essere solo
+«ecco tre frasi da approvare», ma un'**analisi** — parole chiave più pertinenti, su cosa
+lavorare e **perché**, un elenco numerato di cose da fare che lui approva o no — più un pezzo
+di **analisi dei concorrenti** sulle stesse parole chiave, fatto da un **secondo agente
+separato**.
+
+**Decisioni di Maurizio (stasera)**
+- **Una sola email più ricca**, non due separate: «prima». L'analisi in cima, poi 3-4 cose da
+  fare numerate, ognuna col suo perché e il suo pulsante attaccato.
+- Ogni cosa da fare deve **spiegare perché è utile**.
+- **Due agenti separati**: «Sì, sì, va bene i 2 agenti così separati». Il secondo gira la
+  domenica e scrive la sua analisi in un file; il lunedì il settimanale la legge e la mette
+  nell'email. Se la domenica è andata male, l'email parte comunque e dice che quel pezzo manca.
+- «Scooter senza patente» resta fuori dalle ricerche congrue: scritte per nome in
+  `agente-indicizzazione/ricerche-escluse.txt`. Commit `d63d5f4`, unito in `main`.
+
+**Ricognizione fatta (dati freschi, non ancora trasformati in disegno)**
+
+Search Console 90 giorni (31/8 → 28/11), 553 righe ricerca+pagina. **In target: 344 righe,
+4.576 impressioni, 52 clic.** Fuori: 209 righe, 990 impressioni, **1 clic**.
+- **Marca e modelli**: 65 ricerche, 3.634 impressioni, **50 clic su 52**, posizione media 10,8.
+- Tutto il resto insieme: ~940 impressioni e **2 clic**. «anziani» 430 impressioni e posizione
+  42,4; «mobilità ridotta» 321 e posizione 13,8; «normativa e uso» 238 e posizione 39,6;
+  «disabili e invalidità» 182 e posizione 38,2; «ruote 3/4» 167 e posizione 13,5.
+- Casi concreti: **«mobility scooter» 154 impressioni, posizione 9,1, zero clic** su
+  `/guida/mobility-scooter-cosa-sono/` — prima pagina e nessun clic, quindi è il titolo;
+  **«scooter per anziani senza patente» 61 impressioni, posizione 31,9**;
+  «veleco rivenditori» 323 impressioni e 2 clic; «scooter faster» 124 impressioni e zero clic.
+
+Concorrenti (prova con WebSearch su «scooter per anziani senza patente»): il campo è occupato
+da **disabili.com** (13 risultati su 15) più autoscout24 sulle auto senza patente. **Non**
+concessionari. Limite detto a Maurizio: WebSearch da qui è un indice americano, dà il
+panorama e le parole, **non** la posizione vera in Italia.
+
+Strumenti per i dati dei concorrenti, prezzi verificati oggi: **Keyword Planner** gratis ma a
+fasce larghe e la sua API vuole un'approvazione di Google; **DataForSEO** 50 $ di deposito una
+volta sola, poi 0,0006 $ per SERP (~83.000 SERP con 50 $), dà SERP italiana **e** volumi, ha un
+MCP — **è quello che consiglio**; **Serper.dev** 1 $ ogni 1.000 ricerche, minimo 50 $, 2.500
+gratis all'iscrizione per 6 mesi. Scartato pilotare Chrome sul Mac per leggere google.it.
+
+**Stato dell'agente, rispondendo alla domanda di Maurizio** («ha fatto solo una modifica, non è
+partito»): **ha ragione**. Lo storico dice che il **settimanale è girato una volta sola, lunedì
+30/11**, quando l'agente non sapeva ancora proporre (1 problema, 2 note); il giornaliero tre
+volte (30/11 due, 1/12, tutte pulite). **L'unica proposta che esiste** è «veleco rivenditori»,
+e l'ho preparata io a mano in sessione, non il ritmo automatico. Il primo giro automatico
+completo è **lunedì 7/12 alle 7:20**.
+
+**Punti aperti**
+- Scelta del fornitore dati per i concorrenti (DataForSEO / Serper / niente): l'account e il
+  deposito li apre Maurizio; la chiave va nell'ambiente cloud, **mai nel repo**.
+- Il disegno nuovo dell'email non è ancora scritto: serve il documento in
+  `docs/superpowers/specs/` e il suo sì **prima** di toccare codice.
+- Da chiarire nel disegno: cosa significa il sì su una cosa da fare che l'agente **non** può
+  eseguire da sé (pagina nuova, domanda a Valentina), e quante voci per email.
+- «coperto»/«con tetto» dentro le congrue: scelta mia, non ancora ratificata.
+- La descrizione di `/rivenditori-veleco-italia/` è pronta e verificata ma non proposta.
+
 ## 01/12/2026, notte (5) – Primo giro chiuso, ricerche congrue, link corto
 
 **Obiettivo.** Chiudere il giro proposta → sì → online per la prima volta, poi i due lavori
