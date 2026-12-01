@@ -46,13 +46,13 @@
    "nota": "differenza fra il nostro prezzo e Amazon (2.200 - 1.880)"
   },
   {
-   "id": "risparmio-piombo",
+   "id": "risparmio-iva-piombo",
    "forme": [
     "300 €"
    ],
    "normale": "300EUR",
    "fonte": "home",
-   "nota": "risparmio con il Piombo Gel rispetto al Litio, detto in forma arrotondata ('oltre 300 €')"
+   "nota": "risparmio dell'IVA agevolata al 4% sulla versione Piombo Gel, come lo dice la home («risparmi oltre 300 €»); non e' la differenza fra Piombo e Litio, che e' 650 €"
   },
   {
    "id": "consegna-zero",
@@ -226,7 +226,10 @@
    ],
    "normale": "2ANNI",
    "fonte": "CLAUDE.md, pagina Prezzi",
-   "nota": "garanzia legale gestita da noi"
+   "nota": "garanzia legale gestita da noi",
+   "contesto": [
+    "garanzi"
+   ]
   },
   {
    "id": "difetto-denuncia",
@@ -235,7 +238,11 @@
    ],
    "normale": "2MESI",
    "fonte": "condizioni-vendita",
-   "nota": "termine per denunciare il difetto dalla scoperta"
+   "nota": "termine per denunciare il difetto dalla scoperta",
+   "contesto": [
+    "denunc",
+    "scoperta"
+   ]
   },
   {
    "id": "onere-prova",
@@ -244,7 +251,12 @@
    ],
    "normale": "6MESI",
    "fonte": "condizioni-vendita",
-   "nota": "i difetti nei primi 6 mesi si presumono esistenti alla consegna"
+   "nota": "i difetti nei primi 6 mesi si presumono esistenti alla consegna",
+   "contesto": [
+    "difetto",
+    "onere della prova",
+    "presum"
+   ]
   },
   {
    "id": "recesso",
@@ -253,7 +265,14 @@
    ],
    "normale": "14GIORNI",
    "fonte": "pagina Prezzi, condizioni-vendita",
-   "nota": "diritto di recesso"
+   "nota": "diritto di recesso",
+   "contesto": [
+    "recesso",
+    "restituire",
+    "restituzione",
+    "cambiare idea",
+    "risoluzione del contratto"
+   ]
   },
   {
    "id": "rimborso-reso",
@@ -262,7 +281,10 @@
    ],
    "normale": "15GIORNI",
    "fonte": "condizioni-vendita",
-   "nota": "rimborso del prezzo dal ricevimento del reso"
+   "nota": "rimborso del prezzo dal ricevimento del reso",
+   "contesto": [
+    "rimborso"
+   ]
   },
   {
    "id": "consegna-termine-massimo",
@@ -271,10 +293,14 @@
    ],
    "normale": "120GIORNI",
    "fonte": "condizioni-vendita (art. 9)",
-   "nota": "termine massimo di consegna dalla conclusione del contratto"
+   "nota": "termine massimo di consegna dalla conclusione del contratto",
+   "contesto": [
+    "termine massimo",
+    "consegna"
+   ]
   },
   {
-   "id": "contanti-limite",
+   "id": "reso-tracciato-sopra",
    "forme": [
     "100 €"
    ],
@@ -283,7 +309,7 @@
    "nota": "valore oltre il quale il reso va spedito con un metodo tracciato"
   },
   {
-   "id": "contanti-tetto",
+   "id": "soglia-controversie",
    "forme": [
     "5.000 €"
    ],
@@ -298,7 +324,10 @@
    ],
    "normale": "5GIORNI",
    "fonte": "condizioni-vendita",
-   "nota": "tempo di risposta ai reclami"
+   "nota": "tempo di risposta ai reclami",
+   "contesto": [
+    "reclam"
+   ]
   },
   {
    "id": "conservazione-contabile",
@@ -307,7 +336,11 @@
    ],
    "normale": "10ANNI",
    "fonte": "privacy-policy",
-   "nota": "conservazione della documentazione contabile"
+   "nota": "conservazione della documentazione contabile",
+   "contesto": [
+    "documentazione contabile",
+    "obblighi fiscali"
+   ]
   },
   {
    "id": "conservazione-analytics",
@@ -316,7 +349,11 @@
    ],
    "normale": "14MESI",
    "fonte": "privacy-policy, CLAUDE.md",
-   "nota": "conservazione dei dati di Google Analytics"
+   "nota": "conservazione dei dati di Google Analytics",
+   "contesto": [
+    "analytics",
+    "conservat"
+   ]
   },
   {
    "id": "altro-10-15km-h",
@@ -550,6 +587,7 @@
  "unita": [
   "€",
   "euro",
+  "$",
   "%",
   "kg",
   "km/h",
@@ -562,5 +600,35 @@
   "anni",
   "mesi",
   "giorni"
+ ],
+ "unita_prosa": [
+  "anni",
+  "mesi",
+  "giorni"
+ ],
+ "pagine_legali": [
+  "condizioni-vendita",
+  "privacy-policy",
+  "cookie-policy"
+ ],
+ "campi_strutturati": [
+  "price",
+  "priceCurrency",
+  "priceValidUntil",
+  "availability",
+  "shippingRate",
+  "shippingDetails",
+  "weight",
+  "offers",
+  "offer",
+  "sku",
+  "mpn",
+  "gtin",
+  "brand",
+  "itemCondition",
+  "inProductGroupWithID",
+  "hasMerchantReturnPolicy",
+  "aggregateRating",
+  "review"
  ]
 }

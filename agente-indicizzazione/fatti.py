@@ -22,18 +22,11 @@ REGISTRO = os.path.join(RADICE, "seo", "fatti.json")
 SITEMAP = os.path.join(RADICE, "public_html", "sitemap.xml")
 SITO = "https://concessionariovelecoitalia.it"
 
-# stessa lista di "unita" in seo/fatti.json (una prova li tiene allineati)
-UNITA = ["€", "euro", "%", "kg", "km/h", "km", "W", "V", "Ah", "h", "°", "anni", "mesi", "giorni"]
-
-# pagine legali: ogni modifica va approvata, qualunque cosa cambi
-PAGINE_LEGALI = ("condizioni-vendita", "privacy-policy", "cookie-policy")
-
-# campi dei dati strutturati (schema.org): toccarli va sempre approvato
-CAMPI_STRUTTURATI = {
-    "price", "pricecurrency", "pricevaliduntil", "availability", "shippingrate", "shippingdetails",
-    "weight", "offers", "offer", "sku", "mpn", "gtin", "brand", "itemcondition",
-    "inproductgroupwithid", "hasmerchantreturnpolicy", "aggregaterating", "review",
-}
+# stesse liste di "unita" e "unita_prosa" in seo/fatti.json (una prova le tiene allineate)
+UNITA = ["€", "euro", "$", "%", "kg", "km/h", "km", "W", "V", "Ah", "h", "°", "anni", "mesi", "giorni"]
+# unita' che compaiono anche in prosa ("piu' di 70 anni"): sono un dato solo se la frase
+# nomina qualcosa che il registro lega a quel dato (campo "contesto" della voce)
+UNITA_PROSA = ["anni", "mesi", "giorni"]
 
 
 # ---------------------------------------------------------------- registro
@@ -76,10 +69,17 @@ _NUM = r"\d+(?:[.,]\d+)*"
 _TRATTO = r"[-–—]"
 
 
+def _vuoto(m):
+    """Spazi al posto del testo tolto, a pari lunghezza: non avvicina frammenti che erano lontani."""
+    return re.sub(r"[^\n]", " ", m.group(0))
+
+
 def _ripulisci(testo):
     for r in _NON_TESTO:
-        testo = r.sub(" ", testo)
-    return _ORDINALE.sub(lambda m: " " * len(m.group(0)), testo)
+        testo = r.sub(_vuoto, testo)
+    # gli ordinali ("1° gennaio") non sono angoli; "3° posto" invece si' e si blocca: l'agente
+    # scrive di rado ordinali, e fermarsi a chiedere e' il verso giusto dell'errore
+    return _ORDINALE.sub(_vuoto, testo)
 
 
 def _regex_dati(unita):
@@ -102,46 +102,117 @@ def _numero(s):
         return s
 
 
+def _sigla(unita):
+    """L'unita' in forma normale: € e euro sono la stessa cosa, maiuscole equiparate."""
+    u = unita.strip()
+    return "EUR" if u.lower() in ("€", "euro") else u.upper()
+
+
 def _normalizza(num, unita):
     """Serve a capire QUALE dato e': via separatori e spazi, euro = €, maiuscole equiparate."""
     num = re.sub(r"\s", "", num)
-    num = "-".join(_numero(p) for p in re.split(_TRATTO, num))
-    u = unita.strip()
-    u = "EUR" if u.lower() in ("€", "euro") else u.upper()
-    return num + u
+    return "-".join(_numero(p) for p in re.split(_TRATTO, num)) + _sigla(unita)
 
 
-def dati_nel_testo(testo, unita=None):
-    """Coppie (forma trovata, forma normalizzata) per ogni dato commerciale nel testo."""
+_FINE_FRASE = re.compile(r"[.!?](?=\s|$)|\n")
+
+
+def _frase(testo, pos):
+    """La frase (o la riga) che contiene la posizione `pos`."""
+    inizio, fine = 0, len(testo)
+    for m in _FINE_FRASE.finditer(testo):
+        if m.end() <= pos:
+            inizio = m.end()
+        elif m.start() >= pos:
+            fine = m.start()
+            break
+    return testo[inizio:fine]
+
+
+def _trova(testo, registro=None):
+    """Come `dati_nel_testo`, ma con unita' e id delle voci di contesto: (forma, normale, unita, ids).
+
+    Un dato in unita' di prosa (anni, mesi, giorni) conta solo se la frase nomina il contesto
+    di una voce del registro con quella unita'; `ids` sono allora le sole voci con cui confrontarlo.
+    Senza registro le unita' di prosa contano sempre (e `ids` e' None).
+    """
+    unita = (registro or {}).get("unita") or UNITA
+    prosa = {u.upper() for u in ((registro or {}).get("unita_prosa") or UNITA_PROSA)}
+    pulito = _ripulisci(testo)
     trovati = []
-    for m in _regex_dati(unita or UNITA).finditer(_ripulisci(testo)):
+    for m in _regex_dati(unita).finditer(pulito):
         if m.group("euro_prima"):
-            trovati.append((m.group(0), _normalizza(m.group("num_prima"), "€")))
+            u, num = "€", m.group("num_prima")
         else:
-            trovati.append((m.group(0), _normalizza(m.group("num"), m.group("unita"))))
+            u, num = m.group("unita"), m.group("num")
+        normale = _normalizza(num, u)
+        sigla = _sigla(u)
+        ids = None
+        if registro is not None and sigla in prosa:
+            frase = _frase(pulito, m.start()).lower()
+            ids = {d["id"] for d in registro.get("dati", [])
+                   if d["normale"].endswith(sigla) and any(w.lower() in frase for w in d.get("contesto", []))}
+            if not ids:
+                continue
+        trovati.append((m.group(0), normale, sigla, ids))
     return trovati
+
+
+def dati_nel_testo(testo, registro=None):
+    """Coppie (forma trovata, forma normalizzata) per ogni dato commerciale nel testo.
+
+    Con il registro si applicano le sue unita' e il contesto delle unita' di prosa.
+    """
+    return [(f, n) for f, n, _, _ in _trova(testo, registro)]
 
 
 # ---------------------------------------------------------------- controllo
 def controlla(testo, registro):
     """(True, []) se ogni dato del testo sta nel registro nella forma prevista."""
-    per_valore = {}
-    for d in registro.get("dati", []):
-        per_valore.setdefault(d["normale"], set()).update(d["forme"])
     motivi = []
-    for forma, normale in dati_nel_testo(testo, registro.get("unita")):
-        if normale not in per_valore:
+    for forma, normale, _, ids in _trova(testo, registro):
+        forme = set()
+        for d in registro.get("dati", []):
+            if d["normale"] == normale and (ids is None or d["id"] in ids):
+                forme.update(d["forme"])
+        if not forme:
             motivi.append("«%s»: valore che non risulta dal registro" % forma)
-        elif forma not in per_valore[normale]:
-            ammesse = " | ".join(sorted(per_valore[normale]))
-            motivi.append("«%s»: forma non prevista, sul sito si scrive %s" % (forma, ammesse))
+        elif forma not in forme:
+            motivi.append("«%s»: forma non prevista, sul sito si scrive %s" % (forma, " | ".join(sorted(forme))))
     return (not motivi), motivi
 
 
+def _blocchi_cambiati(prima, dopo):
+    """(numero di riga in `dopo`, righe prima, righe dopo) per ogni pezzo aggiunto o cambiato."""
+    p, d = prima.splitlines(), dopo.splitlines()
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, p, d, autojunk=False).get_opcodes():
+        if tag in ("insert", "replace"):
+            yield j1 + 1, p[i1:i2], d[j1:j2]
+
+
+def _per_unita(testo, registro):
+    per = {}
+    for forma, normale, sigla, _ in _trova(testo, registro):
+        per.setdefault(sigla, {}).setdefault(normale, forma)
+    return per
+
+
 def controlla_modifica(prima, dopo, registro):
-    """Applica `controlla` alle sole righe aggiunte o cambiate."""
-    nuove = [r[2:] for r in difflib.ndiff(prima.splitlines(), dopo.splitlines()) if r.startswith("+ ")]
-    return controlla("\n".join(nuove), registro)
+    """Guarda le sole righe aggiunte o cambiate: i loro dati devono stare nel registro, e un
+    dato che c'era non puo' essere sostituito da un altro della stessa unita' (togliere e'
+    libero, aggiungere dove non c'era niente di quell'unita' pure, cambiare il valore no)."""
+    motivi = []
+    for riga, vecchie, nuove in _blocchi_cambiati(prima, dopo):
+        motivi.extend(controlla("\n".join(nuove), registro)[1])
+        prima_u = _per_unita("\n".join(vecchie), registro)
+        dopo_u = _per_unita("\n".join(nuove), registro)
+        for sigla, vecchi in prima_u.items():
+            tolti = [f for n, f in vecchi.items() if n not in dopo_u.get(sigla, {})]
+            messi = [f for n, f in dopo_u.get(sigla, {}).items() if n not in vecchi]
+            if tolti and messi:
+                motivi.append("riga %d: %s sostituito da %s" % (
+                    riga, " e ".join("«%s»" % f for f in tolti), " e ".join("«%s»" % f for f in messi)))
+    return (not motivi), motivi
 
 
 # ---------------------------------------------------------------- cosa si tocca
@@ -165,17 +236,23 @@ def _indirizzo_della_pagina(file):
 
 
 def serve_approvazione(file, campo=None, registro=None):
-    """(True, motivo) se la modifica va approvata per quello che tocca, prima dei valori."""
+    """(True, motivo) se la modifica va approvata per quello che tocca, prima dei valori.
+
+    Le pagine legali e i campi dei dati strutturati stanno nel registro (`pagine_legali`,
+    `campi_strutturati`), cosi' li vede anche chi lo approva.
+    """
+    if registro is None:
+        registro = carica_registro()
     percorso = file.replace("\\", "/")
-    for pagina in PAGINE_LEGALI:
+    for pagina in registro.get("pagine_legali", []):
         if "/%s/" % pagina in "/" + percorso:
             return True, "pagina legale (%s): ogni modifica va approvata" % pagina
     if campo:
-        o = omissione(campo, registro if registro is not None else carica_registro())
+        o = omissione(campo, registro)
         if o:
             return True, ("il campo «%s» e' un'omissione deliberata dal %s: %s; non si aggiunge "
                           "nemmeno se Google lo segnala come mancante" % (campo, o.get("quando", "?"), o["motivo"]))
-        if campo.lower() in CAMPI_STRUTTURATI:
+        if campo.lower() in {c.lower() for c in registro.get("campi_strutturati", [])}:
             return True, "dato strutturato («%s»): ogni modifica va approvata" % campo
     indirizzo = _indirizzo_della_pagina(percorso)
     if indirizzo:
