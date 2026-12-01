@@ -40,8 +40,8 @@ nel risultato), e frasi con molte impressioni dove siamo **a un passo** dalla pr
 ## Non obiettivi
 
 - Non è un generatore di contenuti: non scrive articoli nuovi né post social.
-- Non tocca la scheda Google, Instagram, Metricool. **Il Merchant Center sì**, ma in lettura:
-  controlla e propone, non scrive nel feed (vedi «Merchant Center»).
+- Non tocca la scheda Google, Instagram, Metricool, **né il Merchant Center**
+  (deciso da Maurizio l'1/12/2026, vedi «Merchant Center: fuori dall'agente»).
 - Non inventa pagine nuove da sé (vedi «le pagine nuove» più sotto).
 - Non ottimizza la velocità del sito: la misura e la segnala.
 
@@ -231,39 +231,30 @@ Cosa fa l'agente con questo:
 - **Propone** i campi legittimi che mancano (`validFrom`, `returnShippingFeesAmount`) come
   richiesta di approvazione, perché sono dati commerciali.
 
-### Merchant Center
+### Merchant Center: fuori dall'agente
 
-**Stato verificato il 1/12/2026: l'agente non lo può leggere.** Il progetto Cloud `veleco-italia`
-(279492594965) non è registrato nella scheda Merchant `644395007`. La Content API for Shopping è
-stata dismessa il 18/8/2026, quindi vale la Merchant API, che pretende quella registrazione.
-Lo strumento `report/strumenti/merchant.py` è pronto e lo dice da sé.
+**Deciso da Maurizio l'1/12/2026: il Merchant Center non entra nell'agente.** Motivo suo:
+«non è determinante, è una cosa in più per visibilità». La priorità è indicizzare meglio
+le pagine; al Merchant ci si torna dopo.
 
-**Serve Maurizio, una volta:** Merchant Center → Impostazioni → Accesso API / sviluppatori →
-collega il progetto Cloud. Finché non è fatto, l'agente scrive nell'email che sul Merchant è
-cieco e fa tutto il resto.
+Condizione che si era posta: entrava se il Merchant dava **parole chiave**. Verificato l'1/12
+e la risposta è no. I report della Merchant API funzionano (`reports/v1/…/reports:search`,
+tabelle `best_sellers_product_cluster_view`, `best_sellers_brand_view`,
+`product_performance_view`), ma quello che restituiscono per la nostra categoria 3512
+(scooter elettrici per anziani, Italia) sono **titoli di prodotto e marche della concorrenza
+ordinati per domanda**, non le frasi che la gente digita. Settimana del 23/11: in testa
+«Quadriciclo Scooter Elettrico Cabinato F4 Ufo Ecobike», «Scooter elettrico cabinato con
+volante Rhino» (Wimed), e come marche Wimed, Bytetecpeak, VEVOR, CityCoco, Vitale. Veleco
+non compare. È intelligenza di mercato, non parole chiave: quelle restano in Search Console
+e in Keyword Planner.
 
-Al 13/11/2026 la scheda era **sospesa** per «Unverified Business Details» (gravità critica, su
-tutte le destinazioni): nessun prodotto compariva in nessun Paese. Al primo giro utile l'agente
-dirà se è stata sbloccata.
-
-**Cosa controlla, ogni giorno:**
-
-1. Il conto è attivo o sospeso, e perché.
-2. I due prodotti (`faster-piombo` 2.200 €, `faster-litio` 2.850 €) ci sono e sono approvati.
-3. Gli avvisi per prodotto e per conto, in ordine di gravità.
-4. I campi del feed vuoti o deboli, confrontati con la scheda in `seo/merchant-center.md`.
-5. **La congruenza fra feed e pagina di destinazione** — prezzo, disponibilità, spedizione. È il
-   controllo che Google fa da sé e che fa sparire i prodotti quando non torna; è anche il punto
-   in cui il sito e il feed divergono senza che nessuno se ne accorga.
-6. Che il sito dichiarato nella scheda sia quello giusto: al 13/11 era
-   `https://concessionariovelecoitalia.it/modelli-veleco/`, una pagina interna invece della radice.
-
-**Cosa può fare da solo:** quando feed e pagina non tornano **e la pagina è in torto**, allinea la
-pagina — è sito, e vale la regola del registro. Niente altro.
-
-**Cosa diventa una richiesta da approvare:** ogni modifica al feed, ai prezzi, alla disponibilità,
-alla spedizione e alle impostazioni della scheda. Sono dati commerciali e la scrittura nel feed non
-è nemmeno possibile finché il progetto non è registrato.
+**Cosa resta vero e serve a chi un giorno lo riprenderà.** La lettura del Merchant dall'API
+ora funziona: `python3 -I report/strumenti/merchant.py`. Al 1/12/2026 nel feed non c'è un
+solo problema; l'unica cosa che tiene i due Faster fuori da Google è `verification_required`,
+cioè la verifica dei dati dell'attività, che Google chiede con **un video girato dentro
+l'attività** e che può fare solo Maurizio. La policy `personal_hardships_policy_violation`
+tocca solo le destinazioni pubblicitarie, non Shopping né le schede gratuite, e non si insegue.
+Dettagli campo per campo in `seo/merchant-center.md`.
 
 ### Il ritmo
 
@@ -377,7 +368,6 @@ che spegne l'agente e non si riaccende più.
 | 6 | `npm i playwright` (solo il pacchetto: usa il Chrome del Mac, non scarica browser) | Maurizio, un comando |
 | 6b | **`gh` autenticato su GitHub**, per aprire le richieste di approvazione. Senza, il canale di approvazione non esiste e resta solo il diff per email. Da dichiarare: sul Mac c'è un accesso che può scrivere su `main` | Maurizio, una volta |
 | 7 | `carica.sh`: modalità non interattiva su elenco di file, senza toccare il comportamento di oggi | agente |
-| 9 | **Progetto Cloud collegato alla scheda Merchant** (Merchant Center → Impostazioni → Accesso API / sviluppatori). Senza, l'agente non vede il Merchant | Maurizio, una volta |
 | 8 | **`seo/fatti.json` letto e approvato una volta**: diventa la legge di tutto quello che l'agente scriverà | agente lo compila, Maurizio lo approva |
 
 Se un pezzo manca, l'agente fa tutto il resto e lo scrive nell'email: non si blocca.
