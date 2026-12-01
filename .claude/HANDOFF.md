@@ -2,6 +2,45 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte (8) – L'email unica è fatta. Resta da applicarla all'attività
+
+**Fatto.** Il lunedì l'agente manda **una email sola**: in cima il resoconto di quello che ha
+analizzato, sotto le proposte numerate, ognuna col suo perché e il suo pulsante. Niente altro.
+Commit `a10a907` sul ramo `claude/tender-hypatia-yqjfx0`, 200 prove verdi (erano 183).
+
+- `posta.py`: `blocco_resoconto()` scrive il resoconto in HTML leggibile (verdetto, il quadro a
+  pallini, i problemi in ordine di gravità con GRAVE/DA GUARDARE/MINORE, e in piccolo le note
+  su quello che non si è potuto controllare); `email_settimanale(proposte, gettoni, esito)` lo
+  mette sopra le proposte. `esito=None` vuol dire che il controllo non è riuscito, e l'email lo
+  **dichiara** invece di tacerlo. Le proposte hanno il numero e la riga «Perché:».
+- `settimanale.py`: l'ordine si è rovesciato, il **controllo va per primo** perché è lui a
+  scrivere nello storico il resoconto che `--proponi` mette in cima. Nuovo `--email` per le
+  settimane senza proposte. Numeri e date della riga sulla ricerca all'italiana (21/11, -21,7%).
+- Tolte due cose dall'email, per via del «niente altro»: i link «Richiedi indicizzazione» di
+  Search Console in fondo, e il commento a mano della sessione in coda al resoconto. Si
+  rimettono quando si vuole, sono in `posta.py` e nel testo dell'attività.
+- `leggibile()` butta via quello che è marcato `aria-hidden`: se no il «+» del pulsantino delle
+  domande frequenti finiva in mezzo alla frase mostrata a Maurizio.
+
+**Resta da fare, una cosa sola:** l'attività pianificata settimanale
+(`trig_019Uezqws1JGS5zwAm1oqM1F`) ha ancora il testo vecchio, che manda due email. Il testo
+nuovo è pronto in `agente-indicizzazione/prompt-settimanale.md`, da copiare dentro l'attività.
+Da questa sessione il cambio è stato **negato dal classificatore della modalità automatica**;
+si applica da una sessione con il permesso, o a mano dall'elenco delle attività su claude.ai.
+Finché non è fatto, lunedì 7/12 alle 7:20 partono ancora due email con il codice vecchio —
+e il ramo **non è unito in `main`**, che è quello su cui gira l'attività.
+
+**Anteprima vista da Maurizio?** L'email è stata composta con i dati veri (controllo del 30/11,
+occasioni di Search Console dell'1/12) e mostrata prima di mettere in giro qualunque cosa:
+niente è stato caricato sul server, nessuna email è partita, il registro delle proposte non è
+stato toccato (anteprima su registro temporaneo).
+
+**Da sapere, scoperto strada facendo:** la ricerca più grossa di oggi, «mobility scooter» (153
+impressioni, posizione 9,1, zero clic su `/guida/mobility-scooter-cosa-sono/`), **l'agente non
+la può aggiustare**: la cura è il titolo, e su quella pagina il titolo è ripetuto anche
+nell'h1 e nei dati strutturati, quindi `applica_testo` lo rifiuta per non riscrivere il corpo
+della pagina di nascosto. Va fatto a mano, nei quattro o cinque posti.
+
 ## 01/12/2026, notte (7) – Concorrenti archiviati. Resta una cosa: una sola email
 
 **Deciso da Maurizio, stasera:** «lasciamo stare il discorso concorrenti». Il secondo agente
