@@ -1,0 +1,23 @@
+[
+  {
+    "nome": "titolo rivenditori",
+    "pagina": "/rivenditori-veleco-italia/",
+    "tipo": "titolo",
+    "punto": "Dove comprare Veleco in Italia | Concessionario ufficiale",
+    "testo": "Rivenditori Veleco in Italia | Concessionario ufficiale"
+  },
+  {
+    "nome": "descrizione rivenditori",
+    "pagina": "/rivenditori-veleco-italia/",
+    "tipo": "meta-description",
+    "punto": "Scooter Veleco in Italia: concessionaria ufficiale dal 2020, showroom a Genova Nervi con prova gratuita e consegna a casa in tutta Italia continentale.",
+    "testo": "Cerchi i rivenditori Veleco in Italia? Siamo la concessionaria ufficiale: showroom a Genova Nervi, prova gratuita e consegna a casa in Italia continentale."
+  },
+  {
+    "nome": "descrizione guida mobility",
+    "pagina": "/guida/mobility-scooter-cosa-sono/",
+    "tipo": "meta-description",
+    "punto": "Mobility scooter è il nome inglese degli scooter elettrici per anziani e disabili. Tre ruote o quattro, quali modelli esistono e i quattro dati che contano.",
+    "testo": "Mobility scooter è il nome inglese degli scooter elettrici per anziani: tre o quattro ruote, si guidano senza patente. Quali modelli esistono e come si scelgono."
+  }
+]

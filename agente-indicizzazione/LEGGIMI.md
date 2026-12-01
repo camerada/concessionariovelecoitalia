@@ -184,3 +184,18 @@ aggiunge la sessione, col nome del file letto da `approva/esiti/`: serve a
 `stato/esiti-letti.json` per non rileggere due volte lo stesso sì. Un esito senza `file`
 viene considerato nuovo ogni giorno; non combina guai (la seconda volta l'impronta della
 pagina non torna e la modifica viene rifiutata) ma fa comparire ogni mattina la stessa nota.
+
+## Provare un testo senza scrivere niente
+
+    python3 -I agente-indicizzazione/prova-a-secco.py agente-indicizzazione/candidati-pronti.json
+
+Applica ogni candidato su una copia in memoria della pagina e dice se passerebbe, con quante
+righe cambierebbe. Non scrive niente, non tocca il registro, non consuma gettoni: serve a
+provare un testo prima di farne una proposta vera. In `candidati-pronti.json` stanno i testi
+in attesa del via di Maurizio (`nome`, `pagina`, `tipo`, `punto`, `testo`).
+
+**Un limite da sapere:** dove la descrizione della pagina è ripetuta anche nei dati strutturati
+JSON-LD — come in `/guida/mobility-scooter-cosa-sono/` — la proposta `meta-description` viene
+**sempre** fermata, perché una delle occorrenze è fuori dalla testata. È giusto così: una
+proposta sulla descrizione non deve riscrivere di nascosto i dati strutturati. Su quelle pagine
+la descrizione si cambia a mano, nei due o tre posti, in un lavoro a parte.
