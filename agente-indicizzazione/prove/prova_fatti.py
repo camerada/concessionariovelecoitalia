@@ -432,3 +432,102 @@ class ProvaServeApprovazioneAltri(unittest.TestCase):
     def prova_un_campo_qualunque_su_pagina_normale_no(self):
         serve, _ = fatti.serve_approvazione("public_html/chi-siamo/index.html", campo="title", registro=R)
         self.assertFalse(serve)
+
+
+class ProvaDatiDiAltriModelli(unittest.TestCase):
+    """Contratto: un dato che appartiene a un altro modello o a un esempio vale solo accanto
+    alle parole che lo identificano (`contesto`), qualunque sia l'unita'."""
+
+    # (dato che non e' del Faster, riga che lo nomina a sproposito, riga che lo nomina bene)
+    CASI = [
+        ("40-60 km", "Il Faster percorre 40-60 km con una ricarica.",
+         "Il Veleco Cristal percorre 40-60 km con una ricarica."),
+        ("25-30 km", "Il Faster percorre 25-30 km.", "Il Veleco ZT16 percorre 25-30 km."),
+        ("45-50 km", "Il Faster percorre 45-50 km.", "Il Veleco Draco percorre 45-50 km."),
+        ("50 km", "Il Faster percorre 50 km.", "Il Veleco Sharpy percorre 50 km."),
+        ("15 km", "Il Faster percorre 15 km.", "La carrozzina Cosmo percorre 15 km."),
+        ("15 km/h", "Il Faster arriva a 15 km/h.", "Il Veleco Sharpy arriva a 15 km/h."),
+        ("6 km/h", "Il Faster arriva a 6 km/h.", "La carrozzina Cosmo arriva a 6 km/h."),
+        ("10 km/h", "Il Faster arriva a 10 km/h.", "Il Veleco Jumpy arriva a 10 km/h."),
+        ("51 kg", "Il Faster pesa 51 kg.", "Il Veleco ZT16 pesa 51 kg."),
+        ("30 kg", "Il Faster pesa 30 kg.", "La carrozzina Cosmo pesa 30 kg."),
+        ("120 kg", "Il Faster porta 120 kg.", "Il Veleco ZT16 porta 120 kg."),
+        ("180 kg", "Il Faster porta 180 kg.", "Il Veleco Looper porta 180 kg."),
+        ("199 kg", "Il Faster porta 199 kg.", "Il Veleco ZT63 porta 199 kg."),
+        ("200 kg", "Il Faster porta 200 kg.", "Il Veleco Sharpy porta 200 kg."),
+        ("16 kg", "Il Faster pesa 16 kg.", "Il Litio pesa 16 kg in meno del Piombo Gel."),
+        ("10-15 km/h", "Il Faster va a 10-15 km/h.",
+         "Un mobility scooter ha una velocità bassa, attorno ai 10-15 km/h."),
+        ("5 km", "Il Faster percorre 5 km.", "5 km di giro: Almeno 10 km di autonomia."),
+        ("10 km", "Il Faster percorre 10 km.", "10 km di giro: Almeno 20 km di autonomia."),
+        ("20 km", "Il Faster percorre 20 km.", "20 km di giro: Almeno 40 km di autonomia."),
+        ("40 km", "Il Faster percorre 40 km.", "Il Veleco Jumpy percorre 40 km."),
+    ]
+
+    def prova_il_dato_di_un_altro_modello_non_passa_sul_faster(self):
+        # il caso grave: 40-60 km e' l'autonomia del Cristal e dello ZT63, il Faster fa 45-60 km
+        for forma, sbagliata, giusta in self.CASI:
+            ok, motivi = fatti.controlla(sbagliata, R)
+            self.assertFalse(ok, sbagliata)
+            self.assertTrue(any(forma in m and "non risulta dal registro" in m for m in motivi),
+                            (sbagliata, motivi))
+            ok, motivi = fatti.controlla(giusta, R)
+            self.assertTrue(ok, (giusta, motivi))
+
+    def prova_i_venti_casi_coprono_tutte_le_voci_altro(self):
+        # se domani si aggiunge una voce `altro-`, questa prova chiede di metterla fra i casi
+        attesi = {d["normale"] for d in R["dati"] if d["id"].startswith("altro-")}
+        coperti = set()
+        for forma, _, _ in self.CASI:
+            coperti.update(n for _, n in fatti.dati_nel_testo(forma))
+        self.assertEqual(coperti, attesi)
+
+    def prova_ogni_dato_di_un_altro_modello_ha_il_contesto_e_una_nota_che_lo_spiega(self):
+        for d in R["dati"]:
+            if not d["id"].startswith("altro-"):
+                continue
+            self.assertTrue(d.get("contesto"), d["id"])
+            # la nota deve dire di chi e' il dato: quella generica di prima non era approvabile
+            self.assertNotIn("dato di un altro modello o di un esempio", d["nota"], d["id"])
+            self.assertGreater(len(d["nota"]), 80, d["id"])
+
+    def prova_i_dati_del_faster_restano_senza_contesto(self):
+        # il Faster e' il soggetto predefinito del sito: vincolarlo bloccherebbe mezzo sito
+        for id_ in ("prezzo-piombo", "prezzo-litio", "peso-piombo", "peso-litio", "autonomia",
+                    "autonomia-minima", "autonomia-massima", "velocita", "portata", "potenza",
+                    "tensione", "capacita-batteria", "pendenza-gradi", "pendenza-percento", "carica"):
+            d = next(x for x in R["dati"] if x["id"] == id_)
+            self.assertFalse(d.get("contesto"), id_)
+        ok, motivi = fatti.controlla("Il Faster percorre 45-60 km e pesa 116 kg.", R)
+        self.assertTrue(ok, motivi)
+
+    def prova_il_contesto_vale_per_qualunque_unita_non_solo_per_la_prosa(self):
+        # prima di questa correzione il `contesto` era letto solo per anni/mesi/giorni
+        for riga in ("<td>Cristal</td>\n<td>40-60 km</td>", "Il Cristal: 40-60 km."):
+            ok, motivi = fatti.controlla(riga, R)
+            self.assertTrue(ok, (riga, motivi))
+        ok, _ = fatti.controlla("<td>Faster</td>\n<td>40-60 km</td>", R)
+        self.assertFalse(ok)
+
+    def prova_le_righe_vere_del_sito_coi_modelli_passano(self):
+        righe = [
+            '<tr><td><a href="/modelli-veleco/#sharpy">Sharpy</a> (4 ruote)</td><td>50 km</td>'
+            '<td>200 kg</td><td>15 km/h</td></tr>',
+            '<tr><td><a href="/modelli-veleco/#zt16">ZT16</a> (3 ruote, 51 kg)</td><td>25-30 km</td>'
+            '<td>120 kg</td><td>12 km/h</td></tr>',
+            '<tr><td><a href="/modelli-veleco/#cosmo">Cosmo</a> (carrozzina pieghevole)</td>'
+            '<td>15 km</td><td>100 kg</td><td>6 km/h</td></tr>',
+            '<tr><td>5 km (il mercato, la farmacia, il bar)</td><td>Almeno 10 km</td></tr>',
+            '<p>Il più leggero, 51 kg, con manubrio pieghevole e cestino.</p>',
+        ]
+        for riga in righe:
+            ok, motivi = fatti.controlla(riga, R)
+            self.assertTrue(ok, (riga, motivi))
+
+    def prova_lo_scambio_fra_il_dato_del_faster_e_quello_di_un_altro_modello_non_passa(self):
+        ok, motivi = fatti.controlla_modifica("Il Faster percorre 45-60 km.",
+                                              "Il Faster percorre 40-60 km.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("toglie" in m and "mette" in m for m in motivi), motivi)
+        # e la riga nuova e' fuori registro anche da sola, senza bisogno del confronto
+        self.assertTrue(any("40-60 km" in m and "non risulta dal registro" in m for m in motivi), motivi)

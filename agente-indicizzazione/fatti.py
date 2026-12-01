@@ -12,6 +12,9 @@ esatta in cui compare sulle pagine. Prima di scrivere una riga, l'agente passa i
 
 Un numero e' un dato solo se porta una unita' della whitelist del registro (`€`, `kg`, `%`...):
 "3 ruote", "10 domande", il CAP e il telefono non fermano niente.
+Un dato che appartiene a un altro modello o a un esempio porta nel registro il campo `contesto`
+e vale solo accanto alle parole che lo identificano: "40-60 km" e' l'autonomia del Cristal e dello
+ZT63 e si ferma se la riga parla del Faster, che fa 45-60 km.
 Solo libreria standard.
 """
 import decimal, difflib, json, os, re
@@ -24,8 +27,8 @@ SITO = "https://concessionariovelecoitalia.it"
 
 # stesse liste di "unita" e "unita_prosa" in seo/fatti.json (una prova le tiene allineate)
 UNITA = ["€", "euro", "$", "%", "kg", "km/h", "km", "W", "V", "Ah", "h", "°", "anni", "mesi", "giorni"]
-# unita' che compaiono anche in prosa ("piu' di 70 anni"): sono un dato solo se la frase
-# nomina qualcosa che il registro lega a quel dato (campo "contesto" della voce)
+# unita' che compaiono anche in prosa ("piu' di 70 anni"): hanno in piu' le forme d'eta'
+# (ETA_PRIMA / ETA_DOPO), che lasciano passare l'eta' di una persona
 UNITA_PROSA = ["anni", "mesi", "giorni"]
 
 
@@ -133,8 +136,10 @@ ETA_PRIMA = [  # testo subito prima del numero
 ETA_DOPO = [  # testo subito dopo "anni"
     r"^\s+(?:di\s+et[àa]|d'et[àa])\b",
 ]
-# parole del campo `contesto` del registro cercate in questa finestra di caratteri intorno al numero,
-# senza spezzare su niente (ne' fine riga ne' punti): le tabelle e l'HTML a mano vanno su piu' righe
+# Parole del campo `contesto` del registro cercate in questa finestra di caratteri intorno al numero,
+# senza spezzare su niente (ne' fine riga ne' punti): le tabelle e l'HTML a mano vanno su piu' righe.
+# Il contesto vale per QUALUNQUE unita', non solo per quelle di prosa: "40-60 km" e' l'autonomia del
+# Cristal e dello ZT63, non del Faster, e senza il vincolo l'agente potrebbe scriverla sul Faster.
 FINESTRA_PRIMA, FINESTRA_DOPO = 200, 80
 
 
@@ -148,12 +153,16 @@ def _e_un_eta(testo, inizio, fine, sigla, num):
 
 
 def _trova(testo, registro=None):
-    """Come `dati_nel_testo`, ma con unita', id delle voci di contesto e posizione: (forma, normale, unita, ids, posizione).
+    """Come `dati_nel_testo`, ma con unita', id delle voci ammesse e posizione: (forma, normale, unita, ids, posizione).
 
-    Un dato in unita' di prosa e' un dato da registrare, salvo le forme d'eta' (`ETA_PRIMA`,
-    `ETA_DOPO`). Se nella finestra intorno al numero c'e' una parola `contesto` di una voce, il
-    numero va confrontato solo con quelle voci (`ids`) e la forma d'eta' non lo salva.
-    `ids` e' None solo senza registro; un insieme vuoto vuol dire che nessuna voce puo' accettare il numero.
+    `ids` sono le voci del registro che possono accettare quel numero: una voce senza `contesto`
+    e' sempre ammessa, una voce con `contesto` solo se una delle sue parole sta nella finestra
+    intorno al numero. Vale per qualunque unita': cosi' "40-60 km" e' accettato accanto a «Cristal»
+    o «ZT63» e rifiutato accanto al Faster, che fa 45-60 km.
+    `ids` e' None solo senza registro; un insieme vuoto vuol dire che nessuna voce lo accetta.
+
+    Le unita' di prosa hanno in piu' le forme d'eta' (`ETA_PRIMA`, `ETA_DOPO`): valgono solo quando
+    nessuna voce accetta il numero, cioe' una parola di contesto nella finestra non lo salva.
     """
     unita = (registro or {}).get("unita") or UNITA
     prosa = {u.upper() for u in ((registro or {}).get("unita_prosa") or UNITA_PROSA)}
@@ -166,17 +175,17 @@ def _trova(testo, registro=None):
             u, num = m.group("unita"), m.group("num")
         sigla = _sigla(u)
         ids = None
-        if sigla in prosa:
-            if registro is not None:
-                finestra = pulito[max(0, m.start() - FINESTRA_PRIMA):m.end() + FINESTRA_DOPO].lower()
-                ids = {d["id"] for d in registro.get("dati", [])
-                       if d["normale"].endswith(sigla) and any(w.lower() in finestra for w in d.get("contesto", []))}
-            if not ids:
-                if _e_un_eta(pulito, m.start(), m.end(), sigla, num):
-                    continue
-                # senza una voce di contesto nella finestra nessun dato lo accetta: neanche
-                # "6 mesi" in "dopo 6 mesi d'uso", che e' registrato ma e' un'altra cosa
-                ids = set() if registro is not None else None
+        if registro is not None:
+            finestra = pulito[max(0, m.start() - FINESTRA_PRIMA):m.end() + FINESTRA_DOPO].lower()
+            ids = {d["id"] for d in registro.get("dati", [])
+                   if d["normale"].endswith(sigla)
+                   and (not d.get("contesto")
+                        or any(w.lower() in finestra for w in d["contesto"]))}
+        # senza una voce che lo accetta, un'unita' di prosa puo' ancora essere l'eta' di una persona;
+        # altrimenti resta fuori registro, come "6 mesi" in "dopo 6 mesi d'uso", che e' registrato
+        # con un altro significato (l'onere della prova)
+        if sigla in prosa and not ids and _e_un_eta(pulito, m.start(), m.end(), sigla, num):
+            continue
         trovati.append((m.group(0), _normalizza(num, u), sigla, ids, m.start()))
     return trovati
 
@@ -184,14 +193,18 @@ def _trova(testo, registro=None):
 def dati_nel_testo(testo, registro=None):
     """Coppie (forma trovata, forma normalizzata) per ogni dato commerciale nel testo.
 
-    Con il registro si applicano le sue unita' e il contesto delle unita' di prosa.
+    Con il registro si applicano le sue unita' e le forme d'eta' delle unita' di prosa.
     """
     return [(f, n) for f, n, _, _, _ in _trova(testo, registro)]
 
 
 # ---------------------------------------------------------------- controllo
 def controlla(testo, registro):
-    """(True, []) se ogni dato del testo sta nel registro nella forma prevista."""
+    """(True, []) se ogni dato del testo sta nel registro nella forma prevista.
+
+    Una voce con `contesto` conta solo se una delle sue parole e' nella finestra intorno al numero:
+    il dato di un altro modello non passa dove il sito sta parlando del Faster.
+    """
     motivi = []
     for forma, normale, _, ids, _ in _trova(testo, registro):
         forme = set()

@@ -385,8 +385,12 @@
     "10-15 km/h"
    ],
    "normale": "10-15KM/H",
-   "fonte": "pagine del sito (mobility scooter in generale)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "guida/mobility-scooter-cosa-sono",
+   "nota": "velocita' tipica di un mobility scooter qualunque, non di un modello: la descrizione generale in guida/mobility-scooter-cosa-sono («una velocita' bassa, attorno ai 10-15 km/h»). Il Faster fa 12 km/h.",
+   "contesto": [
+    "mobility scooter",
+    "velocità bassa"
+   ]
   },
   {
    "id": "altro-15km-h",
@@ -394,8 +398,11 @@
     "15 km/h"
    ],
    "normale": "15KM/H",
-   "fonte": "pagine del sito (mobility scooter in generale)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Sharpy), guida-scooter-elettrico-anziani (tabella di confronto), guida/mobility-scooter-cosa-sono",
+   "nota": "velocita' massima del Veleco Sharpy: scheda del modello in modelli-veleco, riga della tabella di confronto della guida e elenco dei quattro ruote in guida/mobility-scooter-cosa-sono. Il Faster fa 12 km/h.",
+   "contesto": [
+    "Sharpy"
+   ]
   },
   {
    "id": "altro-25-30km",
@@ -403,8 +410,11 @@
     "25-30 km"
    ],
    "normale": "25-30KM",
-   "fonte": "pagine del sito (ZT16)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (ZT16), guida-scooter-elettrico-anziani (FAQ, tabella di confronto, consigli)",
+   "nota": "autonomia del Veleco ZT16: scheda del modello in modelli-veleco, riga della tabella di confronto, paragrafo dei consigli e FAQ (anche nei dati strutturati) della guida. Il Faster fa 45-60 km.",
+   "contesto": [
+    "ZT16"
+   ]
   },
   {
    "id": "altro-40-60km",
@@ -412,8 +422,12 @@
     "40-60 km"
    ],
    "normale": "40-60KM",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Cristal, ZT63), guida-scooter-elettrico-anziani (tabella di confronto)",
+   "nota": "autonomia del Veleco Cristal e del Veleco ZT63: le schede dei due modelli in modelli-veleco e le loro righe nella tabella di confronto della guida. Il Faster fa 45-60 km: e' il valore con cui si confonde piu' facilmente.",
+   "contesto": [
+    "Cristal",
+    "ZT63"
+   ]
   },
   {
    "id": "altro-45-50km",
@@ -421,8 +435,12 @@
     "45-50 km"
    ],
    "normale": "45-50KM",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Draco, Turris), guida-scooter-elettrico-anziani (tabella di confronto)",
+   "nota": "autonomia del Veleco Draco e del Veleco Turris: le schede dei due modelli in modelli-veleco e le loro righe nella tabella di confronto della guida. Il Faster fa 45-60 km.",
+   "contesto": [
+    "Draco",
+    "Turris"
+   ]
   },
   {
    "id": "altro-40km",
@@ -430,8 +448,12 @@
     "40 km"
    ],
    "normale": "40KM",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Jumpy), guida-scooter-elettrico-anziani (tabella di confronto e tabella «quanta autonomia ti serve»)",
+   "nota": "due cose insieme: l'autonomia del Veleco Jumpy (scheda in modelli-veleco e riga della tabella di confronto) e l'esempio «20 km di giro -> Almeno 40 km» della tabella «quanta autonomia ti serve» nella guida, che non e' il dato di nessun mezzo. Il Faster fa 45-60 km.",
+   "contesto": [
+    "Jumpy",
+    "Almeno"
+   ]
   },
   {
    "id": "altro-50km",
@@ -439,8 +461,11 @@
     "50 km"
    ],
    "normale": "50KM",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Sharpy), guida-scooter-elettrico-anziani (tabella di confronto)",
+   "nota": "autonomia del Veleco Sharpy: scheda del modello in modelli-veleco e riga della tabella di confronto della guida. Il Faster fa 45-60 km.",
+   "contesto": [
+    "Sharpy"
+   ]
   },
   {
    "id": "altro-15km",
@@ -448,8 +473,11 @@
     "15 km"
    ],
    "normale": "15KM",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Cosmo), guida-scooter-elettrico-anziani (tabella di confronto, consigli)",
+   "nota": "autonomia della carrozzina elettrica Veleco Cosmo: scheda in modelli-veleco, riga della tabella di confronto e paragrafo dei consigli della guida.",
+   "contesto": [
+    "Cosmo"
+   ]
   },
   {
    "id": "altro-10km",
@@ -457,8 +485,11 @@
     "10 km"
    ],
    "normale": "10KM",
-   "fonte": "pagine del sito (guida)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "guida-scooter-elettrico-anziani (tabella «quanta autonomia ti serve»)",
+   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: «5 km (il mercato, la farmacia, il bar) -> Almeno 10 km» e la prima colonna della riga dopo. Non e' il dato di nessun mezzo.",
+   "contesto": [
+    "Almeno"
+   ]
   },
   {
    "id": "altro-20km",
@@ -466,8 +497,11 @@
     "20 km"
    ],
    "normale": "20KM",
-   "fonte": "pagine del sito (guida)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "guida-scooter-elettrico-anziani (tabella «quanta autonomia ti serve»)",
+   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: «10 km (il centro del paese, un parente) -> Almeno 20 km» e la prima colonna della riga dopo. Non e' il dato di nessun mezzo.",
+   "contesto": [
+    "Almeno"
+   ]
   },
   {
    "id": "altro-5km",
@@ -475,8 +509,11 @@
     "5 km"
    ],
    "normale": "5KM",
-   "fonte": "pagine del sito (guida)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "guida-scooter-elettrico-anziani (tabella «quanta autonomia ti serve»)",
+   "nota": "esempio della tabella «quanta autonomia ti serve» nella guida: la prima colonna della prima riga, «5 km (il mercato, la farmacia, il bar)». Non e' il dato di nessun mezzo.",
+   "contesto": [
+    "Almeno"
+   ]
   },
   {
    "id": "altro-6km-h",
@@ -484,8 +521,11 @@
     "6 km/h"
    ],
    "normale": "6KM/H",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Cosmo), guida-scooter-elettrico-anziani (tabella di confronto, consigli)",
+   "nota": "velocita' massima della carrozzina elettrica Veleco Cosmo: scheda in modelli-veleco, riga della tabella di confronto e paragrafo dei consigli della guida. Il Faster fa 12 km/h.",
+   "contesto": [
+    "Cosmo"
+   ]
   },
   {
    "id": "altro-10km-h",
@@ -493,8 +533,11 @@
     "10 km/h"
    ],
    "normale": "10KM/H",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Jumpy), guida-scooter-elettrico-anziani (tabella di confronto)",
+   "nota": "velocita' massima del Veleco Jumpy: scheda del modello in modelli-veleco e riga della tabella di confronto della guida. Il Faster fa 12 km/h.",
+   "contesto": [
+    "Jumpy"
+   ]
   },
   {
    "id": "altro-120kg",
@@ -502,8 +545,11 @@
     "120 kg"
    ],
    "normale": "120KG",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (ZT16), guida-scooter-elettrico-anziani (tabella di confronto, consigli)",
+   "nota": "portata massima del Veleco ZT16: scheda in modelli-veleco, riga della tabella di confronto e paragrafo dei consigli della guida. La portata del Faster e' 160 kg.",
+   "contesto": [
+    "ZT16"
+   ]
   },
   {
    "id": "altro-180kg",
@@ -511,8 +557,11 @@
     "180 kg"
    ],
    "normale": "180KG",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Looper), guida-scooter-elettrico-anziani (tabella di confronto)",
+   "nota": "portata massima del Veleco Looper: scheda del modello in modelli-veleco e riga della tabella di confronto della guida. La portata del Faster e' 160 kg.",
+   "contesto": [
+    "Looper"
+   ]
   },
   {
    "id": "altro-199kg",
@@ -520,8 +569,11 @@
     "199 kg"
    ],
    "normale": "199KG",
-   "fonte": "pagine del sito (modelli-veleco)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (ZT63), guida-scooter-elettrico-anziani (tabella di confronto, tabella «quale modello per te»)",
+   "nota": "portata massima del Veleco ZT63: scheda in modelli-veleco, riga della tabella di confronto e riga della tabella «quale modello per te» della guida. La portata del Faster e' 160 kg.",
+   "contesto": [
+    "ZT63"
+   ]
   },
   {
    "id": "altro-200kg",
@@ -529,8 +581,12 @@
     "200 kg"
    ],
    "normale": "200KG",
-   "fonte": "pagine del sito (guida/mobility-scooter-cosa-sono)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Sharpy), guida-scooter-elettrico-anziani (tabella di confronto, tabella «quale modello per te»), guida/mobility-scooter-cosa-sono",
+   "nota": "portata massima del Veleco Sharpy, la piu' alta della gamma: scheda in modelli-veleco («la portata piu' alta: fino a 200 kg»), due tabelle della guida e elenco dei quattro ruote in guida/mobility-scooter-cosa-sono. La portata del Faster e' 160 kg.",
+   "contesto": [
+    "Sharpy",
+    "portata più alta"
+   ]
   },
   {
    "id": "altro-51kg",
@@ -538,8 +594,12 @@
     "51 kg"
    ],
    "normale": "51KG",
-   "fonte": "pagine del sito (Cosmo e ZT16)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (ZT16), guida-scooter-elettrico-anziani (FAQ, consigli, tabelle), guida/mobility-scooter-cosa-sono",
+   "nota": "peso del Veleco ZT16, il piu' leggero della gamma: scheda in modelli-veleco, FAQ (anche nei dati strutturati), paragrafo dei consigli e due tabelle della guida, elenco dei tre ruote in guida/mobility-scooter-cosa-sono. Il Faster pesa 116 kg a piombo e 100 kg a litio.",
+   "contesto": [
+    "ZT16",
+    "più leggero"
+   ]
   },
   {
    "id": "altro-30kg",
@@ -547,8 +607,11 @@
     "30 kg"
    ],
    "normale": "30KG",
-   "fonte": "pagine del sito (guida/mobility-scooter-cosa-sono)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "modelli-veleco (Cosmo), guida-scooter-elettrico-anziani (FAQ, consigli, tabelle), guida/mobility-scooter-cosa-sono",
+   "nota": "peso della carrozzina elettrica Veleco Cosmo, quella che si piega e si porta in auto: scheda e aiuto alla scelta in modelli-veleco, FAQ (anche nei dati strutturati), consigli e tabelle della guida, guida/mobility-scooter-cosa-sono.",
+   "contesto": [
+    "Cosmo"
+   ]
   },
   {
    "id": "altro-16kg",
@@ -556,8 +619,11 @@
     "16 kg"
    ],
    "normale": "16KG",
-   "fonte": "pagine del sito (guida/autonomia: differenza di peso fra Piombo e Litio, 116 - 100)",
-   "nota": "dato di un altro modello o di un esempio, scritto cosi' sul sito"
+   "fonte": "guida/autonomia-scooter-elettrico-anziani",
+   "nota": "differenza di peso fra il Faster Litio e il Faster Piombo Gel (116 - 100), in guida/autonomia-scooter-elettrico-anziani: «il mezzo pesa 16 kg in meno: 100 invece di 116». Non e' il peso di nessun mezzo.",
+   "contesto": [
+    "in meno"
+   ]
   }
  ],
  "affermazioni": [
