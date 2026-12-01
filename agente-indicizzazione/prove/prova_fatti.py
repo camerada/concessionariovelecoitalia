@@ -114,7 +114,7 @@ class ProvaRegistro(unittest.TestCase):
         da_coprire = ["2.200 €", "2.850 €", "116 kg", "100 kg", "1000 W", "60 V", "20 Ah", "45-60 km",
                       "12 km/h", "17°", "160 kg", "8 h", "4%", "2 anni"]
         for forma in da_coprire:
-            ok, motivi = fatti.controlla("Dato: %s." % forma, R)
+            ok, motivi = fatti.controlla("Garanzia: %s." % forma if forma == "2 anni" else "Dato: %s." % forma, R)
             self.assertTrue(ok, (forma, motivi))
 
     def prova_le_liste_del_registro_sono_quelle_attese(self):
@@ -192,12 +192,33 @@ class ProvaCasiLimite(unittest.TestCase):
         ok, _ = fatti.controlla("Versione 1.2.3 kg e 31.12.2026 h.", R)
         self.assertFalse(ok)
 
-    def prova_le_unita_di_prosa_senza_contesto_non_bloccano(self):
+    def prova_l_eta_di_una_persona_non_e_un_dato(self):
         # Review Focus 2, il confine difficile: numero legittimo CON un'unita' della whitelist
-        for testo in ["Pensato per chi ha piu' di 70 anni.", "In 3 giorni ti richiamiamo.",
-                      "Dopo 6 mesi d'uso la batteria va controllata.", "Sono 65 anni di storia."]:
+        for testo in ["Pensato per chi ha piu' di 70 anni.", "Pensato per chi ha più di 70 anni.",
+                      "Dopo i 65 anni la vista cambia.", "Per chi ha 80 anni.", "Dai 60 anni in su.",
+                      "Oltre i 75 anni serve un parere.", "Persone di 70 anni di età.", "Over 65 anni."]:
             ok, motivi = fatti.controlla(testo, R)
             self.assertTrue(ok, (testo, motivi))
+
+    def prova_i_tempi_in_prosa_sono_dati_da_registrare(self):
+        # voluto: sono promesse commerciali (e i tempi di consegna sulle pagine sono vietati):
+        # che si fermino e chiedano approvazione e' esattamente quello che devono fare
+        for testo in ["In 3 giorni ti diciamo peso e misure.", "Dopo 6 mesi d'uso la batteria va controllata.",
+                      "Reso entro 30 giorni.", "Finanziamento a 24 mesi.", "Sono 65 anni di storia."]:
+            ok, _ = fatti.controlla(testo, R)
+            self.assertFalse(ok, testo)
+
+    def prova_il_contesto_si_cerca_in_una_finestra_senza_spezzare_sul_fine_riga(self):
+        for testo in ["<td>Garanzia</td>\n<td>10 anni</td>", "La garanzia\ndura 10 anni.",
+                      "Garanzia (art. 5): 10 anni.", "<tr>\n<th>Garanzia</th>\n\n<td>3 anni</td>\n</tr>"]:
+            ok, _ = fatti.controlla(testo, R)
+            self.assertFalse(ok, testo)
+        ok, motivi = fatti.controlla("<td>Garanzia</td>\n<td>2 anni</td>", R)
+        self.assertTrue(ok, motivi)
+
+    def prova_la_forma_d_eta_non_salva_un_numero_con_contesto(self):
+        ok, _ = fatti.controlla("Garanzia di 2 anni per chi ha più di 70 anni.", R)
+        self.assertFalse(ok)
 
     def prova_le_unita_di_prosa_col_contesto_sono_un_dato(self):
         ok, _ = fatti.controlla("La garanzia dura 2 anni.", R)
@@ -253,6 +274,31 @@ class ProvaSostituzione(unittest.TestCase):
 
     def prova_aggiungere_un_secondo_valore_senza_toccare_il_primo_passa(self):
         ok, motivi = fatti.controlla_modifica("Costa 2.200 €.", "Costa 2.200 €, il Litio 2.850 €.", R)
+        self.assertTrue(ok, motivi)
+
+    def prova_lo_scambio_sulla_stessa_riga_non_passa(self):
+        ok, motivi = fatti.controlla_modifica("Piombo 2.200 €, Litio 2.850 €.", "Piombo 2.850 €, Litio 2.200 €.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("sostituito da" in m for m in motivi), motivi)
+
+    def prova_lo_scambio_su_due_righe_dello_stesso_blocco_non_passa(self):
+        prima = "Piombo 2.200 €.\nLitio 2.850 €."
+        dopo = "Piombo 2.850 €.\nLitio 2.200 €."
+        ok, _ = fatti.controlla_modifica(prima, dopo, R)
+        self.assertFalse(ok)
+
+    def prova_il_prezzo_del_piombo_che_diventa_quello_del_litio_non_passa(self):
+        ok, _ = fatti.controlla_modifica("Piombo 2.200 €, Litio 2.850 €.", "Piombo 2.850 €, Litio 2.850 €.", R)
+        self.assertFalse(ok)
+
+    def prova_il_cambio_di_unita_non_passa(self):
+        ok, motivi = fatti.controlla_modifica("Costa 2.200 €.", "Costa 1000 W.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("sostituito da" in m for m in motivi), motivi)
+
+    def prova_spostare_i_valori_senza_cambiarne_l_ordine_passa(self):
+        ok, motivi = fatti.controlla_modifica("Piombo 2.200 €, Litio 2.850 €.",
+                                              "A 2.200 € il Piombo e a 2.850 € il Litio.", R)
         self.assertTrue(ok, motivi)
 
     def prova_una_riga_non_cambiata_non_si_guarda(self):

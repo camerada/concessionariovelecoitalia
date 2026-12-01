@@ -114,27 +114,39 @@ def _normalizza(num, unita):
     return "-".join(_numero(p) for p in re.split(_TRATTO, num)) + _sigla(unita)
 
 
-_FINE_FRASE = re.compile(r"[.!?](?=\s|$)|\n")
+# Le unita' di prosa (anni, mesi, giorni) sono un dato da registrare: "reso entro 30 giorni" o
+# "finanziamento a 24 mesi" sono promesse commerciali. Fanno eccezione solo queste forme, che
+# parlano dell'eta' di una persona. E' QUESTO elenco a dover essere completo, non quello delle
+# parole di contesto del registro: ogni forma che manca qui si ferma e chiede approvazione (verso
+# giusto dell'errore), mentre ogni parola che mancasse la' lascerebbe passare un dato commerciale.
+ETA_PRIMA = [  # testo subito prima del numero
+    r"\bchi\s+ha\s+$", r"\b(?:più|piu'|piu)\s+di\s+$", r"\boltre\s+(?:i\s+)?$",
+    r"\bdopo\s+i\s+$", r"\bdai\s+$", r"\bover\s+$",
+]
+ETA_DOPO = [  # testo subito dopo "anni"
+    r"^\s+(?:di\s+et[àa]|d'et[àa])\b",
+]
+# parole del campo `contesto` del registro cercate in questa finestra di caratteri intorno al numero,
+# senza spezzare su niente (ne' fine riga ne' punti): le tabelle e l'HTML a mano vanno su piu' righe
+FINESTRA_PRIMA, FINESTRA_DOPO = 200, 80
 
 
-def _frase(testo, pos):
-    """La frase (o la riga) che contiene la posizione `pos`."""
-    inizio, fine = 0, len(testo)
-    for m in _FINE_FRASE.finditer(testo):
-        if m.end() <= pos:
-            inizio = m.end()
-        elif m.start() >= pos:
-            fine = m.start()
-            break
-    return testo[inizio:fine]
+def _e_un_eta(testo, inizio, fine, sigla):
+    if sigla != "ANNI":
+        return False
+    prima = testo[max(0, inizio - 40):inizio].lower()
+    dopo = testo[fine:fine + 40].lower()
+    return (any(re.search(r, prima) for r in ETA_PRIMA)
+            or any(re.search(r, dopo) for r in ETA_DOPO))
 
 
 def _trova(testo, registro=None):
     """Come `dati_nel_testo`, ma con unita' e id delle voci di contesto: (forma, normale, unita, ids).
 
-    Un dato in unita' di prosa (anni, mesi, giorni) conta solo se la frase nomina il contesto
-    di una voce del registro con quella unita'; `ids` sono allora le sole voci con cui confrontarlo.
-    Senza registro le unita' di prosa contano sempre (e `ids` e' None).
+    Un dato in unita' di prosa e' un dato da registrare, salvo le forme d'eta' (`ETA_PRIMA`,
+    `ETA_DOPO`). Se nella finestra intorno al numero c'e' una parola `contesto` di una voce, il
+    numero va confrontato solo con quelle voci (`ids`) e la forma d'eta' non lo salva.
+    `ids` e' None solo senza registro; un insieme vuoto vuol dire che nessuna voce puo' accettare il numero.
     """
     unita = (registro or {}).get("unita") or UNITA
     prosa = {u.upper() for u in ((registro or {}).get("unita_prosa") or UNITA_PROSA)}
@@ -145,16 +157,20 @@ def _trova(testo, registro=None):
             u, num = "€", m.group("num_prima")
         else:
             u, num = m.group("unita"), m.group("num")
-        normale = _normalizza(num, u)
         sigla = _sigla(u)
         ids = None
-        if registro is not None and sigla in prosa:
-            frase = _frase(pulito, m.start()).lower()
-            ids = {d["id"] for d in registro.get("dati", [])
-                   if d["normale"].endswith(sigla) and any(w.lower() in frase for w in d.get("contesto", []))}
+        if sigla in prosa:
+            if registro is not None:
+                finestra = pulito[max(0, m.start() - FINESTRA_PRIMA):m.end() + FINESTRA_DOPO].lower()
+                ids = {d["id"] for d in registro.get("dati", [])
+                       if d["normale"].endswith(sigla) and any(w.lower() in finestra for w in d.get("contesto", []))}
             if not ids:
-                continue
-        trovati.append((m.group(0), normale, sigla, ids))
+                if _e_un_eta(pulito, m.start(), m.end(), sigla):
+                    continue
+                # senza una voce di contesto nella finestra nessun dato lo accetta: neanche
+                # "6 mesi" in "dopo 6 mesi d'uso", che e' registrato ma e' un'altra cosa
+                ids = set() if registro is not None else None
+        trovati.append((m.group(0), _normalizza(num, u), sigla, ids))
     return trovati
 
 
@@ -190,28 +206,24 @@ def _blocchi_cambiati(prima, dopo):
             yield j1 + 1, p[i1:i2], d[j1:j2]
 
 
-def _per_unita(testo, registro):
-    per = {}
-    for forma, normale, sigla, _ in _trova(testo, registro):
-        per.setdefault(sigla, {}).setdefault(normale, forma)
-    return per
-
-
 def controlla_modifica(prima, dopo, registro):
-    """Guarda le sole righe aggiunte o cambiate: i loro dati devono stare nel registro, e un
-    dato che c'era non puo' essere sostituito da un altro della stessa unita' (togliere e'
-    libero, aggiungere dove non c'era niente di quell'unita' pure, cambiare il valore no)."""
+    """Guarda le sole righe aggiunte o cambiate. I loro dati devono stare nel registro, e un blocco
+    che toglie un dato e ne mette un altro (qualunque unita', scambi compresi) non passa:
+    solo togliere o solo aggiungere e' libero, cambiare il valore no."""
     motivi = []
     for riga, vecchie, nuove in _blocchi_cambiati(prima, dopo):
         motivi.extend(controlla("\n".join(nuove), registro)[1])
-        prima_u = _per_unita("\n".join(vecchie), registro)
-        dopo_u = _per_unita("\n".join(nuove), registro)
-        for sigla, vecchi in prima_u.items():
-            tolti = [f for n, f in vecchi.items() if n not in dopo_u.get(sigla, {})]
-            messi = [f for n, f in dopo_u.get(sigla, {}).items() if n not in vecchi]
-            if tolti and messi:
-                motivi.append("riga %d: %s sostituito da %s" % (
-                    riga, " e ".join("«%s»" % f for f in tolti), " e ".join("«%s»" % f for f in messi)))
+        prima_d = [(f, n) for f, n, _, _ in _trova("\n".join(vecchie), registro)]
+        dopo_d = [(f, n) for f, n, _, _ in _trova("\n".join(nuove), registro)]
+        uguali = difflib.SequenceMatcher(None, [n for _, n in prima_d], [n for _, n in dopo_d],
+                                         autojunk=False).get_matching_blocks()
+        tenuti_p = {i + k for i, _, n in uguali for k in range(n)}
+        tenuti_d = {j + k for _, j, n in uguali for k in range(n)}
+        tolti = [f for i, (f, _) in enumerate(prima_d) if i not in tenuti_p]
+        messi = [f for j, (f, _) in enumerate(dopo_d) if j not in tenuti_d]
+        if tolti and messi:
+            motivi.append("riga %d: %s sostituito da %s" % (
+                riga, " e ".join("«%s»" % f for f in tolti), " e ".join("«%s»" % f for f in messi)))
     return (not motivi), motivi
 
 

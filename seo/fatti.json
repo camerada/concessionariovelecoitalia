@@ -259,6 +259,30 @@
    ]
   },
   {
+   "id": "cookie-consenso-durata",
+   "forme": [
+    "6 mesi"
+   ],
+   "normale": "6MESI",
+   "fonte": "cookie-policy",
+   "nota": "durata del cookie veleco_consenso",
+   "contesto": [
+    "veleco_consenso"
+   ]
+  },
+  {
+   "id": "cookie-ga-durata",
+   "forme": [
+    "2 anni"
+   ],
+   "normale": "2ANNI",
+   "fonte": "cookie-policy",
+   "nota": "durata dei cookie _ga di Google Analytics 4",
+   "contesto": [
+    "_ga"
+   ]
+  },
+  {
    "id": "recesso",
    "forme": [
     "14 giorni"
