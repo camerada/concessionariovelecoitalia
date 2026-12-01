@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md`
 
+**Deciso dopo il progetto (Maurizio, 1/12/2026):** l'approvazione arriva **dall'email con un pulsante**, non dall'unione del ramo su GitHub. Parole sue: «basta che mi spieghi cosa fa e se ritengo lo approvo». Vale per ogni categoria, prezzi e condizioni compresi; in cambio l'email porta, per ogni riga che cambia, **il testo di prima e quello di dopo scritti per intero**, e una riga marcata quando si tocca un dato commerciale. L'email porta anche le **proposte fuori programma**: cose che l'agente ritiene da migliorare e che non rientrano nei suoi tre ritmi, ognuna con il suo pulsante. La richiesta su GitHub resta disponibile per chi vuole il diff, ma non è più l'unico canale. Il controllo del registro dei fatti **non si salta mai**: un valore che non risulta dal registro non va online, cliccato o no. Vedi il compito 11.
+
 ## Global Constraints
 
 - **Solo libreria standard di Python 3.** Nessuna dipendenza da installare: il token Google si firma con `openssl` come fa già `comune.py`. Ogni script si lancia con `python3 -I`.
@@ -709,7 +711,7 @@ git commit -m "Agente: pubblicazione non interattiva dei soli file toccati"
   - `apri(ramo: str, titolo: str, corpo_testo: str, esegui) -> tuple[str | None, str]` — apre la richiesta con `gh api`; torna l'indirizzo o la spiegazione.
   - `da_ricordare(aperte: list[dict], oggi: str) -> list[dict]` — quelle di 14 giorni, mai ricordate.
   - `da_chiudere(aperte: list[dict], oggi: str) -> list[dict]` — quelle già ricordate e ancora ferme.
-  - `unite(aperte: list[dict], esegui) -> tuple[list[dict], list[str]]` — le richieste che Maurizio ha approvato unendo il ramo, e i file che portano: è il passo 5 del progetto, «al giro dopo l'agente vede l'unione e pubblica sul sito».
+  - `unite(aperte: list[dict], esegui) -> tuple[list[dict], list[str]]` — le richieste che Maurizio ha approvato unendo il ramo, e i file che portano: è il passo 5 del progetto, «al giro dopo l'agente vede l'unione e pubblica sul sito». Resta valido anche con l'approvazione dall'email: chi vuole il diff unisce il ramo, e l'agente vede l'una o l'altra.
 
 - [ ] **Step 1: Scrivere le prove che falliscono**
 
@@ -959,6 +961,7 @@ git commit -m "Agente: Chrome via AppleScript, confini delle azioni e quota dell
 - Consumes: `resoconto.testo`, `resoconto.oggetto`.
 - Produces:
   - `riga_in_cima(e: dict) -> str` — una riga: cosa ha fatto, cosa aspetta approvazione, cosa è rotto.
+  - `spiega_modifica(m: dict) -> str` — una modifica raccontata a parole: pagina, cosa cambia e perché, poi **il testo di prima e quello di dopo per intero**, uno sotto l'altro, e la riga marcata `⚠ tocca un dato commerciale` quando è il caso. È quello che Maurizio legge per decidere, al posto del diff.
   - `manda(oggetto: str, testo: str, html: str, invia=None) -> tuple[bool, str]` — relay `smtp-relay.brevo.com:587` con STARTTLS; `invia` iniettabile per le prove.
 
 - [ ] **Step 1: Scrivere le prove che falliscono**
@@ -995,6 +998,26 @@ class ProvaManda(unittest.TestCase):
             if chiave is not None:
                 os.environ["BREVO_SMTP_KEY"] = chiave
 
+    def prova_la_spiegazione_porta_prima_e_dopo_per_intero(self):
+        s = posta.spiega_modifica({
+            "pagina": "/scooter-elettrico-anziani-prezzi/", "tipo": "titolo",
+            "prima": "Prezzi Veleco Faster", "dopo": "Veleco Faster: prezzi da 2.200 €",
+            "commerciale": True,
+            "motivazione": {"segnale": "61 impressioni, 0 clic, posizione 31,9",
+                            "attesa": "entrare nei primi 20", "controllo": "posizione a 28 giorni"}})
+        self.assertIn("Prezzi Veleco Faster", s)
+        self.assertIn("Veleco Faster: prezzi da 2.200 €", s)
+        self.assertIn("/scooter-elettrico-anziani-prezzi/", s)
+        self.assertIn("61 impressioni", s)
+        self.assertIn("dato commerciale", s)
+
+    def prova_una_modifica_non_commerciale_non_e_marcata(self):
+        s = posta.spiega_modifica({
+            "pagina": "/chi-siamo/", "tipo": "titolo", "prima": "Chi siamo", "dopo": "Chi siamo | Veleco",
+            "commerciale": False,
+            "motivazione": {"segnale": "x", "attesa": "y", "controllo": "z"}})
+        self.assertNotIn("dato commerciale", s)
+
     def prova_passa_oggetto_e_corpo(self):
         visti = {}
 
@@ -1013,6 +1036,8 @@ Run: `python3 -I agente-indicizzazione/prove/tutte.py prova_posta`
 Expected: FAIL, `No module named 'posta'`
 
 - [ ] **Step 3: Scrivere `agente-indicizzazione/posta.py` e aggiungere la riga in cima a `resoconto.py`**
+
+`spiega_modifica` è la parte che regge la decisione di Maurizio di approvare dall'email: il testo di prima e quello di dopo vanno scritti **per intero e uno sotto l'altro**, non come diff e non troncati, perché è l'unica cosa che vede prima di cliccare.
 
 Destinatario `info@camecomunicazione.it`. Chiave da `BREVO_SMTP_KEY`, login da `BREVO_SMTP_LOGIN`: se mancano, `manda` torna `(False, spiegazione)` e il giro continua — l'email è l'ultima cosa, non si porta via il lavoro fatto. Nei giorni in cui non c'è niente da fare il corpo è la riga e basta.
 
@@ -1243,14 +1268,164 @@ Da fare con gli strumenti delle attività pianificate, non da codice.
 
 ---
 
+### Compito 11: Le proposte e l'approvazione con un clic dall'email
+
+*Deciso da Maurizio l'1/12/2026, dopo il progetto. Chiude anche il buco che aveva notato lui: oggi l'agente che trova qualcosa fuori dal suo programma non ha modo di proporlo, quindi non lo propone.*
+
+**Files:**
+- Create: `agente-indicizzazione/proposte.py`
+- Create: `public_html/conferma/index.php`
+- Test: `agente-indicizzazione/prove/prova_proposte.py`
+- Modify: `agente-indicizzazione/posta.py` (i due pulsanti in fondo a ogni blocco)
+- Modify: `agente-indicizzazione/istruzioni/mensili.md`, `settimanali.md` (quando si apre una proposta)
+
+**Interfaces:**
+- Consumes: `posta.spiega_modifica`, `fatti.serve_approvazione`, `pubblica` (per eseguire ciò che è stato approvato).
+- Produces:
+  - `apri_proposta(registro: dict, proposta: dict, oggi: str, codice=None) -> tuple[dict, dict]` — mette la proposta nel registro con un codice usa-e-getta e la data di scadenza (7 giorni); `codice` è iniettabile per le prove.
+  - `pulsanti(proposta: dict) -> str` — l'HTML dei due pulsanti, «Fallo» e «No grazie», verso `/conferma/`.
+  - `leggi_risposte(testo_json: str, registro: dict, oggi: str) -> tuple[dict, list[dict]]` — applica al registro quello che è arrivato dal server e torna le proposte da eseguire.
+  - `scadute(registro: dict, oggi: str) -> list[dict]` — le proposte senza risposta dopo 7 giorni: si ricordano una volta, poi si chiudono.
+  - `gia_proposta(registro: dict, impronta: str) -> dict | None` — così la stessa cosa non torna ogni mese, e un «No grazie» resta un no.
+
+- [ ] **Step 1: Scrivere le prove che falliscono**
+
+```python
+import unittest
+import proposte as P
+
+
+class ProvaApertura(unittest.TestCase):
+    def prova_la_proposta_prende_codice_e_scadenza(self):
+        reg, pr = P.apri_proposta({}, {"impronta": "titolo-prezzi", "tipo": "titolo"},
+                                  "2026-12-01", codice=lambda: "z" * 43)
+        self.assertEqual(pr["codice"], "z" * 43)
+        self.assertEqual(pr["scade"], "2026-12-08")
+        self.assertEqual(reg[pr["codice"]]["stato"], "in attesa")
+
+    def prova_il_codice_e_lungo(self):
+        _, pr = P.apri_proposta({}, {"impronta": "x", "tipo": "titolo"}, "2026-12-01")
+        self.assertGreaterEqual(len(pr["codice"]), 32)
+
+
+class ProvaNonSiRipete(unittest.TestCase):
+    def prova_un_no_resta_un_no(self):
+        reg = {"abc": {"impronta": "link-guida", "stato": "rifiutata"}}
+        self.assertIsNotNone(P.gia_proposta(reg, "link-guida"))
+
+    def prova_una_cosa_mai_proposta_si_puo_proporre(self):
+        self.assertIsNone(P.gia_proposta({}, "link-guida"))
+
+
+class ProvaRisposte(unittest.TestCase):
+    def prova_un_si_mette_la_proposta_da_eseguire(self):
+        reg = {"abc": {"impronta": "x", "stato": "in attesa", "scade": "2026-12-08"}}
+        reg, da_fare = P.leggi_risposte('[{"codice": "abc", "risposta": "si"}]', reg, "2026-12-02")
+        self.assertEqual(reg["abc"]["stato"], "approvata")
+        self.assertEqual(len(da_fare), 1)
+
+    def prova_un_no_non_esegue_niente(self):
+        reg = {"abc": {"impronta": "x", "stato": "in attesa", "scade": "2026-12-08"}}
+        reg, da_fare = P.leggi_risposte('[{"codice": "abc", "risposta": "no"}]', reg, "2026-12-02")
+        self.assertEqual(reg["abc"]["stato"], "rifiutata")
+        self.assertEqual(da_fare, [])
+
+    def prova_il_codice_si_usa_una_volta_sola(self):
+        reg = {"abc": {"impronta": "x", "stato": "approvata", "scade": "2026-12-08"}}
+        _, da_fare = P.leggi_risposte('[{"codice": "abc", "risposta": "si"}]', reg, "2026-12-03")
+        self.assertEqual(da_fare, [])
+
+    def prova_un_si_dopo_la_scadenza_non_vale(self):
+        reg = {"abc": {"impronta": "x", "stato": "in attesa", "scade": "2026-12-08"}}
+        reg, da_fare = P.leggi_risposte('[{"codice": "abc", "risposta": "si"}]', reg, "2026-12-20")
+        self.assertEqual(da_fare, [])
+        self.assertEqual(reg["abc"]["stato"], "scaduta")
+
+    def prova_un_codice_sconosciuto_non_fa_niente(self):
+        reg, da_fare = P.leggi_risposte('[{"codice": "mai-visto", "risposta": "si"}]', {}, "2026-12-02")
+        self.assertEqual(reg, {})
+        self.assertEqual(da_fare, [])
+
+    def prova_risposta_illeggibile_non_solleva(self):
+        reg = {"abc": {"stato": "in attesa", "scade": "2026-12-08"}}
+        uguale, da_fare = P.leggi_risposte("non e' json", reg, "2026-12-02")
+        self.assertEqual(uguale, reg)
+        self.assertEqual(da_fare, [])
+
+
+class ProvaPulsanti(unittest.TestCase):
+    def prova_i_due_pulsanti_portano_il_codice(self):
+        h = P.pulsanti({"codice": "abc", "titolo": "Titolo nuovo per la pagina Prezzi"})
+        self.assertIn("/conferma/?c=abc", h)
+        self.assertIn("Fallo", h)
+        self.assertIn("No grazie", h)
+
+
+class ProvaScadute(unittest.TestCase):
+    def prova_dopo_sette_giorni_si_ricorda(self):
+        reg = {"abc": {"stato": "in attesa", "scade": "2026-12-08", "ricordata": None}}
+        self.assertEqual(len(P.scadute(reg, "2026-12-08")), 1)
+
+    def prova_prima_no(self):
+        reg = {"abc": {"stato": "in attesa", "scade": "2026-12-08", "ricordata": None}}
+        self.assertEqual(P.scadute(reg, "2026-12-05"), [])
+```
+
+- [ ] **Step 2: Verificare che falliscano**
+
+Run: `python3 -I agente-indicizzazione/prove/tutte.py prova_proposte`
+Expected: FAIL, `No module named 'proposte'`
+
+- [ ] **Step 3: Scrivere `agente-indicizzazione/proposte.py`**
+
+Il codice è 32 byte da `secrets.token_urlsafe(32)`: usa-e-getta, una proposta sola, scadenza a 7 giorni. Il registro vive in `stato/proposte.json` e si committa come il resto dello stato. Un codice sconosciuto, già usato o scaduto non fa niente e non solleva: è il caso normale, non un errore.
+
+L'**impronta** è quello che impedisce all'agente di riproporre ogni mese la stessa cosa: una chiave stabile della proposta (tipo di azione più pagina più frase). `gia_proposta` risponde su quella, e un «No grazie» la chiude per sempre.
+
+- [ ] **Step 4: Scrivere `public_html/conferma/index.php`**
+
+Stesso schema di `invia.php` della pagina delle domande, che su questo server ha già funzionato: il PHP scrive in una cartella **fuori da `public_html`** (`domains/concessionariovelecoitalia.it/approvazioni/`), che il sito non serve.
+
+Due passaggi, e il secondo non è una cautela in più ma la condizione perché il meccanismo funzioni: **i client di posta e gli antivirus aprono i link da soli per controllarli**, quindi un `GET` che approva si approverebbe da sé, in silenzio, prima che Maurizio legga l'email.
+
+1. `GET /conferma/?c=<codice>` — mostra la spiegazione della proposta e un solo pulsante «Confermo» (o «Confermo il no»). Non scrive niente.
+2. `POST` dello stesso modulo — scrive `approvazioni/<codice>.json` con `{"codice", "risposta", "quando"}`.
+
+La pagina è `noindex`, non collegata da nessuna parte, senza cookie e senza Analytics, come la pagina delle domande. Un codice che non esiste mostra «questa richiesta non è più valida» e non dice altro.
+
+- [ ] **Step 5: Mettere i pulsanti nell'email e leggere le risposte dal server**
+
+In `posta.py`, in fondo a ogni blocco di `spiega_modifica`, l'HTML di `pulsanti()`. Le risposte si leggono all'inizio di ogni giro con `ssh came cat ~/domains/concessionariovelecoitalia.it/approvazioni/*.json`: l'agente ha già l'alias `came` per `carica.sh`, quindi non serve nessun secondo endpoint pubblico. I file letti si spostano in `approvazioni/fatte/`.
+
+- [ ] **Step 6: Verificare che passino, e provare il PHP**
+
+Run: `python3 -I agente-indicizzazione/prove/tutte.py`
+Expected: PASS, tutte
+
+Run: `php -l public_html/conferma/index.php`
+Expected: `No syntax errors detected`
+
+- [ ] **Step 7: Prova vera, una volta, sul sito**
+
+Caricare `public_html/conferma/index.php`, aprire `/conferma/?c=<un codice di prova>`, verificare che il `GET` **non** scriva niente e che il `POST` scriva il file. Poi ricaricare la pagina del `GET` cinque volte di fila: la proposta deve restare «in attesa».
+
+- [ ] **Step 8: Commit**
+
+```bash
+git add agente-indicizzazione/proposte.py agente-indicizzazione/posta.py public_html/conferma/index.php agente-indicizzazione/prove/prova_proposte.py agente-indicizzazione/istruzioni
+git commit -m "Agente: proposte fuori programma e approvazione con un clic dall'email"
+```
+
+---
+
 ## Ordine e dipendenze
 
-Il compito 1 va per primo: porta il lanciatore delle prove, che serve a tutti, e il registro dei fatti, che va approvato prima che qualunque cosa scriva sul sito. I compiti 2–8 sono indipendenti fra loro: ognuno si può costruire e provare da solo. Il 9 li mette insieme e va per ultimo fra quelli sul Mac. Il 10 è indipendente da tutti e si può fare in qualsiasi momento.
+Il compito 1 va per primo: porta il lanciatore delle prove, che serve a tutti, e il registro dei fatti, che va approvato prima che qualunque cosa scriva sul sito. I compiti 2–8 sono indipendenti fra loro: ognuno si può costruire e provare da solo. Il **compito 11 va dopo l'8**, perché i pulsanti vivono dentro l'email. Il 9 li mette insieme e va per ultimo fra quelli sul Mac. Il 10 è indipendente da tutti e si può fare in qualsiasi momento.
 
 Fuori da questo piano, in parallelo e senza dipendenze: il **video di verifica dell'attività** sul Merchant Center, che può fare solo Maurizio in showroom.
 
 ## Come si vede che è finito
 
-Le prove passano tutte (`python3 -I agente-indicizzazione/prove/tutte.py`), i tre job sono caricati su `launchd`, e il primo giro a mano di ognuno dei tre ritmi è andato a buon fine con l'email arrivata.
+Le prove passano tutte (`python3 -I agente-indicizzazione/prove/tutte.py`), i tre job sono caricati su `launchd`, il primo giro a mano di ognuno dei tre ritmi è andato a buon fine con l'email arrivata, e un pulsante dell'email cliccato per davvero ha fatto partire la modifica al giro dopo.
 
 Il metro vero del progetto arriva dopo: a due mesi, almeno sei azioni con verdetto nel registro degli effetti, le frasi in posizione 8–30 con molte impressioni meno delle 25 di oggi, i clic settimanali sopra i 18 di adesso. E prima di tutto, verificabile subito rileggendo `git log` dell'agente riga per riga contro `seo/fatti.json`: **nessun dato alterato sul sito senza approvazione.**
