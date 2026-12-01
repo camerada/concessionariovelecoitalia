@@ -3,8 +3,9 @@
  * Pagina di conferma delle proposte dell'agente SEO.
  *
  * Non collegata da nessuna parte, noindex. Due passi:
- *   1. GET  — rimostra la proposta e chiede un'ultima conferma. Non scrive niente, perche' i
- *             programmi di posta aprono i link da soli: un clic solo non deve approvare nulla.
+ *   1. GET  — rimostra la proposta e mostra i due pulsanti, si' e no. Non scrive niente,
+ *             perche' i programmi di posta aprono i link da soli: un clic solo non deve
+ *             approvare nulla. La scelta si fa qui, non nell'indirizzo dell'email.
  *   2. POST — registra la risposta, e il gettone diventa inutilizzabile.
  *
  * Il gettone in chiaro non e' mai salvato: i file si chiamano con il suo sha256.
@@ -41,7 +42,7 @@ function pagina(string $titolo, string $corpo, int $codice = 200): void {
          'padding:12px 14px;font-size:17px;line-height:1.6;margin:0 0 16px;}',
          '.m{font-size:13px;color:#5b6b67;line-height:1.6;}',
          'button{font:inherit;font-size:16px;font-weight:600;color:#fff;border:0;',
-         'border-radius:8px;padding:14px 26px;cursor:pointer;}',
+         'border-radius:8px;padding:14px 26px;cursor:pointer;margin:0 10px 10px 0;}',
          '.si{background:#1b6b4f;} .no{background:#5b6b67;}',
          'code{font-size:12px;word-break:break-all;}',
          '</style></head><body><div class="f"><div class="c">', $corpo, '</div></div></body></html>';
@@ -71,8 +72,7 @@ function scaduta(array $p): bool {
     return isset($p['scadenza']) && date('Y-m-d') > (string)$p['scadenza'];
 }
 
-$gettone  = isset($_REQUEST['g']) ? (string)$_REQUEST['g'] : '';
-$risposta = isset($_REQUEST['r']) && $_REQUEST['r'] === 'no' ? 'no' : 'si';
+$gettone = isset($_REQUEST['g']) ? (string)$_REQUEST['g'] : '';
 
 $p = proposta_aperta($gettone);
 if ($p === null) {
@@ -90,8 +90,11 @@ if (scaduta($p)) {
 }
 
 // -------------------------------------------------- passo 2: la conferma vera
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $risposta = (isset($_POST['r']) && $_POST['r'] === 'no') ? 'no' : 'si';
+$scelta = ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['r']))
+    ? (string)$_POST['r'] : '';
+// vale solo 'si' o 'no' esatti: se la scelta manca non si scrive niente e si rimostra la pagina
+if ($scelta === 'si' || $scelta === 'no') {
+    $risposta = $scelta;
     $quando = date('c');
     $verbale = [
         'ident'     => (string)($p['ident'] ?? ''),
@@ -141,8 +144,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // -------------------------------------------------- passo 1: rimostra e chiedi conferma
 $frase = trim(html_entity_decode(strip_tags((string)($p['testo'] ?? '')), ENT_QUOTES, 'UTF-8'));
-$conferma = $risposta === 'si' ? 'S&igrave;, aggiungila alla pagina' : 'No, non la voglio';
-$classe = $risposta === 'si' ? 'si' : 'no';
 
 pagina('Confermi?',
     '<h1>Confermi?</h1>'
@@ -155,8 +156,9 @@ pagina('Confermi?',
     . '<p class="q">' . e($frase) . '</p>'
     . '<form method="post">'
     . '<input type="hidden" name="g" value="' . e($gettone) . '">'
-    . '<input type="hidden" name="r" value="' . e($risposta) . '">'
-    . '<button class="' . $classe . '" type="submit">' . $conferma . '</button>'
+    . '<button class="si" type="submit" name="r" value="si">'
+    . 'S&igrave;, aggiungila alla pagina</button>'
+    . '<button class="no" type="submit" name="r" value="no">No, non la voglio</button>'
     . '</form>'
-    . '<p class="m" style="margin-top:16px;">Finch&eacute; non premi il pulsante qui sopra non '
-    . 'cambia niente: il collegamento dell\'email da solo non approva nulla.</p>');
+    . '<p class="m" style="margin-top:16px;">Finch&eacute; non premi uno dei due pulsanti qui '
+    . 'sopra non cambia niente: il collegamento dell\'email da solo non approva nulla.</p>');

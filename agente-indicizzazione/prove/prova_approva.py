@@ -87,6 +87,21 @@ class ProveApprova(unittest.TestCase):
         self.assertIn("<form method=\"post\"", fuori)
         self.assertIn("veleco rivenditori", fuori)
 
+    def prova_il_primo_passo_mostra_tutti_e_due_i_pulsanti(self):
+        g = self.apri()
+        fuori = esegui(self.approva, "GET", {"g": g, "r": "si"})
+        self.assertIn('name="r" value="si"', fuori)
+        self.assertIn('name="r" value="no"', fuori)
+        # un solo modulo: la scelta la fa il pulsante, non l'indirizzo dell'email
+        self.assertEqual(fuori.count("<form method=\"post\""), 1)
+        self.assertNotIn('type="hidden" name="r"', fuori)
+
+    def prova_i_due_pulsanti_ci_sono_anche_entrando_dal_no(self):
+        g = self.apri()
+        fuori = esegui(self.approva, "GET", {"g": g, "r": "no"})
+        self.assertIn('name="r" value="si"', fuori)
+        self.assertIn('name="r" value="no"', fuori)
+
     def prova_proposta_scaduta_rifiutata(self):
         g = self.apri(scadenza="2020-01-01")
         fuori = esegui(self.approva, "GET", {"g": g, "r": "si"})
@@ -134,6 +149,18 @@ class ProveApprova(unittest.TestCase):
         nome = self.files(self.esiti)[0]
         self.assertNotIn(g, nome)
         self.assertIn(hashlib.sha256(g.encode()).hexdigest(), nome)
+
+    def prova_un_post_senza_scelta_non_approva(self):
+        """Se `r` manca, o non e' ne' si' ne' no, non si scrive niente: approvare per
+        difetto, su una pagina che autorizza, sarebbe il difetto sbagliato."""
+        for parametri in ({}, {"r": ""}, {"r": "SI"}, {"r": "forse"}, {"r": "si "}):
+            g = self.apri()
+            fuori = esegui(self.approva, "POST", dict(parametri, g=g))
+            self.assertEqual(self.files(self.esiti), [], str(parametri))
+            self.assertEqual(self.files(self.verbali), [], str(parametri))
+            self.assertEqual(len(self.files(self.aperte)), 1, str(parametri))
+            self.assertIn("Confermi?", fuori)                    # rimostra la pagina
+            os.remove(os.path.join(self.aperte, self.files(self.aperte)[0]))
 
     # ---------------------------------------------------------------- cattiverie
     def prova_niente_script_nella_pagina(self):
