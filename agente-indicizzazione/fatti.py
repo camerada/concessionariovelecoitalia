@@ -65,7 +65,8 @@ _NON_TESTO = [
 _ORDINALE = re.compile(r"(\d+)°(?=\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|"
                        r"settembre|ottobre|novembre|dicembre)\b)", re.I)
 
-_NUM = r"\d+(?:[.,]\d+)*"
+# "2 200" (spazio come separatore delle migliaia) e un numero solo; "328 975 4412" no
+_NUM = r"(?:\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)|\d+)(?:[.,]\d+)*"
 _TRATTO = r"[-–—]"
 
 
@@ -119,8 +120,14 @@ def _normalizza(num, unita):
 # parlano dell'eta' di una persona. E' QUESTO elenco a dover essere completo, non quello delle
 # parole di contesto del registro: ogni forma che manca qui si ferma e chiede approvazione (verso
 # giusto dell'errore), mentre ogni parola che mancasse la' lascerebbe passare un dato commerciale.
+#
+# Le forme valgono solo per `anni` e solo per numeri da ETA_MIN a ETA_MAX: questo sito scrive l'eta'
+# dei suoi clienti, che sono anziani, e un "oltre 10 anni" o "piu' di 5 anni" non e' mai un'eta':
+# e' quasi sempre una promessa su ricambi, durata o assistenza, cioe' proprio cio' che deve passare
+# dall'approvazione. Per questo "oltre i" vuole la "i" e "mesi"/"giorni" non hanno eccezioni.
+ETA_MIN, ETA_MAX = 50, 110
 ETA_PRIMA = [  # testo subito prima del numero
-    r"\bchi\s+ha\s+$", r"\b(?:più|piu'|piu)\s+di\s+$", r"\boltre\s+(?:i\s+)?$",
+    r"\bchi\s+ha\s+$", r"\b(?:più|piu'|piu)\s+di\s+$", r"\boltre\s+i\s+$",
     r"\bdopo\s+i\s+$", r"\bdai\s+$", r"\bover\s+$",
 ]
 ETA_DOPO = [  # testo subito dopo "anni"
@@ -131,8 +138,8 @@ ETA_DOPO = [  # testo subito dopo "anni"
 FINESTRA_PRIMA, FINESTRA_DOPO = 200, 80
 
 
-def _e_un_eta(testo, inizio, fine, sigla):
-    if sigla != "ANNI":
+def _e_un_eta(testo, inizio, fine, sigla, num):
+    if sigla != "ANNI" or not re.fullmatch(r"\d+", num) or not ETA_MIN <= int(num) <= ETA_MAX:
         return False
     prima = testo[max(0, inizio - 40):inizio].lower()
     dopo = testo[fine:fine + 40].lower()
@@ -141,7 +148,7 @@ def _e_un_eta(testo, inizio, fine, sigla):
 
 
 def _trova(testo, registro=None):
-    """Come `dati_nel_testo`, ma con unita' e id delle voci di contesto: (forma, normale, unita, ids).
+    """Come `dati_nel_testo`, ma con unita', id delle voci di contesto e posizione: (forma, normale, unita, ids, posizione).
 
     Un dato in unita' di prosa e' un dato da registrare, salvo le forme d'eta' (`ETA_PRIMA`,
     `ETA_DOPO`). Se nella finestra intorno al numero c'e' una parola `contesto` di una voce, il
@@ -165,12 +172,12 @@ def _trova(testo, registro=None):
                 ids = {d["id"] for d in registro.get("dati", [])
                        if d["normale"].endswith(sigla) and any(w.lower() in finestra for w in d.get("contesto", []))}
             if not ids:
-                if _e_un_eta(pulito, m.start(), m.end(), sigla):
+                if _e_un_eta(pulito, m.start(), m.end(), sigla, num):
                     continue
                 # senza una voce di contesto nella finestra nessun dato lo accetta: neanche
                 # "6 mesi" in "dopo 6 mesi d'uso", che e' registrato ma e' un'altra cosa
                 ids = set() if registro is not None else None
-        trovati.append((m.group(0), _normalizza(num, u), sigla, ids))
+        trovati.append((m.group(0), _normalizza(num, u), sigla, ids, m.start()))
     return trovati
 
 
@@ -179,14 +186,14 @@ def dati_nel_testo(testo, registro=None):
 
     Con il registro si applicano le sue unita' e il contesto delle unita' di prosa.
     """
-    return [(f, n) for f, n, _, _ in _trova(testo, registro)]
+    return [(f, n) for f, n, _, _, _ in _trova(testo, registro)]
 
 
 # ---------------------------------------------------------------- controllo
 def controlla(testo, registro):
     """(True, []) se ogni dato del testo sta nel registro nella forma prevista."""
     motivi = []
-    for forma, normale, _, ids in _trova(testo, registro):
+    for forma, normale, _, ids, _ in _trova(testo, registro):
         forme = set()
         for d in registro.get("dati", []):
             if d["normale"] == normale and (ids is None or d["id"] in ids):
@@ -207,23 +214,24 @@ def _blocchi_cambiati(prima, dopo):
 
 
 def controlla_modifica(prima, dopo, registro):
-    """Guarda le sole righe aggiunte o cambiate. I loro dati devono stare nel registro, e un blocco
-    che toglie un dato e ne mette un altro (qualunque unita', scambi compresi) non passa:
-    solo togliere o solo aggiungere e' libero, cambiare il valore no."""
+    """I dati delle righe aggiunte o cambiate devono stare nel registro. Poi i dati di TUTTO il testo
+    prima e dopo si allineano una volta sola, in ordine: se la modifica toglie un dato e ne mette un
+    altro, in qualunque punto e di qualunque unita' (scambi compresi), non passa. Solo togliere, solo
+    aggiungere o riscrivere con gli stessi valori nello stesso ordine e' libero: cambiare un valore no."""
     motivi = []
-    for riga, vecchie, nuove in _blocchi_cambiati(prima, dopo):
+    for _, _, nuove in _blocchi_cambiati(prima, dopo):
         motivi.extend(controlla("\n".join(nuove), registro)[1])
-        prima_d = [(f, n) for f, n, _, _ in _trova("\n".join(vecchie), registro)]
-        dopo_d = [(f, n) for f, n, _, _ in _trova("\n".join(nuove), registro)]
-        uguali = difflib.SequenceMatcher(None, [n for _, n in prima_d], [n for _, n in dopo_d],
-                                         autojunk=False).get_matching_blocks()
-        tenuti_p = {i + k for i, _, n in uguali for k in range(n)}
-        tenuti_d = {j + k for _, j, n in uguali for k in range(n)}
-        tolti = [f for i, (f, _) in enumerate(prima_d) if i not in tenuti_p]
-        messi = [f for j, (f, _) in enumerate(dopo_d) if j not in tenuti_d]
-        if tolti and messi:
-            motivi.append("riga %d: %s sostituito da %s" % (
-                riga, " e ".join("«%s»" % f for f in tolti), " e ".join("«%s»" % f for f in messi)))
+    prima_d, dopo_d = _trova(prima, registro), _trova(dopo, registro)
+    uguali = difflib.SequenceMatcher(None, [d[1] for d in prima_d], [d[1] for d in dopo_d],
+                                     autojunk=False).get_matching_blocks()
+    tenuti_p = {i + k for i, _, n in uguali for k in range(n)}
+    tenuti_d = {j + k for _, j, n in uguali for k in range(n)}
+    tolti = [d[0] for i, d in enumerate(prima_d) if i not in tenuti_p]
+    messi = [(d[0], dopo[:d[4]].count("\n") + 1) for j, d in enumerate(dopo_d) if j not in tenuti_d]
+    if tolti and messi:
+        # la riga e' quella del primo valore messo, nel testo ripulito (stessa lunghezza dell'originale)
+        motivi.append("riga %d: %s sostituito da %s" % (
+            messi[0][1], " e ".join("«%s»" % f for f in tolti), " e ".join("«%s»" % f for f, _ in messi)))
     return (not motivi), motivi
 
 

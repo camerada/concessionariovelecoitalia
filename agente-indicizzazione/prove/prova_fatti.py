@@ -200,6 +200,18 @@ class ProvaCasiLimite(unittest.TestCase):
             ok, motivi = fatti.controlla(testo, R)
             self.assertTrue(ok, (testo, motivi))
 
+    def prova_le_forme_d_eta_valgono_solo_per_anni_e_fra_50_e_110(self):
+        # un "oltre 10 anni" e' una promessa su ricambi o assistenza, non un'eta'
+        for testo in ["Garantiamo i ricambi per oltre 10 anni.", "Garantiamo i ricambi per oltre i 10 anni.",
+                      "Per chi ha più di 5 anni di assistenza.", "Per chi ha più di 40 anni.",
+                      "Dopo i 6 mesi d'uso.", "Per chi ha più di 70 giorni.", "Dai 60 mesi in poi."]:
+            ok, _ = fatti.controlla(testo, R)
+            self.assertFalse(ok, testo)
+        for testo in ["Per chi ha oltre i 70 anni.", "Per chi ha più di 70 anni.", "Dopo i 65 anni.",
+                      "Dai 60 anni in su.", "Over 65 anni.", "Persone di 70 anni di età."]:
+            ok, motivi = fatti.controlla(testo, R)
+            self.assertTrue(ok, (testo, motivi))
+
     def prova_i_tempi_in_prosa_sono_dati_da_registrare(self):
         # voluto: sono promesse commerciali (e i tempi di consegna sulle pagine sono vietati):
         # che si fermino e chiedano approvazione e' esattamente quello che devono fare
@@ -300,6 +312,45 @@ class ProvaSostituzione(unittest.TestCase):
         ok, motivi = fatti.controlla_modifica("Piombo 2.200 €, Litio 2.850 €.",
                                               "A 2.200 € il Piombo e a 2.850 € il Litio.", R)
         self.assertTrue(ok, motivi)
+
+    def prova_il_tolto_e_il_messo_in_blocchi_diversi_non_passano(self):
+        casi = [
+            ("<li>Piombo 2.200 €</li>\n<li>Litio 2.850 €</li>\n<p>Note</p>",
+             "<li>Litio 2.850 €</li>\n<p>Note</p>\n<li>Piombo 2.850 €</li>"),
+            ("<p>Piombo 2.200 €</p>\n<p>x</p>\n<p>y</p>", "<p>x</p>\n<p>Piombo 2.850 €</p>\n<p>y</p>"),
+        ]
+        for prima, dopo in casi:
+            ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+            self.assertFalse(ok, dopo)
+            self.assertTrue(any("sostituito da" in m for m in motivi), motivi)
+
+    def prova_spostare_una_riga_con_un_prezzo_senza_cambiarlo_passa(self):
+        prima = "<p>Piombo 2.200 €</p>\n<p>x</p>\n<p>y</p>"
+        dopo = "<p>x</p>\n<p>Piombo 2.200 €</p>\n<p>y</p>"
+        ok, motivi = fatti.controlla_modifica(prima, dopo, R)
+        self.assertTrue(ok, motivi)
+
+    def prova_due_righe_con_due_prezzi_che_si_scambiano_di_posto_si_fermano(self):
+        prima = "<p>Piombo 2.200 €</p>\n<p>x</p>\n<p>Litio 2.850 €</p>"
+        dopo = "<p>Litio 2.850 €</p>\n<p>x</p>\n<p>Piombo 2.200 €</p>"
+        ok, _ = fatti.controlla_modifica(prima, dopo, R)
+        self.assertFalse(ok)
+
+    def prova_il_motivo_di_una_forma_con_spazio_nomina_il_numero_intero(self):
+        ok, motivi = fatti.controlla("Costa 2 200 €.", R)
+        self.assertFalse(ok)
+        self.assertTrue(any("«2 200 €»" in m and "forma" in m for m in motivi), motivi)
+
+    def prova_una_modifica_al_price_dei_dati_strutturati_vuole_l_approvazione(self):
+        # il riconoscimento dei dati pretende un'unita': "price" senza unita' non lo vede...
+        riga = '"price": "%s",'
+        ok, _ = fatti.controlla_modifica(riga % "2200", riga % "2850", R)
+        self.assertTrue(ok)
+        # ...ma serve_approvazione manda in approvazione qualunque modifica al campo (lo passa il chiamante)
+        for file in ("public_html/index.html", "public_html/scooter-elettrico-anziani-prezzi/index.html"):
+            serve, motivo = fatti.serve_approvazione(file, campo="price", registro=R)
+            self.assertTrue(serve, file)
+            self.assertIn("strutturato", motivo)
 
     def prova_una_riga_non_cambiata_non_si_guarda(self):
         prima = "Costa 2.200 €.\nUna riga."
