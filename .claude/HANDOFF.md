@@ -2,6 +2,21 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte (9) – Compattazione. L'anteprima è pronta da far vedere
+
+Sessione compattata oltre i 300.000 token. Lo stato non è cambiato da (8): il codice dell'email
+unica è fatto, provato e spinto; resta l'attività pianificata da aggiornare e il ramo da unire.
+
+**Dove sono i file dell'anteprima** (fuori dal repo, nella cartella temporanea della sessione):
+`/tmp/claude-0/-home-user-concessionariovelecoitalia/34f5ae82-2194-5931-90a2-9af0d801f0b1/scratchpad/anteprima-email-lunedi.html`
+e `...-lunedi.png`. Composti con i dati veri (controllo del 30/11, occasioni di Search Console
+dell'1/12), su registro temporaneo: niente è partito, niente è stato caricato, `stato/proposte.jsonl`
+è intatto. Se servono di nuovo si rifanno con `anteprima.py` nella stessa cartella.
+
+**Primo prossimo passo:** far vedere l'anteprima a Maurizio, dicendo che i pulsanti non sono
+attivi e che due cose sono state tolte per via del «niente altro» (i link «Richiedi
+indicizzazione» di Search Console e il commento a mano in coda al resoconto).
+
 ## 01/12/2026, notte (8) – L'email unica è fatta. Resta da applicarla all'attività
 
 **Fatto.** Il lunedì l'agente manda **una email sola**: in cima il resoconto di quello che ha
