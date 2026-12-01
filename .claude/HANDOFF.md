@@ -2,6 +2,45 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026 sera – Merchant letto dall'API, due scoperte sull'indicizzazione
+
+**Obiettivo**
+Chiudere le azioni web in sospeso (Merchant Center in testa) prima di scrivere le regole dell'agente che agisce.
+
+**Fatto in questa tornata**
+- **Progetto Cloud registrato senza passare dal pannello**: `POST accounts/v1/accounts/644395007/developerRegistration:registerGcp` con `{"developerEmail": "mcamerada@gmail.com"}` → `gcpIds: ["279492594965"]`. Esiste solo `v1` (v1beta dà 404). Poi Maurizio ha dato all'account di servizio il ruolo **API developer** dal pannello: Google vuole almeno un utente *verificato* con quel ruolo, altrimenti risponde 401 anche a progetto registrato.
+- **Merchant Center ora leggibile da qui**: `python3 -I report/strumenti/merchant.py`. Lo strumento ora raggruppa i problemi per codice e gravità (prima due avvisi sembravano venti).
+- **Esito della diagnosi, definitivo: nel feed non c'è un solo problema.** I due Faster hanno due avvisi. (1) `verification_required` DISAPPROVED su **tutte** le destinazioni, schede gratuite comprese: è l'unica cosa che tiene i prodotti fuori da Google. (2) `personal_hardships_policy_violation` solo su DISPLAY_ADS, DEMAND_GEN_ADS e DEMAND_GEN_ADS_DISCOVER_SURFACE, **non** su Shopping né sulle schede gratuite: è la policy sulla pubblicità personalizzata che Google applica agli ausili per la mobilità. **Non si inseguie**: l'unico modo di toglierla sarebbe nascondere a chi serve lo scooter.
+- **IndexNow**: la chiave era già online. Segnalate `/contatti/` e `/privacy-policy/` → Bing 200, Yandex 200.
+- Aggiornati `CLAUDE.md`, `seo/merchant-center.md` (due sezioni nuove e corretta la riga dell'8/11 su «Free shipping»: la consegna compresa non scade, scadono solo i tre accessori) e il progetto dell'agente (sezione «IndexNow: non solo le pagine cambiate»).
+- Creato `seo/azioni-web-01-12-2026.md`: azioni divise in A (solo Maurizio), B (posso io nel browser), C (blocchi pronti da incollare in Claude su Chrome).
+
+**Due scoperte da riferire**
+1. **`/contatti/` non è orfana.** La nota del 30/11 era sbagliata: **26 pagine** del sito la linkano, home compresa. La proposta di aggiungere un link interno, in attesa del via, **è inutile**. Lo stato «Discovered – currently not indexed» è una scelta di Google, non un problema di collegamenti.
+2. **Vecchi indirizzi WordPress che danno 404.** Google arriva a `/contatti/` da `/scooter-disabili-anziani/` e da `/shop/veleco-cristal-3-ruote-anziani-disabili/?add-to-cart=5974`: tutti e due 404. Il `.htaccess` copre `^shop/?$` esatto ma non `^shop/.*`. **Però**: in 480 giorni di Search Console nessuno di questi vecchi indirizzi ha una sola impressione (l'unico fuori sitemap è `http://` della home, 1 impressione). Quindi il redirect 301 serve a non far sprecare scansioni a Google, non a recuperare traffico: priorità bassa, da approvare.
+
+**Punti aperti**
+- **Reso a 14 giorni: non risulta salvato.** Maurizio ha impostato nel pannello «Window 14 days» e la Policy url con `#recesso`, ma dopo oltre cinque minuti l'API restituisce ancora `policy: {}` e `returnPolicyUri` senza l'ancora. Da ricontrollare nel pannello (`/mc/returnpolicies/adsorganic/standard/edit?a=644395007&policyId=9470088181`): forse il salvataggio è stato rifiutato da un campo obbligatorio. La Merchant API v1 non ha il PATCH, quindi da qui non si può scrivere.
+- **Verifica dei dati dell'attività**: solo Maurizio, video in showroom (martedì-sabato 10-20). È l'unica cosa che sblocca i due Faster.
+- *Shipping cost* «Incomplete» nello Store quality: la spedizione è completamente dichiarata nell'API, quindi è probabile che sia il punteggio senza dati (0 prodotti approvati). Pulsante «Fix» non ancora aperto.
+- Richiesta di indicizzazione di `/contatti/` e `/privacy-policy/` in Search Console: non fatta. Il deep link `/search-console/inspect?...` dà 404, il «Controlla URL» si usa dal campo in cima alla pagina. Resta a Maurizio col blocco C2.
+- Il progetto dell'agente **non è approvato**. Nessuna riga del codice nuovo scritta.
+- `seo/fatti.json` non esiste ancora.
+
+**Nota tecnica**
+Il Chrome del Mac si pilota solo con questa forma di comando (il `cd … && osascript …` viene negato):
+`osascript /Users/mauri/claude-access/veleco/chrome-leggi.applescript "https://…"`
+`osascript /Users/mauri/claude-access/veleco/chrome-leggi.applescript "ATTIVA" "<JS corto>"`
+JS corto e senza IIFE. Tutto ciò che clicca pulsanti o tocca permessi viene bloccato a tratti.
+
+**Prossimi passi**
+1. Far ricontrollare a Maurizio il salvataggio dei 14 giorni sul reso.
+2. Verifica dei dati dell'attività sul Merchant Center (solo lui).
+3. Richiesta di indicizzazione delle due pagine (blocco C2).
+4. Decidere sul redirect dei vecchi indirizzi WordPress (priorità bassa).
+5. Far approvare il progetto dell'agente, poi il registro dei fatti.
+6. Solo dopo: piano con `superpowers:writing-plans` e costruzione.
+
 ## 01/12/2026 – Agente che agisce: progetto scritto, azioni web in corso
 
 **Obiettivo**
