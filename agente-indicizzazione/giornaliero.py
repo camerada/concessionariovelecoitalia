@@ -99,8 +99,9 @@ def confermato(identificativi):
 
     Da qui parte anche IndexNow per le pagine toccate, che copre Bing e Yandex. Per Google non
     c'e' niente da chiamare: l'Indexing API vale solo per annunci di lavoro e dirette, quindi
-    `da_indicizzare` da' il link che apre Search Console sulla pagina giusta, da mettere nel
-    messaggio a Maurizio: il pulsante «Richiedi indicizzazione» lo premera' lui.
+    `da_indicizzare` da' gli indirizzi toccati e il link a Search Console, da mettere nel
+    messaggio a Maurizio: incolla l'indirizzo nella casella in alto e preme «Richiedi
+    indicizzazione». Il link diretto all'ispezione di una pagina non esiste piu': da' 404.
     """
     fatti = E.conferma_caricamento(identificativi)
     pagine = []
@@ -111,8 +112,8 @@ def confermato(identificativi):
     toccate = sorted(set(pagine))
     esiti = indexnow(toccate, problemi, note) if toccate else []
     print(json.dumps({"applicate": fatti, "indexnow": esiti,
-                      "da_indicizzare": [{"pagina": u, "link": M.link_indicizzazione(u)}
-                                         for u in toccate],
+                      "da_indicizzare": {"pagine": toccate,
+                                         "search_console": M.link_search_console()},
                       "problemi": problemi, "note": note}, ensure_ascii=False, indent=1))
     return 0
 

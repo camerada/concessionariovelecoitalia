@@ -128,11 +128,18 @@ Se il controllo del lunedì non arriva in fondo, l'email parte comunque e dichia
 resoconto manca: un pezzo che manca in silenzio è peggio di un pezzo che manca dichiarato.
 
 **La terza sezione: «Da far indicizzare»** (1/12/2026 sera, chiesta da Maurizio: «deve
-indicizzare anche le pagine»). In fondo all'email, un link per pagina che apre Search Console
-già sull'ispezione giusta; il pulsante «Richiedi indicizzazione» è in alto a destra e lo preme
-lui. Ci finiscono le pagine che Google non ha (dal controllo di stamattina, col motivo) e
-quelle che cambiano se approva una proposta di quell'email. Se non c'è niente da chiedere, la
-sezione non compare.
+indicizzare anche le pagine»). In fondo all'email: gli indirizzi da far indicizzare, uno per
+riga e col motivo, più un link che apre Search Console sulla proprietà giusta. Maurizio incolla
+l'indirizzo nella casella in alto («Controlla qualsiasi URL»), preme Invio e poi «Richiedi
+indicizzazione». Ci finiscono le pagine che Google non ha (dal controllo di stamattina, col
+motivo) e quelle che cambiano se approva una proposta di quell'email. Se non c'è niente da
+chiedere, la sezione non compare.
+
+**Perché non un link per pagina:** l'indirizzo che aprirebbe l'ispezione di una singola pagina
+(`search.google.com/search-console/inspect?resource_id=…&id=…`) **non esiste più**. Provato
+nel browser l'1/12/2026 in tutte le forme: risponde sempre 404, mentre le altre rotte della
+stessa applicazione rispondono. Quindi si dà l'indirizzo da copiare, non un link che si
+romperebbe in silenzio.
 
 Perché non lo fa l'agente da sé: **per le pagine normali Google non ha nessuna API**.
 L'Indexing API vale solo per annunci di lavoro e dirette, e il pulsante di Search Console non

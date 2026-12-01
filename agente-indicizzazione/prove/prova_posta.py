@@ -349,14 +349,17 @@ class ProveIndicizzazione(unittest.TestCase):
                                    {"url": SITO + "/privacy-policy/", "stato": "URL is unknown to Google"}])
         _, corpo = M.email_settimanale([], {}, e)
         self.assertIn("Da far indicizzare", corpo)
-        self.assertIn("/contatti/", corpo)
-        self.assertIn("/privacy-policy/", corpo)
-        self.assertIn("search.google.com/search-console/inspect", corpo)
+        self.assertIn(SITO + "/contatti/", corpo)
+        self.assertIn(SITO + "/privacy-policy/", corpo)
+        self.assertIn("search.google.com/search-console", corpo)
+        self.assertNotIn("search-console/inspect", corpo)
 
-    def prova_il_link_punta_alla_pagina_giusta(self):
-        link = M.link_indicizzazione(SITO + "/contatti/")
+    def prova_il_link_apre_la_proprieta_su_una_rotta_che_esiste(self):
+        """Il link all'ispezione della singola pagina non esiste piu': 404, provato nel browser
+        l'1/12/2026. Quindi si apre la proprieta' e l'indirizzo si incolla a mano."""
+        link = M.link_search_console()
         self.assertIn("resource_id=sc-domain%3A", link)
-        self.assertIn(urllib.parse.quote(SITO + "/contatti/", safe=""), link)
+        self.assertNotIn("/inspect", link)
 
     def prova_ci_sono_anche_le_pagine_delle_proposte(self):
         _, corpo = M.email_settimanale([proposta()], {}, esito())
@@ -367,8 +370,7 @@ class ProveIndicizzazione(unittest.TestCase):
         p = proposta(pagina="/contatti/")
         e = esito(non_indicizzate=[{"url": SITO + "/contatti/", "stato": "Discovered - currently not indexed"}])
         _, corpo = M.email_settimanale([p], {}, e)
-        chiave = "id=" + urllib.parse.quote(SITO + "/contatti/", safe="")
-        self.assertEqual(corpo.count(chiave), 1)
+        self.assertEqual(corpo.count(SITO + "/contatti/"), 1)
         self.assertIn("Google non ce l", corpo)
 
     def prova_senza_niente_da_chiedere_la_sezione_non_compare(self):
@@ -379,4 +381,4 @@ class ProveIndicizzazione(unittest.TestCase):
         e = esito(non_indicizzate=[{"url": SITO + "/contatti/", "stato": "Discovered - currently not indexed"}])
         _, corpo = M.email_settimanale([], {}, e)
         self.assertIn("non ha nessuna API", corpo)
-        self.assertIn("Bing e Yandex", corpo)
+        self.assertIn("Richiedi indicizzazione", corpo)

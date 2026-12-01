@@ -256,25 +256,21 @@ def blocco_resoconto(esito):
     return "".join(r)
 
 
-def _indicizzazione(pagina):
-    """Il link che apre Search Console sull'ispezione di quella pagina, col pulsante
-    «Richiedi indicizzazione» pronto da premere.
+def link_search_console():
+    """Search Console aperto sulla proprieta' giusta.
 
-    Google non ha nessuna API per chiedere l'indicizzazione di una pagina normale: l'Indexing
-    API vale solo per annunci di lavoro e dirette. Quindi il clic lo deve fare una persona
-    collegata a Search Console, e l'unica cosa utile che l'agente puo' fare e' portarla sul
-    posto giusto in un clic. A Bing e Yandex ci pensa lui da se', con IndexNow, ogni giorno.
+    Non e' il link all'ispezione della singola pagina: quello **non esiste piu'**. Provato
+    l'1/12/2026 nel browser, `search.google.com/search-console/inspect?resource_id=…&id=…`
+    risponde 404 in tutte le forme (indirizzo codificato, in chiaro, con la proprieta' come
+    dominio o come prefisso), mentre le altre rotte della stessa applicazione rispondono. Per
+    questo l'email da' l'indirizzo da incollare invece di un link che si romperebbe.
     """
-    return "https://search.google.com/search-console/inspect?resource_id=%s&id=%s" % (
-        urllib.parse.quote(C.GSC, safe=""), urllib.parse.quote(pagina, safe=""))
-
-
-# Lo stesso link serve al giornaliero, dopo che ha applicato una proposta: nome pubblico.
-link_indicizzazione = _indicizzazione
+    return ("https://search.google.com/search-console/index?resource_id=%s"
+            % urllib.parse.quote(C.GSC, safe=""))
 
 
 def blocco_indicizzazione(proposte, esito=None):
-    """Le pagine da far indicizzare a mano, una per riga, col link che apre Search Console.
+    """Le pagine da far indicizzare a mano, con l'indirizzo pronto da incollare.
 
     Ci stanno per due motivi: Google non ha la pagina (lo dice il controllo di stamattina),
     oppure la pagina cambia se Maurizio approva una proposta di questa email, e conviene che
@@ -297,17 +293,21 @@ def blocco_indicizzazione(proposte, esito=None):
     r.append('<tr><td style="padding:6px 0 0;font-size:15px;color:%s;line-height:1.6;">'
              '&Egrave; l&rsquo;unico pezzo che non posso fare io: per le pagine normali Google '
              'non ha nessuna API, e il pulsante &laquo;Richiedi indicizzazione&raquo; lo deve '
-             'premere chi e&rsquo; collegato a Search Console. Ogni link qui sotto apre la '
-             'pagina giusta: il pulsante e&rsquo; in alto a destra. A Bing e Yandex ci penso io '
-             'ogni giorno.</td></tr>' % GRIGIO)
-    dentro = ['<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
-              'width="100%">']
+             'premere chi &egrave; collegato a Search Console.</td></tr>' % GRIGIO)
+    dentro = ['<p style="margin:0 0 14px;font-size:15px;color:%s;line-height:1.6;">'
+              'Apri <a href="%s" style="color:%s;font-weight:600;">Search Console</a>, incolla '
+              'l&rsquo;indirizzo nella casella in alto (&laquo;Controlla qualsiasi URL&raquo;), '
+              'premi Invio e poi <strong>Richiedi indicizzazione</strong>. Una volta per '
+              'indirizzo.</p>'
+              % (INCHIOSTRO, _s(link_search_console()), VERDE)]
+    dentro.append('<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
+                  'width="100%">')
     for u, motivo in motivi.items():
-        dentro.append('<tr><td style="padding:0 0 10px;font-size:15px;line-height:1.6;">'
-                      '<a href="%s" style="color:%s;font-weight:600;text-decoration:none;">'
-                      '%s</a><span style="color:%s;"> &mdash; %s</span></td></tr>'
-                      % (_s(_indicizzazione(u)), VERDE, _s(u.replace(C.SITO, "") or "/"),
-                         GRIGIO, motivo))
+        dentro.append('<tr><td style="padding:0 0 12px;font-size:14px;line-height:1.6;">'
+                      '<code style="font-family:ui-monospace,Menlo,Consolas,monospace;'
+                      'font-size:14px;color:%s;background:%s;padding:3px 6px;border-radius:4px;">'
+                      '%s</code><br><span style="color:%s;font-size:13px;">%s</span></td></tr>'
+                      % (INCHIOSTRO, CARTA, _s(u), GRIGIO, motivo))
     dentro.append('</table>')
     r.append('<tr><td style="padding:14px 0 0;">%s</td></tr>' % _scatola("".join(dentro)))
     return "".join(r)

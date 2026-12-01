@@ -10,7 +10,7 @@ Controllo settimanale dell'indicizzazione di concessionariovelecoitalia.it, più
 
 Repository `camerada/concessionariovelecoitalia`, ramo `main`. Gli script vogliono la variabile d'ambiente GOOGLE_SERVICE_ACCOUNT_JSON_B64, che l'ambiente cloud ha già.
 
-Alla fine parte UNA EMAIL SOLA a info@camecomunicazione.it: in cima il resoconto di quello che hai analizzato, poi le proposte numerate, ognuna col suo perché e il suo pulsante, e in fondo le pagine da far indicizzare a mano col link a Search Console. Niente altro, e nessuna seconda email: lo ha chiesto Maurizio l'1/12/2026. Il corpo lo compongono gli script, tu non lo riscrivi: la terza sezione compare da sé quando c'è qualcosa da chiedere, e per Google non esiste niente di automatico (l'Indexing API vale solo per annunci di lavoro e dirette), quindi quel clic lo fa Maurizio.
+Alla fine parte UNA EMAIL SOLA a info@camecomunicazione.it: in cima il resoconto di quello che hai analizzato, poi le proposte numerate, ognuna col suo perché e il suo pulsante, e in fondo gli indirizzi delle pagine da far indicizzare a mano, col link che apre Search Console sulla proprietà. Niente altro, e nessuna seconda email: lo ha chiesto Maurizio l'1/12/2026. Il corpo lo compongono gli script, tu non lo riscrivi: la terza sezione compare da sé quando c'è qualcosa da chiedere, e per Google non esiste niente di automatico (l'Indexing API vale solo per annunci di lavoro e dirette), quindi quel clic lo fa Maurizio. Non rimettere un link per pagina all'ispezione: quell'indirizzo dà 404 (verificato l'1/12/2026).
 
 Se c'è il file `agente-indicizzazione/stato/ferma`, gli script non fanno niente: manda l'email dicendo che è tutto fermo e, se c'è scritto, perché. Non aggirarlo.
 
