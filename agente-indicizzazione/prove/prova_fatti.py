@@ -672,12 +672,18 @@ class ProvaUnitaScritteAParole(unittest.TestCase):
             self.assertTrue(ok, (riga, motivi))
 
     def prova_il_freddo_e_un_dato_registrato_e_non_e_una_pendenza(self):
-        ok, _ = fatti.controlla("Sotto i 5 gradi la batteria rende meno.", R)
-        self.assertTrue(ok)
-        ok, _ = fatti.controlla("Il Faster supera pendenze di 5 gradi.", R)
-        self.assertFalse(ok)
-        ok, _ = fatti.controlla("Il Faster supera pendenze di 17°.", R)
-        self.assertTrue(ok)
+        # la frase vera, nei tre punti della guida sull'autonomia
+        ok, motivi = fatti.controlla("Sotto i 5 gradi la batteria rende sensibilmente meno.", R)
+        self.assertTrue(ok, motivi)
+        # Con il contesto «batteria» (prosa comune) passavano anche queste, che sono false:
+        # la pendenza superabile del Faster e' 17°, non 5.
+        for falsa in ["Il Faster supera pendenze di 5 gradi.",
+                      "Il Veleco Faster supera pendenze di 5 gradi con la batteria carica.",
+                      "Pendenza massima 5 gradi, batteria al litio inclusa."]:
+            ok, _ = fatti.controlla(falsa, R)
+            self.assertFalse(ok, falsa)
+        ok, motivi = fatti.controlla("Il Faster supera pendenze di 17°.", R)
+        self.assertTrue(ok, motivi)
 
     def prova_il_cambio_fra_due_scritture_della_stessa_unita_si_vede(self):
         # «45 chilometri» -> «60 chilometri» e' un cambio di valore come «45 km» -> «60 km»

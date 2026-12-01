@@ -192,9 +192,9 @@
    ],
    "normale": "5°",
    "fonte": "guida/autonomia-scooter-elettrico-anziani (paragrafo del freddo, FAQ e dati strutturati)",
-   "nota": "temperatura sotto la quale la batteria rende sensibilmente meno: «Sotto i 5 gradi la batteria rende sensibilmente meno», nel paragrafo del freddo, nella FAQ e nei dati strutturati della guida sull'autonomia. Non e' una pendenza: la pendenza superabile del Faster e' 17° (30%). Per questo il contesto vuole la parola «batteria»: cosi' «la pendenza e' 5 gradi» non passa.",
+   "nota": "temperatura sotto la quale la batteria rende sensibilmente meno: «Sotto i 5 gradi la batteria rende sensibilmente meno», nel paragrafo del freddo, nella FAQ e nei dati strutturati della guida sull'autonomia. Non e' una pendenza: la pendenza superabile del Faster e' 17° (30%). Per questo il contesto non e' la parola «batteria», che e' prosa comune (25 volte nella sola home) e lasciava passare anche «supera pendenze di 5 gradi con la batteria carica», ma la frase che identifica il paragrafo del freddo: «la batteria rende sensibilmente meno». Cosi' il valore passa nei tre punti veri del sito, dove quella frase c'e', e si ferma in ogni altra frase, comprese tutte quelle sulla pendenza.",
    "contesto": [
-    "batteria"
+    "la batteria rende sensibilmente meno"
    ]
   },
   {
