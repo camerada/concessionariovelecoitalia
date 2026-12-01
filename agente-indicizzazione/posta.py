@@ -1,13 +1,20 @@
 # -*- coding: utf-8 -*-
-"""L'email delle proposte: quella con i pulsanti.
+"""L'unica email del lunedi': il resoconto in cima, le proposte numerate sotto.
 
-Il criterio di Maurizio e' «basta che mi spieghi cosa fa e se ritengo lo approvo», quindi ogni
-proposta ha in cima una riga che dice cosa fa, poi i numeri della ricerca, poi il testo esatto
-che andrebbe sulla pagina, e sotto il pulsante che apre la pagina di conferma.
+Fino all'1/12/2026 il settimanale mandava due email, il resoconto tecnico da `resoconto.py` e
+le proposte da qui. Maurizio ne vuole **una sola**: «in cima il resoconto di quello che
+l'agente ha analizzato, sotto le proposte numerate, ognuna col suo perche' e il suo pulsante.
+Niente altro.» Da qui le due parti di questo file: `blocco_resoconto` e i blocchi delle
+proposte.
+
+Il criterio di Maurizio sulle proposte e' «basta che mi spieghi cosa fa e se ritengo lo
+approvo», quindi ogni proposta ha il suo numero, una riga che dice cosa fa, una che dice
+perche' serve, poi il testo esatto che andrebbe sulla pagina e il pulsante che apre la pagina
+di conferma.
 
 Il gettone in chiaro vive solo qui e nel link: nel registro va la sua impronta.
 """
-import datetime, hashlib, html as modulo_html, json, os, re, secrets, sys, urllib.parse
+import datetime, hashlib, html as modulo_html, json, os, re, secrets, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comune as C
 
@@ -18,6 +25,16 @@ VERDE = "#1b6b4f"
 GRIGIO = "#5b6b67"
 INCHIOSTRO = "#1b2b28"
 CARTA = "#f4f6f5"
+ROSSO = "#a4302a"
+OCRA = "#8a6a1f"
+
+# Come si presenta un problema del controllo: etichetta e colore, per gravita'.
+GRAVITA = {"alta": ("GRAVE", ROSSO), "media": ("DA GUARDARE", OCRA), "bassa": ("MINORE", GRIGIO)}
+ORDINE_GRAVITA = {"alta": 0, "media": 1, "bassa": 2}
+
+GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
+MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
+        "settembre", "ottobre", "novembre", "dicembre"]
 
 COSA_FA = {
     "paragrafo": "Aggiunge un paragrafo alla pagina.",
@@ -90,8 +107,13 @@ def leggibile(testo):
 
     Serve al criterio di Maurizio, «basta che mi spieghi cosa fa»: nell'email deve leggere la
     frase, non «c&rsquo;&egrave;». Il codice esatto resta sotto, per il verbale.
+
+    Quello che e' marcato `aria-hidden` sparisce col suo contenuto: e' decorazione, non la
+    legge nessuno. Senza questo, il «+» del pulsantino delle domande frequenti finirebbe in
+    mezzo alla frase, fra la domanda e la risposta.
     """
-    t = re.sub(r"<[^>]+>", " ", testo)
+    t = re.sub(r"<([a-z]+)[^>]*aria-hidden=\"true\"[^>]*>.*?</\1>", " ", testo, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
     t = modulo_html.unescape(t)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -99,6 +121,15 @@ def leggibile(testo):
 def _numero(x):
     """I numeri si scrivono all'italiana: 2,8 e non 2.8."""
     return str(x).replace(".", ",")
+
+
+def data_lunga(iso):
+    """«2026-11-30» diventa «lunedì 30 novembre»: una data che si legge, non da registro."""
+    try:
+        d = datetime.date.fromisoformat(str(iso))
+    except Exception:
+        return str(iso)
+    return "%s %d %s" % (GIORNI[d.weekday()], d.day, MESI[d.month - 1])
 
 
 def _pulsante(indirizzo, etichetta, colore):
@@ -130,30 +161,117 @@ def _pulsanti(g, scadenza):
             '<a href="%s" style="color:%s;font-weight:600;">guarda e decidi</a></p>'
             '<p style="margin:8px 0 0;font-size:12px;color:%s;">Il pulsante apre una pagina '
             'che ti rimostra la proposta e ti fa scegliere: s&igrave; o no si premono l&igrave;, '
-            'quindi un clic da qui non cambia niente. Scade il %s.</p>'
+            'quindi un clic da qui non cambia niente. Scade %s.</p>'
             % (_pulsante(u, "Guarda e decidi", VERDE),
-               GRIGIO, _s(u), VERDE, GRIGIO, _s(scadenza)))
+               GRIGIO, _s(u), VERDE, GRIGIO, _s(data_lunga(scadenza))))
 
 
-def _indicizzazione(pagina):
-    return "https://search.google.com/search-console/inspect?resource_id=%s&id=%s" % (
-        urllib.parse.quote(C.GSC, safe=""), urllib.parse.quote(pagina, safe=""))
+# ---------------------------------------------------------------- il resoconto, in cima
+def _scatola(dentro, bordo=None):
+    """Il riquadro bianco usato sia dal resoconto sia dalle proposte."""
+    return ('<div style="background:#ffffff;border:1px solid %s;border-radius:10px;'
+            'padding:20px;">%s</div>' % (bordo or "#dfe5e3", dentro))
 
 
-def _blocco(proposta, g):
+def _verdetto(esito):
+    """(frase, colore) della riga in cima al resoconto."""
+    problemi = esito.get("problemi") or []
+    if not problemi:
+        return "Tutto a posto: nessun problema di indicizzazione.", VERDE
+    gravi = sum(1 for p in problemi if p[0] == "alta")
+    frase = "%d cos%s da sistemare" % (len(problemi), "a" if len(problemi) == 1 else "e")
+    if gravi:
+        frase += ", di cui %d grav%s" % (gravi, "e" if gravi == 1 else "i")
+    return frase + ".", ROSSO if gravi else OCRA
+
+
+def _problema(grav, titolo, dettaglio):
+    etichetta, colore = GRAVITA.get(grav, (str(grav).upper(), GRIGIO))
+    r = ['<div style="border-top:1px solid #eef1f0;margin:16px 0 0;padding:16px 0 0;">']
+    r.append('<p style="margin:0 0 6px;font-size:15px;color:%s;line-height:1.5;">'
+             '<strong style="font-size:11px;letter-spacing:.08em;">%s</strong>&nbsp; '
+             '<strong style="color:%s;">%s</strong></p>'
+             % (colore, _s(etichetta), INCHIOSTRO, _s(titolo)))
+    testo = "\n".join(riga.rstrip() for riga in str(dettaglio).split("\n") if riga.strip())
+    if testo:
+        r.append('<div style="margin:0;font-size:13px;color:%s;line-height:1.6;'
+                 'white-space:pre-wrap;">%s</div>' % (GRIGIO, _s(testo)))
+    r.append('</div>')
+    return "".join(r)
+
+
+def blocco_resoconto(esito):
+    """Il resoconto del controllo, in cima all'email: cosa ho guardato e com'e' andata.
+
+    `esito` e' la riga che `settimanale.py` scrive nello storico. Se e' `None` il controllo non
+    e' andato a buon fine: l'email parte comunque e lo dice, perche' un pezzo che manca in
+    silenzio e' peggio di un pezzo che manca dichiarato.
+    """
+    r = []
+    r.append('<tr><td style="font-size:20px;font-weight:700;color:%s;padding:0 0 6px;">'
+             'Cosa ho analizzato</td></tr>' % INCHIOSTRO)
+
+    if esito is None:
+        r.append('<tr><td style="font-size:15px;color:%s;line-height:1.6;padding:0 0 14px;">'
+                 'Il controllo settimanale di oggi.</td></tr>' % GRIGIO)
+        r.append('<tr><td>%s</td></tr>' % _scatola(
+            '<p style="margin:0;font-size:16px;color:%s;line-height:1.6;">'
+            'Il controllo non e&rsquo; andato a buon fine, quindi questa volta il resoconto '
+            'manca. Le proposte qui sotto valgono comunque: sono fatte sui dati di Search '
+            'Console delle ultime settimane.</p>' % ROSSO))
+        return "".join(r)
+
+    r.append('<tr><td style="font-size:15px;color:%s;line-height:1.6;padding:0 0 14px;">'
+             'Controllo settimanale di %s.</td></tr>' % (GRIGIO, _s(data_lunga(esito.get("data")))))
+
+    if esito.get("fermo"):
+        motivo = (esito.get("righe") or [""])[0]
+        r.append('<tr><td>%s</td></tr>' % _scatola(
+            '<p style="margin:0;font-size:16px;color:%s;line-height:1.6;">%s</p>'
+            % (OCRA, _s(motivo or "C&rsquo;e&rsquo; il file stato/ferma: non ho toccato niente."))))
+        return "".join(r)
+
+    frase, colore = _verdetto(esito)
+    dentro = ['<p style="margin:0 0 14px;font-size:17px;font-weight:600;color:%s;">%s</p>'
+              % (colore, _s(frase))]
+    righe = esito.get("righe") or []
+    if righe:
+        dentro.append('<table role="presentation" cellpadding="0" cellspacing="0" border="0">')
+        for riga in righe:
+            dentro.append('<tr><td style="padding:0 8px 0 0;font-size:15px;color:%s;'
+                          'line-height:1.6;" valign="top">&bull;</td>'
+                          '<td style="padding:0 0 6px;font-size:15px;color:%s;line-height:1.6;">'
+                          '%s</td></tr>' % (VERDE, INCHIOSTRO, _s(riga)))
+        dentro.append('</table>')
+    for grav, titolo, dettaglio in sorted(esito.get("problemi") or [],
+                                          key=lambda p: ORDINE_GRAVITA.get(p[0], 9)):
+        dentro.append(_problema(grav, titolo, dettaglio))
+    note = esito.get("note") or []
+    if note:
+        dentro.append('<p style="margin:16px 0 0;padding:12px 0 0;border-top:1px solid #eef1f0;'
+                      'font-size:12px;color:%s;line-height:1.6;">Non ho potuto controllare: '
+                      '%s</p>' % (GRIGIO, _s("; ".join(str(n) for n in note))))
+    r.append('<tr><td>%s</td></tr>' % _scatola("".join(dentro)))
+    return "".join(r)
+
+
+def _blocco(proposta, g, numero=None):
     percorso = proposta["pagina"].replace(C.SITO, "") or "/"
     r = []
     r.append('<tr><td style="padding:22px 0 0;">')
     r.append('<div style="background:#ffffff;border:1px solid #dfe5e3;border-radius:10px;'
              'padding:20px;">')
     r.append('<p style="margin:0 0 4px;font-size:13px;color:%s;text-transform:uppercase;'
-             'letter-spacing:.06em;">%s</p>' % (GRIGIO, _s(percorso)))
+             'letter-spacing:.06em;">%s%s</p>'
+             % (GRIGIO, ('<strong style="color:%s;">%d.</strong>&nbsp; ' % (VERDE, numero))
+                if numero else "", _s(percorso)))
     r.append('<p style="margin:0 0 14px;font-size:18px;font-weight:600;color:%s;">'
              'Cosa fa: %s</p>' % (INCHIOSTRO, _s(COSA_FA.get(proposta["tipo"],
                                                              "Modifica la pagina."))))
     r.append('<p style="margin:0 0 14px;font-size:15px;color:%s;line-height:1.55;">'
-             'Serve a farci trovare per <strong>%s</strong>: %s impressioni in %s giorni, '
-             'posizione media %s, %s clic. %s</p>'
+             '<strong>Perch&eacute;:</strong> ci fa trovare per <strong>%s</strong>, che la '
+             'gente cerca davvero: %s impressioni in %s giorni, posizione media %s, '
+             '%s clic. %s</p>'
              % (INCHIOSTRO, _s(proposta["query"]), _s(proposta.get("impressioni", 0)),
                 _s(28), _numero(proposta.get("posizione", 0)), _s(proposta.get("clic", 0)),
                 ("La pagina non dice mai: %s." % _s(", ".join(proposta["mancanti"])))
@@ -183,16 +301,43 @@ def _blocco(proposta, g):
     return "".join(r)
 
 
-def oggetto_proposte(proposte):
-    if not proposte:
-        return "Veleco - niente da proporre questa settimana"
-    if len(proposte) == 1:
-        return "Veleco - 1 proposta da approvare: %s" % proposte[0]["query"]
-    return "Veleco - %d proposte da approvare" % len(proposte)
+def oggetto_email(proposte, esito=None):
+    """L'oggetto dell'unica email del lunedi': prima quello che Maurizio deve fare.
+
+    Le proposte vengono prima dei problemi perche' sono l'unica parte che aspetta una sua
+    risposta; i problemi, se sono gravi, si aggiungono in coda.
+    """
+    problemi = (esito or {}).get("problemi") or []
+    gravi = sum(1 for p in problemi if p[0] == "alta")
+    if proposte:
+        if len(proposte) == 1:
+            testa = "1 proposta da approvare: %s" % proposte[0]["query"]
+        else:
+            testa = "%d proposte da approvare" % len(proposte)
+    elif esito is None:
+        testa = "controllo settimanale non riuscito"
+    elif (esito or {}).get("fermo"):
+        testa = "tutto fermo, non ho toccato niente"
+    elif problemi:
+        testa = "niente da proporre, %d da sistemare" % len(problemi)
+    else:
+        testa = "niente da proporre, tutto a posto"
+    if proposte and gravi:
+        testa += " (e %d problema grave)" % gravi if gravi == 1 else " (e %d problemi gravi)" % gravi
+    return "Veleco - " + testa
 
 
-def email_proposte(proposte, gettoni):
-    """(oggetto, corpo HTML). `gettoni` e' {ident: gettone in chiaro}."""
+def email_settimanale(proposte, gettoni, esito=None):
+    """(oggetto, corpo HTML) dell'unica email del lunedi'.
+
+    In cima il resoconto di quello che il controllo ha analizzato, sotto le proposte numerate,
+    ognuna col suo perche' e il suo pulsante. Niente altro: e' quello che ha chiesto Maurizio
+    l'1/12/2026, al posto delle due email separate di prima.
+
+    `esito` e' la riga dello storico scritta dal controllo settimanale; `None` vuol dire che il
+    controllo non e' andato a buon fine, e l'email lo dichiara invece di tacerlo.
+    `gettoni` e' {ident: gettone in chiaro}.
+    """
     r = ['<!doctype html><html lang="it"><head><meta charset="utf-8">'
          '<meta name="viewport" content="width=device-width,initial-scale=1">'
          '</head><body style="margin:0;padding:0;background:%s;">' % CARTA]
@@ -203,41 +348,30 @@ def email_proposte(proposte, gettoni):
              'style="max-width:640px;font-family:-apple-system,BlinkMacSystemFont,'
              '\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;">')
 
-    if not proposte:
-        r.append('<tr><td style="background:#ffffff;border:1px solid #dfe5e3;border-radius:10px;'
-                 'padding:22px;font-size:16px;color:%s;line-height:1.6;">'
-                 "Questa settimana <strong>niente da proporre</strong>: non ho trovato "
-                 "ricerche nuove da intercettare che non fossero gi&agrave; state proposte "
-                 "o scartate.</td></tr>" % INCHIOSTRO)
-    else:
-        r.append('<tr><td style="font-size:20px;font-weight:700;color:%s;padding:0 0 6px;">'
-                 '%d %s da approvare</td></tr>'
-                 % (INCHIOSTRO, len(proposte),
-                    "proposta" if len(proposte) == 1 else "proposte"))
-        r.append('<tr><td style="font-size:15px;color:%s;line-height:1.6;">Ognuna aggiunge le '
-                 'parole con cui la gente cerca. Niente prezzi e niente dati tecnici: quelli '
-                 'restano come sono. Sul tuo s&igrave; faccio tutto io &mdash; modifico la '
-                 'pagina, la pubblico e avviso i motori.</td></tr>' % GRIGIO)
-        for p in proposte:
-            r.append(_blocco(p, gettoni.get(p["ident"])))
+    # ---------------------------------------------------- in cima: il resoconto
+    r.append(blocco_resoconto(esito))
 
-        pagine, viste = [], set()
-        for p in proposte:
-            if p["pagina"] not in viste:
-                viste.add(p["pagina"])
-                pagine.append(p["pagina"])
-        r.append('<tr><td style="padding:26px 0 0;font-size:15px;color:%s;line-height:1.7;">'
-                 '<strong style="color:%s;">Da fare a mano, se vuoi.</strong><br>'
-                 'Il clic su &laquo;Richiedi indicizzazione&raquo; di Google vuole il browser '
-                 'aperto, quindi non lo posso fare io. Uno per pagina, dopo che la modifica '
-                 '&egrave; online:<br>%s</td></tr>'
-                 % (GRIGIO, INCHIOSTRO,
-                    "<br>".join('<a href="%s" style="color:%s;">Richiedi indicizzazione per %s</a>'
-                                % (_s(_indicizzazione(u)), VERDE,
-                                   _s(u.replace(C.SITO, "") or "/")) for u in pagine)))
+    # ---------------------------------------------------- sotto: le proposte numerate
+    r.append('<tr><td style="padding:34px 0 0;font-size:20px;font-weight:700;color:%s;">'
+             '%s</td></tr>'
+             % (INCHIOSTRO,
+                ("%d propost%s da approvare" % (len(proposte), "a" if len(proposte) == 1 else "e"))
+                if proposte else "Niente da proporre"))
+    if not proposte:
+        r.append('<tr><td style="padding:14px 0 0;">%s</td></tr>' % _scatola(
+            '<p style="margin:0;font-size:16px;color:%s;line-height:1.6;">'
+            'Questa settimana non ho trovato ricerche nuove da intercettare che non fossero '
+            'gi&agrave; state proposte o scartate.</p>' % INCHIOSTRO))
+    else:
+        r.append('<tr><td style="padding:6px 0 0;font-size:15px;color:%s;line-height:1.6;">'
+                 'Ognuna aggiunge le parole con cui la gente cerca. Niente prezzi e niente dati '
+                 'tecnici: quelli restano come sono. Sul tuo s&igrave; faccio tutto io &mdash; '
+                 'modifico la pagina, la pubblico e avviso i motori.</td></tr>' % GRIGIO)
+        for n, p in enumerate(proposte, 1):
+            r.append(_blocco(p, gettoni.get(p["ident"]), numero=n))
 
     r.append('<tr><td style="padding:24px 0 0;font-size:12px;color:%s;line-height:1.6;">'
              'Niente va online senza il tuo s&igrave;. Per fermare tutto: un file '
              '<code>agente-indicizzazione/stato/ferma</code> nel repository.</td></tr>' % GRIGIO)
     r.append('</table></td></tr></table></body></html>')
-    return oggetto_proposte(proposte), "".join(r)
+    return oggetto_email(proposte, esito), "".join(r)

@@ -1,11 +1,29 @@
 # -*- coding: utf-8 -*-
-"""Prove dell'email delle proposte: i pulsanti, i gettoni, lo scappamento dell'HTML."""
+"""Prove dell'unica email del lunedi': il resoconto in cima, le proposte sotto.
+
+Dall'1/12/2026 il settimanale manda una email sola invece di due, quindi qui si prova anche
+che il resoconto del controllo ci sia, che un controllo mancante venga dichiarato e che le
+proposte siano numerate.
+"""
 import re, unittest
 
 import posta as M
 import proposte as P
 
 SITO = "https://concessionariovelecoitalia.it"
+
+
+def esito(problemi=None, note=None, righe=None, data="2026-12-01", **altro):
+    """Un esito di controllo settimanale come lo scrive `settimanale.py` nello storico."""
+    d = {"data": data, "tipo": "settimanale", "pagine": 24, "indicizzate": 22,
+         "problemi": problemi if problemi is not None else [],
+         "note": note if note is not None else [],
+         "righe": righe if righe is not None else [
+             "Indicizzazione: 22 pagine su 24 sono su Google.",
+             "Ricerca Google dal 21/11 al 27/11: 18 clic (-21,7%) e 1395 impressioni (-4,7%) "
+             "rispetto alla settimana prima, posizione media 10,8."]}
+    d.update(altro)
+    return d
 
 
 def proposta(ident="2026-12-01-abcdef12", testo="<p>Siamo rivenditori ufficiali Veleco.</p>",
@@ -45,7 +63,7 @@ class ProveEmail(unittest.TestCase):
     def corpo(self, proposte=None, gettoni=None):
         proposte = proposte if proposte is not None else [proposta()]
         gettoni = gettoni or {p["ident"]: "gett%d" % i for i, p in enumerate(proposte)}
-        return M.email_proposte(proposte, gettoni)[1]
+        return M.email_settimanale(proposte, gettoni, esito())[1]
 
     def prova_c_e_la_ricerca_con_i_suoi_numeri(self):
         c = self.corpo()
@@ -110,29 +128,34 @@ class ProveEmail(unittest.TestCase):
         self.assertIn("Cosa fa", c)
 
     def prova_senza_proposte_non_e_un_email_vuota(self):
-        oggetto, c = M.email_proposte([], {})
+        oggetto, c = M.email_settimanale([], {}, esito())
         self.assertIn("niente da proporre", c.lower())
         self.assertIn("niente", oggetto.lower())
+        # il resoconto c'e' comunque: e' la parte che non dipende dalle proposte
+        self.assertIn("Cosa ho analizzato", c)
+        self.assertIn("22 pagine su 24", c)
 
     def prova_una_proposta_senza_gettone_non_mostra_pulsanti(self):
-        c = M.email_proposte([proposta()], {})[1]
+        c = M.email_settimanale([proposta()], {}, esito())[1]
         self.assertNotIn("/ok/", c)
 
-    def prova_i_link_per_chiedere_l_indicizzazione(self):
-        c = self.corpo()
-        self.assertIn("search.google.com/search-console", c)
-        self.assertIn("Richiedi indicizzazione", c)
+    def prova_niente_altro_oltre_resoconto_e_proposte(self):
+        """Maurizio, 1/12/2026: «in cima il resoconto, sotto le proposte. Niente altro.»
 
-    def prova_un_link_di_indicizzazione_per_pagina_senza_doppioni(self):
-        c = self.corpo([proposta(ident="a", pagina="/x/"), proposta(ident="b", pagina="/x/")])
-        self.assertEqual(c.count("search.google.com/search-console"), 1)
+        Il blocco dei link «Richiedi indicizzazione» di Search Console stava qui e e' stato
+        tolto: era la terza cosa nell'email.
+        """
+        c = self.corpo()
+        self.assertNotIn("search.google.com/search-console", c)
+        self.assertNotIn("Richiedi indicizzazione", c)
 
     def prova_dice_quando_scade(self):
-        self.assertIn("2026-12-08", self.corpo())
+        """Anche la scadenza si legge: «martedì 8 dicembre», non «2026-12-08»."""
+        self.assertIn("8 dicembre", self.corpo())
 
     def prova_l_oggetto_dice_quante_sono(self):
-        o = M.email_proposte([proposta(ident="a"), proposta(ident="b")],
-                             {"a": "g1", "b": "g2"})[0]
+        o = M.email_settimanale([proposta(ident="a"), proposta(ident="b")],
+                                {"a": "g1", "b": "g2"}, esito())[0]
         self.assertIn("2", o)
 
     def prova_nessun_gettone_in_chiaro_nel_registro(self):
@@ -184,17 +207,131 @@ class ProveLeggibilita(unittest.TestCase):
     def prova_leggibile_toglie_i_tag(self):
         self.assertEqual(M.leggibile("<p>Ciao <strong>mondo</strong></p>"), "Ciao mondo")
 
+    def prova_leggibile_butta_via_la_decorazione(self):
+        """Il «+» del pulsantino delle domande frequenti non va in mezzo alla frase."""
+        d = ('<summary class="faq-q">Questo &egrave; il sito ufficiale Veleco? '
+             '<span class="plus" aria-hidden="true">+</span></summary>'
+             '<div class="faq-a">Qui la risposta.</div>')
+        self.assertEqual(M.leggibile(d), "Questo è il sito ufficiale Veleco? Qui la risposta.")
+
     def prova_nell_email_la_frase_si_legge(self):
-        c = M.email_proposte([proposta(testo=self.CON_ENTITA)], {"2026-12-01-abcdef12": "g"})[1]
+        c = M.email_settimanale([proposta(testo=self.CON_ENTITA)],
+                                {"2026-12-01-abcdef12": "g"}, esito())[1]
         self.assertIn("Non c’è una rete di negozi", c)
 
     def prova_nell_email_c_e_anche_il_codice_esatto(self):
-        c = M.email_proposte([proposta(testo=self.CON_ENTITA)], {"2026-12-01-abcdef12": "g"})[1]
+        c = M.email_settimanale([proposta(testo=self.CON_ENTITA)],
+                                {"2026-12-01-abcdef12": "g"}, esito())[1]
         self.assertIn("&amp;rsquo;", c)        # il codice, scappato per mostrarlo
 
     def prova_una_sostituzione_si_chiama_sostituzione(self):
         p = proposta(tipo="titolo", testo="<title>Nuovo</title>")
         p["prima"] = "<title>Vecchio</title>"
-        c = M.email_proposte([p], {p["ident"]: "g"})[1]
+        c = M.email_settimanale([p], {p["ident"]: "g"}, esito())[1]
         self.assertIn("Sostituisce", c)
         self.assertNotIn("Va subito prima di", c)
+
+class ProveResoconto(unittest.TestCase):
+    """Il resoconto in cima: una sola email, non due (deciso da Maurizio l'1/12/2026)."""
+
+    def corpo(self, e, proposte=None):
+        proposte = proposte if proposte is not None else [proposta()]
+        gettoni = {p["ident"]: "gett%d" % i for i, p in enumerate(proposte)}
+        return M.email_settimanale(proposte, gettoni, e)[1]
+
+    def prova_il_resoconto_sta_sopra_le_proposte(self):
+        c = self.corpo(esito())
+        self.assertLess(c.index("Cosa ho analizzato"), c.index("da approvare"))
+
+    def prova_ci_sono_le_righe_del_quadro(self):
+        c = self.corpo(esito())
+        self.assertIn("22 pagine su 24 sono su Google", c)
+        self.assertIn("18 clic", c)
+
+    def prova_tutto_a_posto_quando_non_ci_sono_problemi(self):
+        self.assertIn("Tutto a posto", self.corpo(esito()))
+
+    def prova_i_problemi_si_vedono_con_la_loro_gravita(self):
+        c = self.corpo(esito(problemi=[["media", "2 pagine non sono indicizzate",
+                                        "https://x/contatti/\n    Google non l'ha letta."]]))
+        self.assertIn("DA GUARDARE", c)
+        self.assertIn("2 pagine non sono indicizzate", c)
+        self.assertIn("Google non l&#x27;ha letta.", c)
+        self.assertIn("1 cosa da sistemare", c)
+        self.assertNotIn("Tutto a posto", c)
+
+    def prova_i_gravi_vengono_prima(self):
+        c = self.corpo(esito(problemi=[["bassa", "cosa minore", ""],
+                                       ["alta", "cosa grave", ""]]))
+        self.assertLess(c.index("cosa grave"), c.index("cosa minore"))
+        self.assertIn("di cui 1 grave", c)
+
+    def prova_le_note_dicono_cosa_non_ho_potuto_controllare(self):
+        c = self.corpo(esito(note=["PageSpeed per /: codice 429"]))
+        self.assertIn("Non ho potuto controllare", c)
+        self.assertIn("codice 429", c)
+
+    def prova_senza_controllo_l_email_parte_e_lo_dichiara(self):
+        """Un pezzo che manca dichiarato e' meglio di un pezzo che manca in silenzio."""
+        c = self.corpo(None)
+        self.assertIn("il resoconto", c.lower())
+        self.assertIn("non e", c.lower())
+        # le proposte ci sono comunque
+        self.assertIn("/ok/gett0", c)
+
+    def prova_il_fermo_si_vede_in_cima(self):
+        e = esito(fermo=True, righe=["FERMO: c'e' il file agente-indicizzazione/stato/ferma "
+                                     "(prova). Non ho toccato niente."])
+        c = self.corpo(e, proposte=[])
+        self.assertIn("Non ho toccato niente", c)
+
+    def prova_la_data_si_legge(self):
+        self.assertIn("martedì 1 dicembre", self.corpo(esito(data="2026-12-01")))
+        self.assertEqual(M.data_lunga("2026-11-30"), "lunedì 30 novembre")
+
+    def prova_una_data_storta_non_fa_saltare_niente(self):
+        self.assertEqual(M.data_lunga("domani"), "domani")
+        self.assertIn("Cosa ho analizzato", self.corpo(esito(data="domani")))
+
+
+class ProveNumerazione(unittest.TestCase):
+    """«Sotto le proposte numerate»: il numero si vede, e segue l'ordine dell'elenco."""
+
+    def prova_le_proposte_sono_numerate(self):
+        p = [proposta(ident="a", query="prima"), proposta(ident="b", query="seconda"),
+             proposta(ident="c", query="terza")]
+        c = M.email_settimanale(p, {x["ident"]: "g" + x["ident"] for x in p}, esito())[1]
+        for n in ("1.", "2.", "3."):
+            self.assertIn("%s</strong>" % n, c)
+        self.assertLess(c.index("prima"), c.index("seconda"))
+
+    def prova_ogni_proposta_dice_perche(self):
+        c = M.email_settimanale([proposta()], {"2026-12-01-abcdef12": "g"}, esito())[1]
+        self.assertIn("Perch", c)
+        self.assertIn("veleco rivenditori", c)
+
+
+class ProveOggetto(unittest.TestCase):
+    """Un oggetto solo per una email sola: prima quello che Maurizio deve fare."""
+
+    def prova_con_le_proposte_l_oggetto_parla_di_quelle(self):
+        o = M.oggetto_email([proposta(ident="a"), proposta(ident="b")], esito())
+        self.assertIn("2 proposte da approvare", o)
+
+    def prova_una_proposta_sola_porta_la_ricerca_nell_oggetto(self):
+        o = M.oggetto_email([proposta()], esito())
+        self.assertIn("veleco rivenditori", o)
+
+    def prova_un_problema_grave_si_aggiunge_in_coda(self):
+        o = M.oggetto_email([proposta()], esito(problemi=[["alta", "x", ""]]))
+        self.assertIn("1 problema grave", o)
+        self.assertLess(o.index("approvare"), o.index("grave"))
+
+    def prova_senza_proposte_l_oggetto_parla_del_controllo(self):
+        self.assertIn("tutto a posto", M.oggetto_email([], esito()))
+        self.assertIn("2 da sistemare",
+                      M.oggetto_email([], esito(problemi=[["media", "a", ""],
+                                                          ["bassa", "b", ""]])))
+
+    def prova_senza_controllo_l_oggetto_lo_dice(self):
+        self.assertIn("non riuscito", M.oggetto_email([], None))

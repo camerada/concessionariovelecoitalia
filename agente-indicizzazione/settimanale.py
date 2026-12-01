@@ -7,7 +7,15 @@
 4. clic e impressioni rispetto alla settimana prima
 5. per le pagine non indicizzate: causa probabile e cosa correggere
 
-Uso:  python3 -I agente-indicizzazione/settimanale.py
+Uso:  python3 -I agente-indicizzazione/settimanale.py              il controllo
+      python3 -I agente-indicizzazione/settimanale.py --occasioni  cosa si potrebbe proporre
+      python3 -I agente-indicizzazione/settimanale.py --proponi    l'email, resoconto + proposte
+      python3 -I agente-indicizzazione/settimanale.py --email      l'email col solo resoconto
+
+Dall'1/12/2026 il lunedi' parte UNA email sola: il controllo gira per primo e scrive lo
+storico, poi `--proponi` (o `--email`, se non c'e' niente da proporre) ci mette in cima il
+resoconto di quello che ha analizzato. Il resoconto tecnico di `resoconto.py` resta al
+giornaliero.
 """
 import datetime, json, os, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -66,6 +74,22 @@ SPIEGAZIONI = {
 }
 
 
+def per_cento(v):
+    """«-21,7%» invece di «-21.7%»: la riga la legge Maurizio, non un registro."""
+    if v is None:
+        return "non confrontabile"
+    return ("%+.1f%%" % v).replace(".", ",")
+
+
+def giorno_breve(iso):
+    """«2026-11-21» diventa «21/11»."""
+    try:
+        d = datetime.date.fromisoformat(str(iso))
+    except Exception:
+        return str(iso)
+    return "%d/%d" % (d.day, d.month)
+
+
 def settimana(fine, giorni=7):
     f = datetime.date.fromisoformat(fine)
     return (f - datetime.timedelta(days=giorni - 1)).isoformat(), f.isoformat()
@@ -83,6 +107,30 @@ def totali(tok, inizio, fine):
 
 RADICE_SITO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            "public_html")
+
+
+def ultimo_controllo_di_oggi():
+    """L'esito del controllo settimanale di oggi, se c'e' gia' nello storico.
+
+    Serve all'unica email del lunedi': il resoconto in cima e' quello del controllo girato
+    poco prima. Se il controllo non e' girato, o e' di un altro giorno, torna `None` e l'email
+    dichiara che il resoconto manca invece di mostrarne uno vecchio.
+    """
+    percorso = os.path.join(C.STATO, "storico.jsonl")
+    if not os.path.exists(percorso):
+        return None
+    ultimo = None
+    with open(percorso, encoding="utf-8") as f:
+        for riga in f:
+            if not riga.strip():
+                continue
+            try:
+                d = json.loads(riga)
+            except Exception:
+                continue
+            if d.get("tipo") == "settimanale" and d.get("data") == C.oggi():
+                ultimo = d
+    return ultimo
 
 
 def mostra_occasioni():
@@ -120,10 +168,26 @@ def proponi():
         print(json.dumps({"errore": "candidati illeggibili: %s" % e}))
         return 1
     r = E.componi_proposte(candidati, C.oggi(), RADICE_SITO)
-    oggetto, corpo = M.email_proposte(r["proposte"], r["gettoni"])
+    esito = ultimo_controllo_di_oggi()
+    oggetto, corpo = M.email_settimanale(r["proposte"], r["gettoni"], esito)
     print(json.dumps({"oggetto": oggetto, "corpo": corpo,
                       "da_caricare": r["da_caricare"], "note": r["note"],
-                      "proposte": [p["ident"] for p in r["proposte"]]},
+                      "proposte": [p["ident"] for p in r["proposte"]],
+                      "resoconto_in_cima": esito is not None},
+                     ensure_ascii=False, indent=1))
+    return 0
+
+
+def solo_email():
+    """`--email`: l'unica email col solo resoconto, quando non c'e' niente da proporre.
+
+    Serve perche' l'email del lunedi' parte sempre, anche nelle settimane senza proposte: il
+    resoconto di quello che ho analizzato c'e' comunque.
+    """
+    esito = ultimo_controllo_di_oggi()
+    oggetto, corpo = M.email_settimanale([], {}, esito)
+    print(json.dumps({"oggetto": oggetto, "corpo": corpo, "da_caricare": [], "note": [],
+                      "proposte": [], "resoconto_in_cima": esito is not None},
                      ensure_ascii=False, indent=1))
     return 0
 
@@ -133,6 +197,8 @@ def main():
         return mostra_occasioni()
     if "--proponi" in sys.argv:
         return proponi()
+    if "--email" in sys.argv:
+        return solo_email()
 
     if C.fermo():
         print(json.dumps({"data": C.oggi(), "tipo": "settimanale", "fermo": True,
@@ -187,14 +253,14 @@ def main():
     if fuori:
         problemi.append(("alta" if len(fuori) > len(pagine) / 3 else "media",
                          "%d pagine non sono indicizzate" % len(fuori),
-                         "\n  ".join("%s\n    %s\n    -> %s" % (v["url"], v["perche"], v["cosa_fare"])
-                                     for v in fuori)))
+                         "\n".join("%s\n    %s\n    -> %s" % (v["url"], v["perche"], v["cosa_fare"])
+                                   for v in fuori)))
 
     # usabilita' mobile, dalla stessa ispezione
     male = [v["url"] for v in indicizzate + fuori if v.get("mobile") not in (None, "PASS", "VERDICT_UNSPECIFIED")]
     if male:
         problemi.append(("media", "%d pagine con problemi di usabilita' mobile" % len(male),
-                         "\n  ".join(male)))
+                         "\n".join(male)))
 
     # ------------------------------------------------- 2. sitemap inviata
     d, err = C.gsc(tok, BASE + "/sitemaps")
@@ -258,9 +324,12 @@ def main():
         andamento = {"settimana": [i1, f1], "precedente": [i0, f0], "ora": a, "prima": b,
                      "variazione_clic": delta(a["clic"], b["clic"]),
                      "variazione_impressioni": delta(a["impressioni"], b["impressioni"])}
-        righe.append("Ricerca Google %s-%s: %d clic (%s%%) e %d impressioni (%s%%) rispetto alla settimana prima."
-                     % (i1[5:], f1[5:], a["clic"], andamento["variazione_clic"],
-                        a["impressioni"], andamento["variazione_impressioni"]))
+        righe.append("Ricerca Google dal %s al %s: %d clic (%s) e %d impressioni (%s) rispetto "
+                     "alla settimana prima, posizione media %s."
+                     % (giorno_breve(i1), giorno_breve(f1),
+                        a["clic"], per_cento(andamento["variazione_clic"]),
+                        a["impressioni"], per_cento(andamento["variazione_impressioni"]),
+                        str(a["posizione"]).replace(".", ",")))
         if andamento["variazione_clic"] is not None and andamento["variazione_clic"] <= -30:
             problemi.append(("media", "I clic da Google sono calati del %s%%" % abs(andamento["variazione_clic"]),
                              "Da %d a %d clic. Con numeri piccoli puo' essere rumore: "

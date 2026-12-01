@@ -21,8 +21,11 @@ tutti e due i ritmi escono subito senza toccare niente e lo scrivono nel resocon
 2. Per ognuna, la sessione scrive la frase (con le parole del sito e la voce di Valentina) e
    `proposte.py` controlla che sia ammissibile: niente prezzi, niente dati tecnici, niente
    pagine legali, e il punto d'inserimento deve esistere una volta sola.
-3. L'email arriva con, per ogni proposta, cosa fa, i numeri della ricerca, la frase che si
-   leggerà sulla pagina, il codice esatto, e un pulsante «Guarda e decidi».
+3. **Una email sola**, il lunedì: in cima il resoconto di quello che il controllo ha
+   analizzato, sotto le proposte numerate, ognuna con cosa fa, **perché** serve (i numeri
+   della ricerca), la frase che si leggerà sulla pagina, il codice esatto e il pulsante
+   «Guarda e decidi». Niente altro. Fino all'1/12/2026 le email erano due, resoconto e
+   proposte separate; Maurizio ne ha chiesta una.
 4. Il pulsante apre `/ok/<gettone>` — che il `.htaccess` serve con `/approva/index.php` senza
    redirect — e quella pagina **rimostra** la proposta e offre i due pulsanti, sì e no: un clic
    dall'email non decide niente, perché i programmi di posta aprono i link da soli.
@@ -83,6 +86,8 @@ pianificata fa il caricamento, l'email e il git. È la stessa divisione di prima
 | Lunedì alle 7:20 | Controllo completo | «Veleco: indicizzazione, controllo settimanale» |
 
 ID: `trig_015hPztDEhEkyZ1XkyGSGMXD` (giornaliero), `trig_019Uezqws1JGS5zwAm1oqM1F` (settimanale).
+Il testo dell'attività settimanale sta anche nel repository, in `prompt-settimanale.md`: se i
+due si discostano vale quello dell'attività, ma il file dice com'è stato pensato.
 
 > **Da sistemare una volta sola:** le due attività sono state create da una sessione cloud e
 > **non portano con sé il connettore Gmail**, quindi la sessione che parte non riesce a mandare
@@ -116,6 +121,17 @@ Arriva a **info@camecomunicazione.it**. In alto c'è «tutto a posto» oppure l'
 problemi in ordine di gravità (GRAVE, DA GUARDARE, MINORE), poi il quadro, i numeri della
 ricerca e come andava nei controlli precedenti.
 
+**Il lunedì il resoconto non viaggia da solo:** sta in cima all'unica email della settimana,
+scritto da `posta.py` in HTML leggibile, e sotto ci sono le proposte. Il formato a macchina da
+scrivere di `resoconto.py` resta al **controllo giornaliero**, che di proposte non ne fa.
+Se il controllo del lunedì non arriva in fondo, l'email parte comunque e dichiara che il
+resoconto manca: un pezzo che manca in silenzio è peggio di un pezzo che manca dichiarato.
+
+Due cose che nell'email **non** ci sono più, da quando è una sola (1/12/2026, «niente altro»):
+i link «Richiedi indicizzazione» di Search Console in fondo alle proposte, e il commento
+scritto a mano dalla sessione in coda al resoconto. Si rimettono cambiando `posta.py` e il
+testo dell'attività pianificata.
+
 ## Lo storico
 
 `stato/storico.jsonl` — una riga per controllo, in ordine di tempo. Si legge così:
@@ -142,9 +158,10 @@ davvero, a riga di comando; se `php` non c'è si saltano.
 
 ## A mano
 
-    # le proposte
+    # le proposte (il controllo va lanciato PRIMA: scrive il resoconto che finisce in cima)
     python3 -I agente-indicizzazione/settimanale.py --occasioni     # cosa si potrebbe proporre
     python3 -I agente-indicizzazione/settimanale.py --proponi < candidati.json
+    python3 -I agente-indicizzazione/settimanale.py --email         # l'email col solo resoconto
     # l'esecuzione, con gli esiti letti da approva/esiti/ con il connettore Hostinger
     python3 -I agente-indicizzazione/giornaliero.py --esegui < esiti.json
     python3 -I agente-indicizzazione/giornaliero.py --confermato <ident> ...
