@@ -2,7 +2,20 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
-## 01/12/2026, notte – L'agente è costruito, ma i 37 commit sono fuori da git
+## 01/12/2026, notte (2) – Lavoro recuperato dal bundle, in git e su `main`
+
+**Fatto.** Maurizio ha ricaricato `agente-propone.bundle` nella conversazione. Bundle verificato (testa `33ba4b9`, chiedeva `bdd1e46`, che c'era), portato dentro su un riferimento di recupero, unito nel ramo senza conflitti (i miei due commit toccavano altri file), **157 prove verdi** fatte girare da me, spinto su GitHub e unito in **`main`** (`eb99a6c`). I sette commit recuperati sono il piano e i sei compiti; in tutto 20 file e 3.032 righe.
+
+**Verificato da me, non preso sulla fiducia**
+- Il giro normale dei due ritmi **non è cambiato**: tutto il nuovo sta dietro le bandiere `--occasioni`, `--proponi`, `--esegui`, `--confermato`. Senza quelle, il controllo delle 7:00 fa quello che faceva prima, più il controllo dell'interruttore di stop e una riga di avviso se un ritmo non gira. Quindi unire in `main` **non ha armato l'agente**.
+- `public_html/approva/index.php` sul server è **identico** a quello del repo (7.582 byte, 162 righe): server e repo allineati. La pagina si comporta come deve (410 col gettone consumato, `aperte/` e `esiti/` negate al web con `Require all denied`).
+
+**Cosa manca per armarlo, in ordine**
+1. **Maurizio**: aprire su claude.ai «Veleco: indicizzazione, controllo settimanale» e attivare **Gmail e Hostinger**. Oggi quell'attività non porta nessun connettore, quindi non potrebbe né mandare l'email delle proposte né leggere il sito. Dall'API non si fa.
+2. **Io, prima di aggiornare i prompt**: leggere `applica.py`, `proposte.py` e `occasioni.py` con i miei occhi. Le prove passano e i freni ci sono per disegno, ma quel codice modificherà pagine vere e non l'ho scritto io.
+3. **Io, dopo**: aggiornare i prompt delle due attività pianificate con le bandiere giuste. Finché non lo faccio, un sì di Maurizio resta lì e non viene eseguito (la pagina di conferma gli dice «la metto online domattina alle 7», che diventa vero solo da quel momento).
+
+## 01/12/2026, notte – L'agente è costruito, ma i 37 commit sono fuori da git *(superata: recuperati)*
 
 **Obiettivo**
 Costruire l'agente deciso stamattina: analizza le parole chiave, prepara al massimo tre proposte a settimana, le manda a Maurizio per email con un pulsante sì e uno no, e **sul sì esegue da sé** (modifica, pubblica, commit, indicizzazione). Non decide niente.
