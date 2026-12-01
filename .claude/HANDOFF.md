@@ -2,6 +2,41 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026 notte (2) – Piano scritto, approvazione dall'email con un clic
+
+**Obiettivo**
+Scrivere il piano di costruzione dell'agente che agisce e partire con l'esecuzione a sottoagenti.
+
+**Decisioni prese (da Maurizio, in questa tornata)**
+- **Esecuzione a sottoagenti**: un sottoagente fresco per ogni compito, un revisore fresco prima del compito dopo.
+- **L'email deve portare pulsanti cliccabili** per confermare quello che l'agente propone, comprese le cose che ritiene da migliorare ma che non fanno parte del suo programma: «così le fa in automatico».
+- **Criterio del clic**: «basta che mi spieghi cosa fa e se ritengo lo approvo». Vale per ogni categoria, prezzi e condizioni compresi. In cambio l'email porta, per ogni riga che cambia, il testo di prima e quello di dopo **scritti per intero**, e una riga marcata quando si tocca un dato commerciale. La mia proposta di tenere prezzi e condizioni solo su GitHub col diff è stata superata da questa.
+
+**Scelte mie (da correggere se non vanno)**
+- La pagina di conferma è in **due passaggi**: il pulsante dell'email porta a una pagina che ripete la spiegazione con un solo «Confermo», e solo quel passaggio scrive. Non è una cautela in più: i client di posta e gli antivirus aprono i link da soli per controllarli, quindi un link che approva al primo caricamento si approverebbe da sé, in silenzio.
+- Codice usa-e-getta per proposta, scadenza a 7 giorni, risposte scritte **fuori da `public_html`** (come faceva `invia.php` della pagina delle domande) e lette dall'agente via `ssh came`, senza nessun secondo endpoint pubblico.
+- Il ritmo mensile parte il giorno 1 alle 7:40 (il progetto prevedeva due ritmi, i `.plist` sono tre).
+
+**Stato attuale**
+- `docs/superpowers/plans/2026-12-01-agente-indicizzazione-azioni.md`, **1431 righe, 11 compiti**. L'undicesimo è quello dei pulsanti e delle proposte.
+- Tre commit sul ramo `claude/gifted-archimedes-hxjkb6`, tutti pushati.
+- **Nessuna riga del codice dell'agente è ancora scritta.** L'esecuzione a sottoagenti non è partita.
+
+**Materiali**
+- `docs/superpowers/plans/2026-12-01-agente-indicizzazione-azioni.md` – il piano
+- `docs/superpowers/specs/2026-12-01-agente-indicizzazione-azioni-design.md` – il progetto approvato
+
+**Punti aperti**
+- Le prove si lanciano con `python3 -I agente-indicizzazione/prove/tutte.py`, **non** con `unittest discover`: nel container non c'è pytest e i metodi si chiamano `prova_*`, che unittest da solo non raccoglie.
+- `seo/fatti.json` non esiste ancora: niente che scrive sul sito parte prima che Maurizio l'abbia approvato.
+- Video di verifica del Merchant Center: solo Maurizio, in showroom. Indipendente da tutto il resto.
+
+**Prossimi passi**
+1. Esecuzione a sottoagenti dal compito 1 (lanciatore delle prove, `seo/fatti.json`, `fatti.py`).
+2. Far approvare `seo/fatti.json`.
+3. Compiti 2-8, poi l'11 (pulsanti), poi il 9 (i tre ritmi e launchd), poi il 10 (guardiano).
+4. Maurizio: clone sul Mac, `~/.veleco/ambiente.sh`, prova a mano, `launchctl`.
+
 ## 01/12/2026 notte – Progetto dell'agente APPROVATO, si passa al piano
 
 **Obiettivo**
