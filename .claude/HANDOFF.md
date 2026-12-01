@@ -2,6 +2,36 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 01/12/2026, notte (11) – Terza sezione: le pagine da far indicizzare
+
+**Chiesto da Maurizio:** «deve indicizzare anche le pagine. Search Console, indicizzare le
+pagine. Il browser aperto o lo fa da terminale, non so.»
+
+**Risposta, verificata:** da terminale **non si può**. Per le pagine normali Google non ha
+nessuna API — l'Indexing API vale solo per annunci di lavoro e dirette (documentazione Google,
+ricontrollata l'1/12/2026) — e il pulsante «Richiedi indicizzazione» di Search Console non ha
+un equivalente da chiamare. Serve il clic di una persona collegata. Bing e Yandex invece sono
+già automatici da sempre, con IndexNow nel controllo giornaliero.
+
+**Quindi l'email ha una terza sezione, «Da far indicizzare: serve un clic tuo»:** un link per
+pagina che apre Search Console già sull'ispezione giusta. Ci finiscono le pagine che Google non
+ha (dal controllo di stamattina, col motivo scritto) e quelle che cambiano se Maurizio approva
+una proposta di quell'email. Se non c'è niente da chiedere, la sezione non compare.
+Nell'anteprima sono quattro: `/contatti/`, `/privacy-policy/`, `/` e `/modelli-veleco/`.
+
+Aggiunto anche a `giornaliero.py --confermato`: dopo aver applicato una proposta restituisce
+`da_indicizzare` con lo stesso link, da mettere nel messaggio a Maurizio.
+
+206 prove verdi (erano 200). Due prove sistemate: quella del «niente altro» ora controlla che
+le sezioni siano **tre** e che non ci sia nient'altro; l'altra contava il link senza tener
+conto che nell'HTML la `&` diventa `&amp;`.
+
+Testo dell'attività settimanale aggiornato di conseguenza (dichiara la terza sezione, se no una
+sessione futura la toglierebbe credendo di rispettare il «niente altro»).
+
+**Mobility scooter:** Maurizio ha detto di lasciar perdere per ora («non so se ci servono tutte
+queste visualizzazioni»). Resta scritto in (10) com'è la situazione, se un giorno si riprende.
+
 ## 01/12/2026, notte (10) – Fatto tutto: attività aggiornata e ramo unito in main
 
 Maurizio ha detto di procedere, e le due cose che mancavano sono fatte.

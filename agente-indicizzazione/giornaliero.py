@@ -12,6 +12,7 @@ import json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comune as C
 import esecuzione as E
+import posta as M
 import proposte as P
 
 AMBITO = "https://www.googleapis.com/auth/webmasters"
@@ -96,7 +97,10 @@ def esegui():
 def confermato(identificativi):
     """`--confermato`: i file sono online, quindi adesso le proposte sono applicate.
 
-    Da qui parte anche IndexNow per le pagine toccate.
+    Da qui parte anche IndexNow per le pagine toccate, che copre Bing e Yandex. Per Google non
+    c'e' niente da chiamare: l'Indexing API vale solo per annunci di lavoro e dirette, quindi
+    `da_indicizzare` da' il link che apre Search Console sulla pagina giusta, da mettere nel
+    messaggio a Maurizio: il pulsante «Richiedi indicizzazione» lo premera' lui.
     """
     fatti = E.conferma_caricamento(identificativi)
     pagine = []
@@ -104,8 +108,11 @@ def confermato(identificativi):
         if v.get("ident") in fatti and v.get("pagina"):
             pagine.append(v["pagina"])
     problemi, note = [], []
-    esiti = indexnow(sorted(set(pagine)), problemi, note) if pagine else []
+    toccate = sorted(set(pagine))
+    esiti = indexnow(toccate, problemi, note) if toccate else []
     print(json.dumps({"applicate": fatti, "indexnow": esiti,
+                      "da_indicizzare": [{"pagina": u, "link": M.link_indicizzazione(u)}
+                                         for u in toccate],
                       "problemi": problemi, "note": note}, ensure_ascii=False, indent=1))
     return 0
 

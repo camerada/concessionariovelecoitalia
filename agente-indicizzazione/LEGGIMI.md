@@ -127,10 +127,22 @@ scrivere di `resoconto.py` resta al **controllo giornaliero**, che di proposte n
 Se il controllo del lunedì non arriva in fondo, l'email parte comunque e dichiara che il
 resoconto manca: un pezzo che manca in silenzio è peggio di un pezzo che manca dichiarato.
 
-Due cose che nell'email **non** ci sono più, da quando è una sola (1/12/2026, «niente altro»):
-i link «Richiedi indicizzazione» di Search Console in fondo alle proposte, e il commento
-scritto a mano dalla sessione in coda al resoconto. Si rimettono cambiando `posta.py` e il
-testo dell'attività pianificata.
+**La terza sezione: «Da far indicizzare»** (1/12/2026 sera, chiesta da Maurizio: «deve
+indicizzare anche le pagine»). In fondo all'email, un link per pagina che apre Search Console
+già sull'ispezione giusta; il pulsante «Richiedi indicizzazione» è in alto a destra e lo preme
+lui. Ci finiscono le pagine che Google non ha (dal controllo di stamattina, col motivo) e
+quelle che cambiano se approva una proposta di quell'email. Se non c'è niente da chiedere, la
+sezione non compare.
+
+Perché non lo fa l'agente da sé: **per le pagine normali Google non ha nessuna API**.
+L'Indexing API vale solo per annunci di lavoro e dirette, e il pulsante di Search Console non
+ha un equivalente da chiamare. A Bing e Yandex invece ci pensa il controllo giornaliero da
+solo, con IndexNow. Dopo che una proposta è stata applicata, `giornaliero.py --confermato`
+restituisce anche `da_indicizzare`, con lo stesso link per le pagine toccate.
+
+Una cosa che nell'email **non** c'è più, da quando è una sola (1/12/2026, «niente altro»): il
+commento scritto a mano dalla sessione in coda al resoconto. Si rimette cambiando il testo
+dell'attività pianificata.
 
 ## Lo storico
 

@@ -4,8 +4,9 @@
 Fino all'1/12/2026 il settimanale mandava due email, il resoconto tecnico da `resoconto.py` e
 le proposte da qui. Maurizio ne vuole **una sola**: «in cima il resoconto di quello che
 l'agente ha analizzato, sotto le proposte numerate, ognuna col suo perche' e il suo pulsante.
-Niente altro.» Da qui le due parti di questo file: `blocco_resoconto` e i blocchi delle
-proposte.
+Niente altro.» La sera stessa ha aggiunto la terza sezione: «deve indicizzare anche le
+pagine». Da qui le tre parti di questo file: `blocco_resoconto`, i blocchi delle proposte e
+`blocco_indicizzazione`.
 
 Il criterio di Maurizio sulle proposte e' «basta che mi spieghi cosa fa e se ritengo lo
 approvo», quindi ogni proposta ha il suo numero, una riga che dice cosa fa, una che dice
@@ -14,7 +15,7 @@ di conferma.
 
 Il gettone in chiaro vive solo qui e nel link: nel registro va la sua impronta.
 """
-import datetime, hashlib, html as modulo_html, json, os, re, secrets, sys
+import datetime, hashlib, html as modulo_html, json, os, re, secrets, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comune as C
 
@@ -255,6 +256,63 @@ def blocco_resoconto(esito):
     return "".join(r)
 
 
+def _indicizzazione(pagina):
+    """Il link che apre Search Console sull'ispezione di quella pagina, col pulsante
+    «Richiedi indicizzazione» pronto da premere.
+
+    Google non ha nessuna API per chiedere l'indicizzazione di una pagina normale: l'Indexing
+    API vale solo per annunci di lavoro e dirette. Quindi il clic lo deve fare una persona
+    collegata a Search Console, e l'unica cosa utile che l'agente puo' fare e' portarla sul
+    posto giusto in un clic. A Bing e Yandex ci pensa lui da se', con IndexNow, ogni giorno.
+    """
+    return "https://search.google.com/search-console/inspect?resource_id=%s&id=%s" % (
+        urllib.parse.quote(C.GSC, safe=""), urllib.parse.quote(pagina, safe=""))
+
+
+# Lo stesso link serve al giornaliero, dopo che ha applicato una proposta: nome pubblico.
+link_indicizzazione = _indicizzazione
+
+
+def blocco_indicizzazione(proposte, esito=None):
+    """Le pagine da far indicizzare a mano, una per riga, col link che apre Search Console.
+
+    Ci stanno per due motivi: Google non ha la pagina (lo dice il controllo di stamattina),
+    oppure la pagina cambia se Maurizio approva una proposta di questa email, e conviene che
+    Google la rilegga. Se non c'e' niente da chiedere la sezione non compare.
+    """
+    motivi = {}
+    for v in ((esito or {}).get("non_indicizzate") or []):
+        u = v.get("url")
+        if u:
+            motivi[u] = "Google non ce l&rsquo;ha: %s" % _s(v.get("stato") or "motivo non chiaro")
+    for prop in proposte:
+        u = prop.get("pagina")
+        if u and u not in motivi:
+            motivi[u] = "cambia se approvi, e Google deve rileggerla"
+    if not motivi:
+        return ""
+
+    r = ['<tr><td style="padding:34px 0 0;font-size:20px;font-weight:700;color:%s;">'
+         'Da far indicizzare: serve un clic tuo</td></tr>' % INCHIOSTRO]
+    r.append('<tr><td style="padding:6px 0 0;font-size:15px;color:%s;line-height:1.6;">'
+             '&Egrave; l&rsquo;unico pezzo che non posso fare io: per le pagine normali Google '
+             'non ha nessuna API, e il pulsante &laquo;Richiedi indicizzazione&raquo; lo deve '
+             'premere chi e&rsquo; collegato a Search Console. Ogni link qui sotto apre la '
+             'pagina giusta: il pulsante e&rsquo; in alto a destra. A Bing e Yandex ci penso io '
+             'ogni giorno.</td></tr>' % GRIGIO)
+    dentro = ['<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
+              'width="100%">']
+    for u, motivo in motivi.items():
+        dentro.append('<tr><td style="padding:0 0 10px;font-size:15px;line-height:1.6;">'
+                      '<a href="%s" style="color:%s;font-weight:600;text-decoration:none;">'
+                      '%s</a><span style="color:%s;"> &mdash; %s</span></td></tr>'
+                      % (_s(_indicizzazione(u)), VERDE, _s(u.replace(C.SITO, "") or "/"),
+                         GRIGIO, motivo))
+    dentro.append('</table>')
+    r.append('<tr><td style="padding:14px 0 0;">%s</td></tr>' % _scatola("".join(dentro)))
+    return "".join(r)
+
+
 def _blocco(proposta, g, numero=None):
     percorso = proposta["pagina"].replace(C.SITO, "") or "/"
     r = []
@@ -369,6 +427,9 @@ def email_settimanale(proposte, gettoni, esito=None):
                  'modifico la pagina, la pubblico e avviso i motori.</td></tr>' % GRIGIO)
         for n, p in enumerate(proposte, 1):
             r.append(_blocco(p, gettoni.get(p["ident"]), numero=n))
+
+    # ------------------------------------------- le pagine da far indicizzare a mano
+    r.append(blocco_indicizzazione(proposte, esito))
 
     r.append('<tr><td style="padding:24px 0 0;font-size:12px;color:%s;line-height:1.6;">'
              'Niente va online senza il tuo s&igrave;. Per fermare tutto: un file '

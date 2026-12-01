@@ -5,7 +5,7 @@ Dall'1/12/2026 il settimanale manda una email sola invece di due, quindi qui si 
 che il resoconto del controllo ci sia, che un controllo mancante venga dichiarato e che le
 proposte siano numerate.
 """
-import re, unittest
+import re, unittest, urllib.parse
 
 import posta as M
 import proposte as P
@@ -139,15 +139,18 @@ class ProveEmail(unittest.TestCase):
         c = M.email_settimanale([proposta()], {}, esito())[1]
         self.assertNotIn("/ok/", c)
 
-    def prova_niente_altro_oltre_resoconto_e_proposte(self):
+    def prova_niente_altro_oltre_le_tre_sezioni(self):
         """Maurizio, 1/12/2026: «in cima il resoconto, sotto le proposte. Niente altro.»
 
-        Il blocco dei link «Richiedi indicizzazione» di Search Console stava qui e e' stato
-        tolto: era la terza cosa nell'email.
+        La sera dell'1/12 ha aggiunto la terza sezione: «deve indicizzare anche le pagine».
+        Quindi l'email ha resoconto, proposte e i link a Search Console, e nient'altro: niente
+        commenti scritti a mano, niente consigli, niente secondo resoconto tecnico.
         """
         c = self.corpo()
-        self.assertNotIn("search.google.com/search-console", c)
-        self.assertNotIn("Richiedi indicizzazione", c)
+        self.assertNotIn("La lettura del luned", c)
+        self.assertNotIn("Core Web Vitals", c)
+        for sezione in ("Cosa ho analizzato", "da approvare", "Da far indicizzare"):
+            self.assertIn(sezione, c)
 
     def prova_dice_quando_scade(self):
         """Anche la scadenza si legge: «martedì 8 dicembre», non «2026-12-08»."""
@@ -335,3 +338,45 @@ class ProveOggetto(unittest.TestCase):
 
     def prova_senza_controllo_l_oggetto_lo_dice(self):
         self.assertIn("non riuscito", M.oggetto_email([], None))
+
+
+class ProveIndicizzazione(unittest.TestCase):
+    """La sezione «Da far indicizzare»: Google non ha un'API per le pagine normali, quindi
+    l'email deve portare Maurizio sul posto giusto in un clic."""
+
+    def prova_elenca_le_pagine_che_google_non_ha(self):
+        e = esito(non_indicizzate=[{"url": SITO + "/contatti/", "stato": "Discovered - currently not indexed"},
+                                   {"url": SITO + "/privacy-policy/", "stato": "URL is unknown to Google"}])
+        _, corpo = M.email_settimanale([], {}, e)
+        self.assertIn("Da far indicizzare", corpo)
+        self.assertIn("/contatti/", corpo)
+        self.assertIn("/privacy-policy/", corpo)
+        self.assertIn("search.google.com/search-console/inspect", corpo)
+
+    def prova_il_link_punta_alla_pagina_giusta(self):
+        link = M.link_indicizzazione(SITO + "/contatti/")
+        self.assertIn("resource_id=sc-domain%3A", link)
+        self.assertIn(urllib.parse.quote(SITO + "/contatti/", safe=""), link)
+
+    def prova_ci_sono_anche_le_pagine_delle_proposte(self):
+        _, corpo = M.email_settimanale([proposta()], {}, esito())
+        self.assertIn("Da far indicizzare", corpo)
+        self.assertIn("cambia se approvi", corpo)
+
+    def prova_una_pagina_non_compare_due_volte(self):
+        p = proposta(pagina="/contatti/")
+        e = esito(non_indicizzate=[{"url": SITO + "/contatti/", "stato": "Discovered - currently not indexed"}])
+        _, corpo = M.email_settimanale([p], {}, e)
+        chiave = "id=" + urllib.parse.quote(SITO + "/contatti/", safe="")
+        self.assertEqual(corpo.count(chiave), 1)
+        self.assertIn("Google non ce l", corpo)
+
+    def prova_senza_niente_da_chiedere_la_sezione_non_compare(self):
+        _, corpo = M.email_settimanale([], {}, esito())
+        self.assertNotIn("Da far indicizzare", corpo)
+
+    def prova_dice_perche_non_lo_fa_da_se(self):
+        e = esito(non_indicizzate=[{"url": SITO + "/contatti/", "stato": "Discovered - currently not indexed"}])
+        _, corpo = M.email_settimanale([], {}, e)
+        self.assertIn("non ha nessuna API", corpo)
+        self.assertIn("Bing e Yandex", corpo)
