@@ -30,7 +30,8 @@ Nessuna: non ha scritto da quando ha approvato la direzione (propone, e sul sì 
 - **Non toccare i prompt delle due attività pianificate** finché il codice non è su `main`: girano da lì, e cambiarli adesso romperebbe l'agente.
 - **L'attività settimanale non porta nessun connettore** (`mcp_connections: []`): non potrebbe né mandare l'email né leggere Hostinger. Va aperta su claude.ai e attivati Gmail e Hostinger. Dall'API non si fa.
 - `/approva/` è online ma fuori da git: finché non si uniscono i commit, un `git pull` + `carica.sh` dal Mac non la cancella (carica.sh non cancella niente), ma il repo e il server restano disallineati.
-- Da prima: il file della chiave IndexNow `public_html/61862ab8789f7300e8da75ab601b1de3.txt` non è sul server; la correzione dei pesi in `guida/autonomia` da verificare online; il video di verifica del Merchant Center, solo Maurizio in showroom.
+- **Chiusi in questa tornata, verificati io stesso**: la chiave IndexNow è online (200, contenuto giusto), quindi IndexNow è pronto per davvero; e la correzione dei pesi in `guida/autonomia` **era davvero mancante** — online c'era ancora «117 invece di 133» in una frase scritta senza «kg», che i controlli precedenti non avevano visto. Caricata l'1/12 (online identico al locale, 30.925 byte, stesso cksum), dopo aver verificato che il file online corrispondeva byte per byte a `3ff5849`, cioè che nessuno l'aveva modificato a mano.
+- Il video di verifica del Merchant Center: solo Maurizio, in showroom. Indipendente da tutto il resto.
 
 **Prossimi passi**
 1. Recuperare il bundle e spingere i 37 commit: è l'unica cosa urgente, tutto il resto ne dipende.
