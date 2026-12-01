@@ -114,7 +114,7 @@ gettone in chiaro vive solo nel link dentro l'email.
     punteggio, ognuna con `query`, `pagina`, `impressioni`, `clic`, `posizione`, `gruppo`,
     `mancanti`, `punteggio`.
 
-- [ ] **Step 1: Prove che falliscono**
+- [x] **Step 1: Prove che falliscono**
 
 In `prova_occasioni.py`, su dati finti (nessuna rete): `normalizza` riconduce `scooters` e
 `scooter` alla stessa forma, e `elettrica`/`elettrico` pure; `non_nominate` non segnala una parola
@@ -122,7 +122,7 @@ presente solo al plurale sulla pagina; una query di sole parole vuote non produc
 `righe` vuota `occasioni` torna `[]` senza errore; il punteggio mette prima una query a posizione 6
 con 90 impressioni che una a posizione 48 con 90.
 
-- [ ] **Step 2: Scrivere `occasioni.py`**
+- [x] **Step 2: Scrivere `occasioni.py`**
 
 `raccogli` chiama `searchAnalytics/query` con `dimensions: ["query","page"]`, `rowLimit` 25000,
 finestra di 28 giorni che finisce 3 giorni fa (Search Console è in ritardo). Soglia: almeno 3
@@ -139,7 +139,7 @@ costruttore; queste sono le due leve, scritte in chiaro in cima al file perché 
 Pagine escluse sempre: le tre legali. Esclusi gli errori di lettura: se `raccogli` torna una nota
 d'errore, `occasioni` non vede righe e **nessuno** chiama questo «niente da proporre».
 
-- [ ] **Step 3: Far passare le prove**
+- [x] **Step 3: Far passare le prove**
 
 `python3 -I agente-indicizzazione/prove/tutte.py prova_occasioni`
 
