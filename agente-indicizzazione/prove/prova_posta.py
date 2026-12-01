@@ -83,7 +83,27 @@ class ProveEmail(unittest.TestCase):
         c = self.corpo()
         pulsanti = re.findall(r"<a[^>]+href=\"[^\"]*r=si[^\"]*\"[^>]*>", c)
         self.assertTrue(pulsanti)
-        self.assertIn("background", pulsanti[0].lower())
+
+    def prova_il_fondo_del_pulsante_e_un_attributo_html(self):
+        """Il fondo va dichiarato con `bgcolor`, non solo in CSS.
+
+        Gmail butta via lo stile `background` dei collegamenti e tiene il `color:#ffffff` del
+        testo: con il fondo solo in CSS il pulsante esce bianco su bianco e non si vede
+        (succede davvero, 1/12/2026). `bgcolor` e' HTML e nessun client lo tocca.
+        """
+        c = self.corpo()
+        celle = re.findall(r"<td[^>]*bgcolor=\"([^\"]+)\"[^>]*>", c)
+        self.assertIn(M.VERDE, celle)
+        self.assertIn(M.GRIGIO, celle)
+
+    def prova_ci_sono_anche_i_link_di_testo(self):
+        """La rete di sicurezza: se un client rovina anche il bgcolor, le parole restano."""
+        c = self.corpo()
+        self.assertIn("Se i pulsanti non si vedono", c)
+        # fuori dalle celle colorate devono restare due collegamenti, uno per risposta
+        senza_celle = re.sub(r"<td[^>]*bgcolor=[^>]*>.*?</td>", "", c, flags=re.S)
+        for risposta in ("si", "no"):
+            self.assertIn("r=%s" % risposta, senza_celle)
 
     def prova_c_e_una_riga_che_spiega_cosa_fa(self):
         c = self.corpo()

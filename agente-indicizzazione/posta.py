@@ -96,10 +96,40 @@ def _numero(x):
 
 
 def _pulsante(indirizzo, etichetta, colore):
-    return ('<a href="%s" style="display:inline-block;background:%s;color:#ffffff;'
-            'text-decoration:none;font-weight:600;font-size:16px;padding:14px 26px;'
-            'border-radius:8px;margin:0 8px 8px 0;">%s</a>'
-            % (_s(indirizzo), colore, _s(etichetta)))
+    """Una cella-pulsante.
+
+    Il fondo si dichiara con l'attributo HTML `bgcolor`, non solo in CSS: Gmail butta via lo
+    stile `background` dei collegamenti e teneva il `color:#ffffff` del testo, quindi il
+    pulsante usciva bianco su bianco e non si vedeva (succede davvero, 1/12/2026). `bgcolor`
+    e' HTML e nessun client lo tocca.
+    """
+    return ('<td bgcolor="%s" style="background-color:%s;border-radius:8px;" align="center">'
+            '<a href="%s" style="display:block;color:#ffffff;text-decoration:none;'
+            'font-weight:600;font-size:16px;padding:14px 26px;">%s</a></td>'
+            % (colore, colore, _s(indirizzo), _s(etichetta)))
+
+
+def _pulsanti(ident, g, scadenza):
+    """I due pulsanti affiancati, piu' gli stessi indirizzi come link di testo.
+
+    I link di testo sono la rete di sicurezza: se un client rovina anche il `bgcolor`, il si'
+    e il no restano cliccabili come parole.
+    """
+    si = collegamento(ident, g, "si")
+    no = collegamento(ident, g, "no")
+    return ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
+            'style="margin:4px 0 0;"><tr>%s<td style="width:12px;">&nbsp;</td>%s</tr></table>'
+            '<p style="margin:12px 0 0;font-size:12px;color:%s;line-height:1.7;">'
+            'Se i pulsanti non si vedono: '
+            '<a href="%s" style="color:%s;font-weight:600;">s&igrave;, aggiungila</a> '
+            '&nbsp;&middot;&nbsp; '
+            '<a href="%s" style="color:%s;">no, lascia stare</a></p>'
+            '<p style="margin:8px 0 0;font-size:12px;color:%s;">Il pulsante apre una pagina '
+            'che ti rimostra la proposta e ti chiede un\'ultima conferma: un clic solo non '
+            'cambia niente. Scade il %s.</p>'
+            % (_pulsante(si, "S\u00ec, aggiungila", VERDE),
+               _pulsante(no, "No, lascia stare", GRIGIO),
+               GRIGIO, _s(si), VERDE, _s(no), GRIGIO, GRIGIO, _s(scadenza)))
 
 
 def _indicizzazione(pagina):
@@ -142,13 +172,7 @@ def _blocco(proposta, g):
         r.append('<p style="margin:0 0 16px;font-size:12px;color:%s;">%s: '
                  '<code>%s</code></p>' % (GRIGIO, dove, _s(proposta["prima"][:120])))
     if g:
-        r.append('<div style="padding-top:4px;">')
-        r.append(_pulsante(collegamento(proposta["ident"], g, "si"), "Sì, aggiungila", VERDE))
-        r.append(_pulsante(collegamento(proposta["ident"], g, "no"), "No, lascia stare", GRIGIO))
-        r.append('</div>')
-        r.append('<p style="margin:12px 0 0;font-size:12px;color:%s;">Il pulsante apre una '
-                 'pagina che ti rimostra la proposta e ti chiede un\'ultima conferma: un clic '
-                 'solo non cambia niente. Scade il %s.</p>' % (GRIGIO, _s(proposta["scadenza"])))
+        r.append(_pulsanti(proposta["ident"], g, proposta["scadenza"]))
     else:
         r.append('<p style="margin:0;font-size:13px;color:%s;">Senza pulsanti: il gettone di '
                  'questa proposta non e\' stato preparato.</p>' % GRIGIO)
