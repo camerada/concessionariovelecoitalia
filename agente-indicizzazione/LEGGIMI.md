@@ -153,13 +153,20 @@ riprova una volta e poi lo annota. Se dà fastidio, si aggiunge una chiave API g
 
 ## Tre dettagli che si scoprono solo leggendo il codice
 
-**`titolo` e `meta-description` sostituiscono il testo, non il tag.** Il controllo
-`testo_ben_formato` rifiuta un testo che contenga `<meta`, `<link `, `<script`, `<style`,
-`<iframe` o un tag di chiusura della pagina: una proposta aggiunge parole, non comportamenti.
-Quindi per questi due tipi il `punto` è il **titolo vecchio** (o la descrizione vecchia) nudo,
-e il `testo` è quello **nuovo**, anch'esso nudo. Passare `<meta name="description" …>` fa
-rifiutare la proposta con «il testo contiene «meta»». Per tutti gli altri tipi il testo viene
-inserito **subito prima** dell'ancora, così l'ancora resta intera.
+**`titolo` e `meta-description` sostituiscono, e il testo vecchio vive in più posti.**
+Su queste pagine il titolo è scritto tre volte (il tag `<title>`, `og:title`, `twitter:title`)
+e la descrizione due o tre. Quindi per questi due tipi l'ancora si può dare in due modi:
+la **frase nuda**, e allora viene cambiata in tutti i posti della testata dove compare — che è
+quello che si vuole, perché `og:` e `twitter:` devono restare uguali al titolo; o il **tag
+intero** `<title>…</title>`, e allora cambia solo quello. Se una delle occorrenze sta nel
+**corpo** della pagina, e non fra titolo e meta, non si sostituisce niente: cambiare il testo
+visibile non è il lavoro di una proposta sul titolo. Succede davvero, per esempio sulla guida
+`mobility-scooter-cosa-sono`, dove la descrizione è ripetuta nell'apertura della pagina.
+Per `meta-description` il tag intero **non** si può usare: `testo_ben_formato` rifiuta un testo
+che contenga `<meta`, `<link `, `<script`, `<style`, `<iframe` o un tag di chiusura della
+pagina, perché una proposta aggiunge parole e non comportamenti. Si passa la frase nuda.
+Per tutti gli altri tipi il testo viene inserito **subito prima** dell'ancora, così l'ancora
+resta intera, e l'ancora deve comparire una volta sola.
 
 **L'impronta della pagina è calcolata sul file locale, non su quello online.**
 `applica_testo` rifiuta di scrivere se il file del repository non è più quello su cui era

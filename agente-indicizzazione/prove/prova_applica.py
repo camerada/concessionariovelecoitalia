@@ -232,3 +232,59 @@ class ProvePerditeSecondoIlTipo(unittest.TestCase):
         dopo = (PAGINA.replace("Dove comprare Veleco in Italia", "Rivenditori Veleco")
                       .replace('<a href="/chi-siamo/">chi siamo</a>', "chi siamo"))
         self.assertTrue(any("link" in p.lower() for p in A.perdite(PAGINA, dopo, "titolo")))
+
+
+class TitoloEDescrizione(unittest.TestCase):
+    """I due tipi che sostituiscono: il titolo di una pagina vive in tre posti."""
+
+    PAGINA = ('<html><head><title>Vecchio titolo</title>'
+              '<meta property="og:title" content="Vecchio titolo">'
+              '<meta name="twitter:title" content="Vecchio titolo">'
+              '<meta name="description" content="Vecchia descrizione.">'
+              '<meta property="og:description" content="Vecchia descrizione.">'
+              '<link rel="canonical" href="https://x/"></head>'
+              '<body><h1>Uno</h1><p>Testo con scooter senza patente.</p></body></html>')
+
+    def _proposta(self, tipo, punto, testo, html=None):
+        return {"tipo": tipo, "punto": punto, "testo": testo,
+                "impronta_pagina": P.impronta_testo(html if html is not None else self.PAGINA)}
+
+    def prova_titolo_ripetuto_tre_volte_si_sostituisce_in_tutte(self):
+        nuovo, motivo = A.applica_testo(
+            self.PAGINA, self._proposta("titolo", "Vecchio titolo", "Nuovo titolo"))
+        self.assertIsNotNone(nuovo, motivo)
+        self.assertNotIn("Vecchio titolo", nuovo)
+        self.assertEqual(nuovo.count("Nuovo titolo"), 3)
+
+    def prova_descrizione_ripetuta_si_sostituisce_in_tutte(self):
+        nuovo, motivo = A.applica_testo(
+            self.PAGINA,
+            self._proposta("meta-description", "Vecchia descrizione.", "Nuova descrizione."))
+        self.assertIsNotNone(nuovo, motivo)
+        self.assertEqual(nuovo.count("Nuova descrizione."), 2)
+
+    def prova_frase_che_vive_anche_nel_corpo_non_si_sostituisce(self):
+        pagina = self.PAGINA.replace("<p>Testo con scooter senza patente.</p>",
+                                     "<p>Vecchio titolo e scooter senza patente.</p>")
+        nuovo, motivo = A.applica_testo(
+            pagina, self._proposta("titolo", "Vecchio titolo", "Nuovo titolo", pagina))
+        self.assertIsNone(nuovo)
+        self.assertIn("corpo della pagina", motivo)
+
+    def prova_titolo_che_non_c_e_piu(self):
+        nuovo, motivo = A.applica_testo(
+            self.PAGINA, self._proposta("titolo", "Titolo che non esiste", "Nuovo"))
+        self.assertIsNone(nuovo)
+        self.assertIn("non si trova", motivo)
+
+    def prova_un_tag_nel_testo_resta_rifiutato(self):
+        nuovo, motivo = A.applica_testo(
+            self.PAGINA,
+            self._proposta("meta-description", "Vecchia descrizione.",
+                           '<meta name="description" content="Nuova.">'))
+        self.assertIsNone(nuovo)
+        self.assertIn("meta", motivo)
+
+    def prova_le_occorrenze_si_contano_divise(self):
+        self.assertEqual(A.occorrenze(self.PAGINA, "Vecchio titolo"), (3, 3))
+        self.assertEqual(A.occorrenze(self.PAGINA, "scooter senza patente"), (1, 0))

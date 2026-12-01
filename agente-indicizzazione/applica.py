@@ -88,6 +88,33 @@ def perdite(prima, dopo, tipo=None):
     return fuori
 
 
+# ---------------------------------------------------------------- dove sta l'ancora
+def _zone_testata(html):
+    """Gli intervalli di HTML in cui un titolo o una descrizione possono stare piu' volte:
+    il contenuto di `<title>` e ogni tag `<meta>` (description, og:title, twitter:description...)."""
+    zone = []
+    for m in re.finditer(r"<title[^>]*>.*?</title>", html, re.S | re.I):
+        zone.append((m.start(), m.end()))
+    for m in re.finditer(r"<meta\s[^>]*>", html, re.I):
+        zone.append((m.start(), m.end()))
+    return zone
+
+
+def occorrenze(html, punto):
+    """(quante in tutto, quante dentro title/meta). Serve a capire se un titolo che compare
+    tre volte sia il titolo ripetuto in og: e twitter: — e allora si sostituisce in tutte e
+    tre, perche' devono restare uguali — o una frase che vive anche nel testo della pagina."""
+    zone = _zone_testata(html)
+    tutte = dentro = 0
+    i = html.find(punto)
+    while i >= 0:
+        tutte += 1
+        if any(a <= i and i + len(punto) <= b for a, b in zone):
+            dentro += 1
+        i = html.find(punto, i + 1)
+    return tutte, dentro
+
+
 # ---------------------------------------------------------------- applicare
 def testo_ben_formato(testo):
     """Vero se il pezzo proposto e' un'aggiunta e non qualcosa d'altro.
@@ -135,15 +162,23 @@ def applica_testo(html, proposta):
     if not ok:
         return None, motivo
 
-    quante = html.count(punto)
-    if quante == 0:
-        return None, "Il punto d'inserimento non si trova piu' nella pagina."
-    if quante > 1:
-        return None, "Il punto d'inserimento compare %d volte: non si indovina quale." % quante
-
     if tipo in ("titolo", "meta-description"):
-        nuovo = html.replace(punto, testo, 1)
+        tutte, dentro = occorrenze(html, punto)
+        if tutte == 0:
+            return None, "Il testo da sostituire non si trova piu' nella pagina."
+        if dentro < tutte:
+            return None, ("Il testo da sostituire compare %d volte, e %d di queste sono nel "
+                          "corpo della pagina e non fra titolo e meta: non si sostituisce."
+                          % (tutte, tutte - dentro))
+        # title, og: e twitter: devono restare uguali fra loro: si cambiano tutte e tre
+        nuovo = html.replace(punto, testo)
     else:
+        quante = html.count(punto)
+        if quante == 0:
+            return None, "Il punto d'inserimento non si trova piu' nella pagina."
+        if quante > 1:
+            return None, ("Il punto d'inserimento compare %d volte: non si indovina quale."
+                          % quante)
         riga = P.riga_del_punto(html, punto)
         if riga and P.cifre(riga):
             return None, ("La riga dove andrebbe inserito contiene cifre (%s): "
