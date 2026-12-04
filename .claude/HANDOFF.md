@@ -2,6 +2,52 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 04/12/2026, sera (13) – Ramo di novembre unito, cinque pagine chieste, registro delle richieste
+
+**Fatto**
+
+1. **`main` era indietro di un ramo intero.** `claude/awesome-planck-yclzt2` (24 commit
+   dell'11-13/11) non era mai stato unito: 39 file che in `main` non c'erano — canale YouTube,
+   video testimonianza con intro/chiusura/logo animato, mappa dei redirect da
+   easyscootergenova.it, report per Valentina del 13/11, cinque foto, appunti seo. Unito senza
+   conflitti, niente cancellato, e `main` non aveva toccato quei file dopo il 13/11.
+   *Intoppo da ricordare:* il primo merge è fallito con «refusing to merge unrelated histories».
+   Non erano storie slegate: il clone delle sessioni cloud è **shallow** (57 commit) e l'antenato
+   comune di novembre non c'era in locale. Cura: `git fetch --unshallow`, mai
+   `--allow-unrelated-histories`.
+
+2. **Chieste cinque indicizzazioni in Search Console** (Claude in Chrome sul Mac), tutte
+   accettate, nessun avviso di quota: `/contatti/` e `/privacy-policy/`, mai indicizzate, e `/`,
+   `/guida/mobility-scooter-cosa-sono/`, `/modelli-veleco/`, modificate il 3/12 e verificate
+   online **prima** di chiedere la rilettura.
+
+3. **L'email del lunedì non ripropone più le pagine già chieste.** Nuovo `chieste.py` +
+   `stato/indicizzazione-chieste.json` + `comune.in_coda`: una pagina chiesta resta fuori
+   dall'elenco, e rientra solo se cambia dopo la richiesta o se dopo 30 giorni Google non l'ha
+   presa. Provato a secco: lunedì 7 la sezione esce vuota. 11 prove nuove, 217 verdi.
+   La regola sta in `CLAUDE.md` perché valga da subito in ogni chat nuova.
+
+**Due cose archiviate, per non riaprirle da zero**
+
+- La «Pagina di referral» in `http://` della privacy policy **non** è un link interno da
+  correggere: nel sito non c'è nessun riferimento in chiaro al nostro dominio (gli unici
+  `http://` sono i namespace di w3.org e lo schema di sitemaps.org). È un ritrovamento storico
+  dall'home in `http://`, che risponde 301 in un salto.
+- I post programmati su Metricool **non dipendono dal nostro server**: tutte le immagini dei 24
+  post fino al 31/12 stanno su `static.metricool.com`, la copia che Metricool si tiene.
+
+**Resta aperto**
+
+- Cinque immagini sono nel repo ma **404 sul server**: le tre in `assets/post-google/foto/`
+  (fermi immagine del cliente col Faster blu a Nervi) e le due grafiche `testimonianza-faster.jpg`
+  (scheda Google e Instagram). Non servono ai post programmati, ma `foto/` è la cartella da cui
+  il prompt della scheda Google scarica le foto del profilo, quindi caricarle ha senso.
+  **In attesa del via di Maurizio** (693 KB, API Hostinger, aggiunta pura: niente da
+  sovrascrivere). Il cliente è riconoscibile: uso autorizzato da Maurizio l'11/11.
+- Ricontrollare fra qualche giorno «Ultima scansione» delle tre modificate e lo stato delle due
+  mai indicizzate. Per queste la richiesta non garantisce niente: «Rilevata, ma non indicizzata»
+  è una scelta di priorità di Google, e contatti e privacy policy hanno poco contenuto proprio.
+
 ## 01/12/2026, 22:15 (12) – Il link diretto a Search Console non esiste: sezione riscritta
 
 **Obiettivo**
