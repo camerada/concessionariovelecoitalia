@@ -145,3 +145,96 @@ andare.
 Il profilo Instagram si modifica solo dall'app o da Meta Business: non ho uno strumento che
 lo faccia. Metricool programma i post e legge i numeri, ma non cambia nome, bio e link.
 Quindi questi testi vanno incollati a mano da chi ha accesso all'account.
+
+> **Quando si cambia il nome utente** (11/11/2026): oltre a riverificare Metricool, va aggiornato
+> anche il **link Instagram del canale YouTube** (Personalizzazione → Profilo → Link), che oggi
+> punta a `https://www.instagram.com/easyscooter_scooterelettrici/`. Altrimenti resta un link
+> morto sul canale.
+
+## Fatto dal telefono la sera dell'11/11
+
+- **Categoria**: da «Prodotto/servizio» a **«Fornitore di attrezzature mediche»**. Le voci
+  sanitarie cercate (ausili, mobilità, ortopedia) non esistono nell'elenco di Instagram; le
+  alternative proposte erano «Concessionario di moto» e «Concessionario di veicoli elettrici»,
+  scartate perché riportano al noleggio e perché il Faster non è un veicolo.
+- **Storie in evidenza: da 10 a 1.** Tolte Feliz Navidad, 300s, PROMO HORWIN (conteneva la promo
+  «Horwin Warm Winter» del 15/12/2022-31/01/2023, un'altra marca, scaduta da tre anni), NGS 3,
+  RAY 7.7, E-Scooter, 🚨NOVITÁ🚨, 💥OFFERTE💥 e una delle due «Storie in evidenza». Resta
+  **«Veleco Cosmo»**, l'unica che mostra un mezzo nostro. Il titolo sta in 15 caratteri: «Carrozzina
+  Cosmo» non ci entra.
+- **Archiviato** il reel della passeggiata a mare del 13/9/2024.
+- **Email pubblica**: era `info@easyscootergenova.it`, il dominio del noleggio. Ora è
+  `info@concessionariovelecoitalia.it`, come sul sito. Il telefono `+393289754412` era già giusto.
+- **Link WhatsApp riparato**. Era davvero codificato due volte: WhatsApp precompilava
+  «Ciao%20Valentina%2C%20ho%20visto…». **Non era l'involucro `l.instagram.com`**, come avevo
+  supposto: la schermata dei link dentro l'app mostra il valore salvato, e lì il `%2520` c'era.
+  Causa: **Instagram codifica lui il testo quando si salva**, quindi un indirizzo già codificato
+  diventa doppio. Instagram però **rifiuta gli spazi** nel campo, quindi la via di mezzo non
+  esiste: il link ora è `https://wa.me/393289754412` senza messaggio precompilato. Da riprovare,
+  un giorno, con gli spazi scritti come `+`.
+
+## Ancora da fare: la scheda «Reel»
+
+È quasi tutta Easyscooter noleggio: «NOLEGGIO scooter, biciclette, monopattini a 15 € al giorno»,
+«NOLEGGIAMI», monopattini Ninebot, bici Italwin, scooter Askoll, e parecchie grafiche con **il
+vecchio numero 348 290 5502 e Via Pessale 18R**. Alcuni hanno numeri veri: 1.449, 1.491, 1.824,
+2.769 visualizzazioni.
+
+Non è lavoro da fare di sera e di fretta: sono decine di reel, uno per uno dall'app, ed è
+materiale di Valentina. Serve una sessione a parte con una regola decisa con lei — per esempio:
+via quelli che pubblicizzano **prezzi e offerte scadute**, che oltre a essere fuori tema sono
+anche ingannevoli; restano quelli che mostrano solo mezzi e showroom. Intanto lavora il tempo: il
+calendario pubblica tre volte a settimana e i reel nuovi scendono davanti ai vecchi da soli.
+
+## Da fare dal telefono, venerdì 13/11
+
+Tutto insieme, in una volta sola, perché venerdì è un giorno senza post programmati.
+
+1. **Cambio del nome utente**: provare `velecoitalia`, poi `veleco_italia`, poi
+   `velecoitalia.genova`. Il campo dice subito se è libero.
+2. **Subito dopo, Metricool** (brand 7853509): profilo ancora collegato? I post programmati sono
+   tutti lì con la pubblicazione automatica attiva? *(questo controllo si può fare da qui)*
+3. **Aggiornare il link Instagram sul canale YouTube** (Personalizzazione → Profilo → Link).
+4. **Sabato mattina**: controllare che i post delle 10 e delle 12 siano usciti.
+
+*(I punti su categoria, storie in evidenza, archiviazione, email e link WhatsApp sono stati
+fatti la sera dell'11/11: vedi sopra.)*
+
+## Controllo del profilo dell'11/11/2026 (con Claude in Chrome, da computer)
+
+Confermati a posto: **nome** «Scooter per anziani - Veleco», **bio** nelle quattro righe
+concordate (131 caratteri), **i due link** con i titoli e gli UTM giusti, **foto profilo** con
+il logo Veleco, account professionale. 403 post, **656 follower**, 1.250 seguiti.
+
+**Fatto l'11/11 da computer**: tolti dalla griglia i due post di TuoSito.si con «Interrompi
+condivisione» (403 post → 401). Non erano post del concessionario: li ha pubblicati
+`@tuosito.si` con il concessionario come **collaboratore**, quindi non si potevano archiviare da
+qui. «Interrompi condivisione» li lascia intatti su `@tuosito.si` e li toglie da questo profilo;
+per rimetterli basta un nuovo invito, e `@tuosito.si` è nostro.
+
+Dal computer **non si possono** togliere le storie in evidenza (il menu offre solo Modifica,
+Insight e Promuovi), archiviare un post, cambiare la categoria e correggere i link: tutto questo
+è solo nell'app.
+
+Trovate quattro cose da sistemare, tutte dall'app:
+
+1. **Categoria: «Prodotto/servizio»**, non quella concordata. Va messa «Negozio di articoli
+   medicali» o «Concessionario».
+2. **Storie in evidenza ancora del noleggio**, e stanno sotto la bio, cioè nel punto più visto
+   del profilo: *Feliz Navidad, 🚨NOVITÁ🚨, 💥OFFERTE💥, PROMO HORWIN, NGS 3, RAY 7.7,
+   E-Scooter* e due gruppi «Storie in evidenza». Horwin, NGS e Ray sono marche di scooter a due
+   ruote: in vetrina ci sono i prodotti di altri. Si nascondono una per una, senza perdere
+   niente. **È la modifica che cambia di più l'aspetto del profilo.**
+3. **Due post di TuoSito.si nella griglia** (il reel «TuoSito.si, il sito per la tua attività» e
+   il carosello «Ho la scheda Google: mi serve anche un sito?»): da archiviare, non c'entrano
+   con il concessionario.
+4. **Un post rimanda ancora a `easyscootergenova.it`** (il reel della passeggiata a mare): la
+   didascalia si corregge senza toccare il post.
+
+**Falso allarme da non rincorrere**: letto dal codice della pagina, il link WhatsApp sembra
+codificato due volte (`%2520` invece di `%20`). È l'involucro `l.instagram.com` con cui
+Instagram riscrive tutti i link in uscita, non il nostro indirizzo. Si verifica solo aprendolo
+dal telefono: se WhatsApp precompila «Ciao Valentina, ho visto Instagram…» è a posto.
+
+**Da computer non si vedono**: pulsanti di contatto, campi Nome utente e Nome (stanno nelle
+impostazioni Meta) e i post programmati. Tutto questo si guarda dall'app.
