@@ -10,7 +10,13 @@ Google è esplicito sul punto: «L'invio ripetuto di una stessa pagina non alter
 nella coda o la priorità». Quindi una pagina già in coda **non si richiede di nuovo**: si
 aspetta, e si guarda «Ultima scansione» nell'ispezione.
 
-Il prompt da incollare è in `prompt-indicizzazione-chrome.md`.
+Il prompt da incollare è in `prompt-indicizzazione-chrome.md`. Dopo aver chiesto, si registra
+anche nello stato dell'agente, così l'email del lunedì non le ripropone:
+
+    python3 -I agente-indicizzazione/chieste.py /contatti/ /privacy-policy/
+
+Una pagina registrata torna fra quelle da chiedere se cambia dopo la richiesta o se dopo 30
+giorni Google non l'ha presa. Il dettaglio è in `LEGGIMI.md`, sezione «Da far indicizzare».
 
 ## 4 dicembre 2026
 

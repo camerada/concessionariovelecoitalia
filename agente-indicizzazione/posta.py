@@ -269,12 +269,17 @@ def link_search_console():
             % urllib.parse.quote(C.GSC, safe=""))
 
 
-def blocco_indicizzazione(proposte, esito=None):
+def blocco_indicizzazione(proposte, esito=None, gia_chieste=None, lastmod=None):
     """Le pagine da far indicizzare a mano, con l'indirizzo pronto da incollare.
 
     Ci stanno per due motivi: Google non ha la pagina (lo dice il controllo di stamattina),
     oppure la pagina cambia se Maurizio approva una proposta di questa email, e conviene che
     Google la rilegga. Se non c'e' niente da chiedere la sezione non compare.
+
+    Restano fuori le pagine gia' in coda (vedi `comune.in_coda`): l'elenco qui lo rifa' ogni
+    lunedi' il controllo, e senza questo filtro riproporrebbe ogni volta le stesse pagine,
+    che e' proprio cio' che Google dice non servire. `gia_chieste` e `lastmod` servono alle
+    prove per dare uno stato finto: a None si legge quello su disco.
     """
     motivi = {}
     for v in ((esito or {}).get("non_indicizzate") or []):
@@ -285,6 +290,11 @@ def blocco_indicizzazione(proposte, esito=None):
         u = prop.get("pagina")
         if u and u not in motivi:
             motivi[u] = "cambia se approvi, e Google deve rileggerla"
+
+    chieste = C.chieste() if gia_chieste is None else gia_chieste
+    date = C.carica("sitemap-precedente.json", {}) if lastmod is None else lastmod
+    for u in [u for u in motivi if C.in_coda(u, date.get(u), elenco=chieste)]:
+        del motivi[u]
     if not motivi:
         return ""
 

@@ -135,6 +135,24 @@ indicizzazione». Ci finiscono le pagine che Google non ha (dal controllo di sta
 motivo) e quelle che cambiano se approva una proposta di quell'email. Se non c'è niente da
 chiedere, la sezione non compare.
 
+**Le pagine già chieste restano fuori** (4/12/2026). L'elenco lo rifà il controllo ogni lunedì
+dallo stato di indicizzazione, quindi senza un filtro riproporrebbe ogni settimana le stesse
+pagine — e ripresentarle non serve: Google risponde che «l'invio ripetuto di una stessa pagina
+non altera la posizione nella coda o la priorità». L'agente non può premere il pulsante, quindi
+non può nemmeno accorgersi da sé che la richiesta è stata fatta: glielo si dice dopo averla
+fatta, con
+
+    python3 -I agente-indicizzazione/chieste.py /contatti/ /privacy-policy/
+    python3 -I agente-indicizzazione/chieste.py --elenco
+
+che scrive `stato/indicizzazione-chieste.json` (indirizzo → data). `comune.in_coda` decide: una
+pagina chiesta resta fuori dall'elenco, ma ci torna se è cambiata dopo la richiesta (lastmod
+della sitemap più recente della data) o se sono passati più di `GIORNI_RICHIESTA` giorni, 30,
+senza che Google l'abbia presa. Sulla sitemap non si fa affidamento da sola: il `lastmod` di
+questo sito si scrive a mano, e se nessuno l'aggiorna la modifica non si vede — per questo
+conta anche il limite dei giorni. Il registro in prosa, con lo stato di partenza di ogni
+richiesta e cosa ricontrollare, è in `richieste-a-mano.md`.
+
 **Perché non un link per pagina:** l'indirizzo che aprirebbe l'ispezione di una singola pagina
 (`search.google.com/search-console/inspect?resource_id=…&id=…`) **non esiste più**. Provato
 nel browser l'1/12/2026 in tutte le forme: risponde sempre 404, mentre le altre rotte della

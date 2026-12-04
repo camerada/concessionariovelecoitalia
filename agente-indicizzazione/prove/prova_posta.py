@@ -342,7 +342,21 @@ class ProveOggetto(unittest.TestCase):
 
 class ProveIndicizzazione(unittest.TestCase):
     """La sezione «Da far indicizzare»: Google non ha un'API per le pagine normali, quindi
-    l'email deve portare Maurizio sul posto giusto in un clic."""
+    l'email deve portare Maurizio sul posto giusto in un clic.
+
+    Qui si parte da un registro delle richieste vuoto: senza questo, le prove leggerebbero
+    `stato/indicizzazione-chieste.json` e passerebbero o no secondo cosa e' stato chiesto
+    davvero e quanti giorni sono passati. Il filtro ha le sue prove in `prova_chieste.py`.
+    """
+
+    def setUp(self):
+        import comune
+        self._chieste = comune.chieste
+        comune.chieste = lambda: {}
+
+    def tearDown(self):
+        import comune
+        comune.chieste = self._chieste
 
     def prova_elenca_le_pagine_che_google_non_ha(self):
         e = esito(non_indicizzate=[{"url": SITO + "/contatti/", "stato": "Discovered - currently not indexed"},

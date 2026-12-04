@@ -134,6 +134,59 @@ def oggi():
     return datetime.date.today().isoformat()
 
 
+# ------------------------------------------- richieste di indicizzazione fatte a mano
+CHIESTE = "indicizzazione-chieste.json"
+GIORNI_RICHIESTA = 30
+
+
+def chieste():
+    """Le richieste fatte a mano in Search Console: indirizzo -> data (AAAA-MM-GG).
+
+    Le scrive `chieste.py` dopo che una persona (o Claude in Chrome) ha premuto
+    «Richiedi indicizzazione»: l'agente non puo' farlo da se', quindi non puo'
+    nemmeno accorgersene da se'.
+    """
+    d = carica(CHIESTE, {})
+    return d if isinstance(d, dict) else {}
+
+
+def segna_chiesta(url, data=None):
+    """Registra la richiesta per `url` e torna la data con cui e' stata segnata."""
+    elenco = chieste()
+    data = data or oggi()
+    elenco[url] = data
+    salva(CHIESTE, elenco)
+    return data
+
+
+def in_coda(url, lastmod=None, adesso=None, elenco=None):
+    """Vero se `url` e' gia' in coda da Google: chiesta di recente e non piu' cambiata.
+
+    Ripresentarla non serve: Google risponde che «l'invio ripetuto di una stessa pagina
+    non altera la posizione nella coda o la priorita'». Due casi la riportano fra quelle
+    da chiedere: la pagina e' cambiata dopo la richiesta, quindi c'e' una versione nuova
+    da leggere, oppure sono passati piu' di GIORNI_RICHIESTA giorni e Google non l'ha
+    presa, e allora vale ritentare.
+
+    `elenco` serve alle prove per dare uno stato finto: a None si legge quello su disco.
+
+    `lastmod` e' quello della sitemap, che su questo sito si scrive a mano: se nessuno
+    l'ha aggiornato dopo una modifica, qui non si vede. Per questo il limite dei giorni
+    conta piu' del confronto fra le date, e non si fa affidamento solo su lastmod.
+    """
+    data = (chieste() if elenco is None else elenco).get(url)
+    if not data:
+        return False
+    if lastmod and lastmod > data:
+        return False
+    try:
+        giorni = (datetime.date.fromisoformat(adesso or oggi())
+                  - datetime.date.fromisoformat(data)).days
+    except ValueError:
+        return False
+    return 0 <= giorni <= GIORNI_RICHIESTA
+
+
 # ---------------------------------------------------------------- interruttore di stop
 def fermo(cartella=None):
     """Vero se c'e' il file `stato/ferma`: allora nessun ritmo tocca niente."""
