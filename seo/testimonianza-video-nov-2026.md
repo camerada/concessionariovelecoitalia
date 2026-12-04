@@ -35,6 +35,10 @@ nella sessione cloud: l'audio non è uscito da lì):
 
 L'originale (`video veleco blu-pulito.mp4`, 9 MB) resta su Drive: nel repo c'è solo il montato.
 
+Le quattro immagini sotto `public_html/` sono **online dal 4/12/2026** (caricate con l'API
+Hostinger, verificate 200 e identiche al locale), più `foto/faster-blu-profilo-nervi.jpg`:
+servono alla scheda Google, che vuole il file e non l'indirizzo. Nessun post programmato le usa.
+
 ### Com'è montato
 
 1. **0 – 7,1 s** ripresa originale, frontale.

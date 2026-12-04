@@ -2,6 +2,38 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 04/12/2026, notte (14) – Le cinque immagini sono online
+
+Maurizio ha dato il via («carica, al massimo non vengono utilizzate»): le cinque immagini che
+erano nel repo ma davano 404 sul server sono state caricate con l'API Hostinger (TUS su
+`public_html`, intestazioni `X-Auth` e `X-Auth-Rest`). Aggiunta pura, niente sovrascritto.
+
+| File | Byte |
+|---|---|
+| `assets/post-google/foto/cliente-faster-blu-nervi.jpg` | 151.806 |
+| `assets/post-google/foto/faster-blu-profilo-nervi.jpg` | 180.313 |
+| `assets/post-google/foto/faster-blu-strada-nervi.jpg` | 121.264 |
+| `assets/post-google/ig/testimonianza-faster.jpg` | 140.771 |
+| `assets/post-google/testimonianza-faster.jpg` | 99.380 |
+
+Verificate dopo il caricamento: tutte e cinque rispondono **200** e il `cksum` dei byte online
+è **identico** a quello locale. Quindi la voce «Resta aperto» del passaggio 13 è chiusa.
+
+A cosa servono: `assets/post-google/foto/` è la cartella da cui
+`post-google/prompt-scheda-google.md` scarica le foto per la scheda Google (Google vuole il
+file, non l'indirizzo), e le due `testimonianza-faster.jpg` sono le grafiche del video
+testimonianza, 1200×900 per la scheda e 1080×1350 per Instagram. **Nessun post programmato le
+usa**: i 24 post Metricool fino al 31/12 hanno le loro immagini su `static.metricool.com`.
+Se un giorno finiscono sulla scheda Google, ricordare che **il cliente è riconoscibile in
+faccia**: uso autorizzato da Maurizio l'11/11/2026 (`seo/testimonianza-video-nov-2026.md`),
+e vale comunque la regola «foto dei clienti solo con permesso e con il Faster».
+
+**Resta da fare**
+
+- Fra qualche giorno, ricontrollare in Search Console «Ultima scansione» delle tre pagine
+  modificate (`/`, `/guida/mobility-scooter-cosa-sono/`, `/modelli-veleco/`) e lo stato delle
+  due mai indicizzate (`/contatti/`, `/privacy-policy/`).
+
 ## 04/12/2026, sera (13) – Ramo di novembre unito, cinque pagine chieste, registro delle richieste
 
 **Fatto**
