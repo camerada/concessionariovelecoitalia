@@ -1,0 +1,51 @@
+# Richieste di indicizzazione fatte a mano in Search Console
+
+Perché questo registro: per le pagine normali Google **non ha nessuna API** di indicizzazione
+(l'Indexing API vale solo per annunci di lavoro e dirette), quindi «Richiedi indicizzazione» lo
+deve premere una persona — o Claude che guida Chrome sul Mac. L'agente non tiene traccia di
+quello che è già stato chiesto: l'email del lunedì rifà l'elenco ogni volta, e senza questo
+registro si rischia di richiedere due volte la stessa pagina.
+
+Google è esplicito sul punto: «L'invio ripetuto di una stessa pagina non altera la posizione
+nella coda o la priorità». Quindi una pagina già in coda **non si richiede di nuovo**: si
+aspetta, e si guarda «Ultima scansione» nell'ispezione.
+
+Il prompt da incollare è in `prompt-indicizzazione-chrome.md`.
+
+## 4 dicembre 2026
+
+Cinque indirizzi, tutti accettati, nessun avviso di quota esaurita. Messaggio identico per
+tutti: «L'URL è stato aggiunto a una coda di scansione prioritaria. L'invio ripetuto di una
+stessa pagina non altera la posizione nella coda o la priorità.»
+
+Mai indicizzate (dal controllo settimanale dell'1/12, stato «Rilevata, ma attualmente non
+indicizzata»; nessun noindex, blocco robots, redirect o errore):
+
+| Indirizzo | Stato prima |
+|---|---|
+| `/contatti/` | L'URL non si trova su Google |
+| `/privacy-policy/` | L'URL non si trova su Google |
+
+Modificate il 3/12 con le tre proposte approvate il 2/12 e verificate online prima di chiedere
+la rilettura (erano già indicizzate, ma con il testo vecchio):
+
+| Indirizzo | Che cosa è cambiato |
+|---|---|
+| `/` | FAQ «Questo è il sito ufficiale Veleco?» |
+| `/guida/mobility-scooter-cosa-sono/` | FAQ «Dove si comprano i mobility scooter in Italia?» |
+| `/modelli-veleco/` | meta description nuova |
+
+Da ricontrollare dopo qualche giorno. Per le due mai indicizzate la richiesta non garantisce
+niente: «Rilevata, ma non indicizzata» è una scelta di priorità di Google, e contatti e privacy
+policy hanno poco contenuto proprio. `/contatti/` è linkata da 26 pagine del sito, home
+compresa, quindi non è un problema di collegamenti interni.
+
+### Una cosa controllata e archiviata
+
+Nell'ispezione di `/privacy-policy/` la «Pagina di referral» compare in `http://` invece che in
+`https://`. Non è un link interno da correggere: nel sito non esiste **nessun** riferimento in
+chiaro al nostro dominio (gli unici `http://` sono i namespace di w3.org negli SVG e lo schema
+di sitemaps.org nella sitemap), e dei 33 link interni alla privacy policy 32 sono in `https://`
+e uno è relativo. È un ritrovamento storico: Google aveva scansionato
+`http://concessionariovelecoitalia.it/`, che risponde 301 verso `https://` (un salto solo), e
+ha registrato la provenienza con quell'indirizzo. Niente da fare.

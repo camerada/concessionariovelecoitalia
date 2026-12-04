@@ -28,8 +28,8 @@ alto, «Controlla qualsiasi URL in concessionariovelecoitalia.it».
 
 Indirizzi da far indicizzare, uno per volta e in quest'ordine:
 
-1. https://concessionariovelecoitalia.it/contatti/
-2. https://concessionariovelecoitalia.it/privacy-policy/
+1. INDIRIZZO
+2. INDIRIZZO
 
 Per ciascuno:
 
@@ -62,10 +62,19 @@ dopo. Se qualcosa non è andato, dillo chiaramente invece di darlo per fatto.
 
 ---
 
-## Le altre due pagine
+## Che cosa mettere nell'elenco
 
-Nell'email del lunedì compaiono anche le pagine che **cambiano** se Maurizio approva una
-proposta. Quelle si chiedono **dopo** che la modifica è online, non prima: una pagina non
-ancora cambiata, se la fai rileggere adesso, viene riletta vecchia e la richiesta è sprecata.
-Nell'anteprima dell'1/12/2026 erano `https://concessionariovelecoitalia.it/` e
-`https://concessionariovelecoitalia.it/modelli-veleco/`.
+Al posto di `INDIRIZZO` vanno le pagine dell'email del lunedì, e solo quelle, con due regole.
+
+Una pagina **mai indicizzata** («Rilevata, ma attualmente non indicizzata», «URL sconosciuto a
+Google») si chiede subito.
+
+Una pagina **modificata** si chiede **dopo** che la modifica è online, non prima: se la fai
+rileggere mentre il server ha ancora la versione vecchia, Google rilegge quella e la richiesta
+è sprecata. Verifica prima che il testo nuovo sia davvero sul sito.
+
+E una pagina **già in coda non si richiede di nuovo**: Google dice che «l'invio ripetuto di
+una stessa pagina non altera la posizione nella coda o la priorità». L'agente non tiene il
+conto di quello che è stato chiesto e l'email del lunedì rifà l'elenco ogni volta, quindi
+prima di incollare guarda `richieste-a-mano.md`, dove sono registrate le richieste fatte, con
+la data e lo stato di partenza.
