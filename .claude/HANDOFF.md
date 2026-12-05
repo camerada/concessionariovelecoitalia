@@ -2,6 +2,98 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026, notte tarda (20) – Il sito ha la pagina del Veleco Faster
+
+**Obiettivo**
+
+Chiudere il punto 3 della proposta: dare al sito una pagina che si presenti come **la pagina
+del modello**. Prima nessuna lo faceva, e Google rispondeva alle ricerche di marca con la home.
+
+**Contesto**
+
+Ramo `claude/brave-hopper-6ji8rd`. Il punto 2 (rifare la cima di
+`/guida/mobility-scooter-cosa-sono/`) è stato **archiviato**: i dati l'hanno smentito. Quella
+pagina ha 445 impressioni nominate e **zero clic in assoluto**; la famiglia «mobility» ha 297
+impressioni, 251 delle quali in prima pagina, e **zero clic** (4% di probabilità che sia caso),
+perché sono quasi tutte storpiature inglesi di chi non cerca in italiano. Le tre ricerche
+italiane vere («scooter per la mobilità», «scooter mobilità elettrico», «scooter per mobilità
+ridotta») sono in **sesta pagina**, e «mobilità ridotta» non compare in nessuna delle 30 pagine
+del sito. Maurizio ha accettato di saltarlo: le due frasi si aggiungeranno quando si tornerà
+sulla guida per altri motivi.
+
+**Decisioni prese**
+
+1. **Riusare la pagina Prezzi** come pagina del Faster, anziché creare `/veleco-faster/`: una
+   pagina nuova duplicherebbe i dati strutturati `Product` e andrebbe ridichiarata a Merchant
+   Center, che ha appena superato il riesame.
+2. **Via al caricamento** dei 25 file.
+
+**La diagnosi, in una tabella**
+
+| ricerca | impressioni | clic | posizione | pagina servita |
+|---|---|---|---|---|
+| veleco faster scooter | 170 | 1 | 9,5 | la home |
+| scooter faster | 113 | 0 | 20,7 | **la pagina Lazio** |
+| veleco faster | 77 | 0 | 10,8 | la home |
+| scooter veleco faster | 29 | 0 | 11,4 | la home |
+| faster scooter | 21 | 0 | 8,1 | la home |
+| **famiglia Faster** | **442** | **2** | | CTR 0,45% |
+
+Le ricerche di marca in tutto: 3.620 impressioni, 78 clic, **3.510 impressioni servite dalla
+home**; 532 impressioni di marca con zero clic assoluto. `/modelli-veleco/` sta in seconda
+pagina sulle ricerche di marca **perché la home occupa già il posto buono** sulla stessa query:
+il punto 3, come l'avevo formulato, era impreciso.
+
+**Stato attuale: online e verificato**
+
+| | prima | adesso |
+|---|---|---|
+| title | Scooter elettrico anziani e disabili: prezzi e cosa include | **Veleco Faster: prezzi, scheda tecnica e consegna compresa** |
+| description | Prezzi degli scooter elettrici… | **Veleco Faster: 2.200 € con piombo gel, 2.850 € con litio estraibile…** |
+| H1 | come il title vecchio | Veleco Faster: prezzi, scheda tecnica e cosa comprende |
+| breadcrumb | Home › Prezzi | Home › Veleco Faster |
+| link nel piè (25 pagine) | «Prezzi degli scooter per anziani» | **«Veleco Faster: prezzi e scheda tecnica»** |
+
+Il piè di pagina è forse la leva più importante: era il segnale interno più ripetuto del sito e
+non nominava mai il modello. Aggiunte cinque righe alla tabella coi dati del manuale: motore
+1000 W a 60 V, batteria 20 Ah, 12 km/h, 45-60 km, pendenza 17°.
+
+**Non toccati**: prezzi, indirizzo, i due blocchi `Product`, le ancore `#piombo`/`#litio`, lo
+stato `InStock`. Merchant Center non vede differenze.
+
+Caricamento: verifica preventiva dei 25 file online contro `HEAD~1` → **25 identici** (il
+«diverso» era `guida/index.html`, falso allarme: `/guida/` è in 301 e curl scaricava il corpo
+del redirect; letto con l'API, 24.027 byte = git). Caricati via TUS, **25 POST 201 / PATCH
+204**. Riscaricati: **24 identici byte per byte** più `guida/index.html` identico per dimensione
+(24.033 byte). Pagina online **200**, titolo e descrizione nuovi, **4 blocchi JSON-LD validi**
+con `sku`, `mpn`, `InStock` e peso 116/100 kg, `/guida/` ancora 301 e i cinque figli 200.
+**`main` unito in fast-forward `aa00d17..eb7de07` e spinto.**
+
+**Materiali**
+
+- `public_html/scooter-elettrico-anziani-prezzi/index.html` — la pagina del Faster
+- 24 altre `public_html/**/index.html` — solo il testo del link nel piè
+- `/tmp/claude-0/s/875311393773/scratchpad/ctr/faster.py` — lo script che interroga Search
+  Console per pagina e per query filtrata
+
+**Punti aperti**
+
+- **La pagina Prezzi va richiesta a mano in Search Console**: titolo e contenuto sono cambiati.
+  Poi registrarla con `python3 -I agente-indicizzazione/chieste.py /scooter-elettrico-anziani-prezzi/`.
+- Le due frasi italiane della guida «mobility», quando si tornerà su quella pagina.
+- Dalle sessioni precedenti: le 16 ricerche in incognito; la parte A sulla consegna (home);
+  l'integrazione degli 11 blocchi; la bozza Ads da ripulire.
+- Avvertenza sul metodo: la vista Search Console per **ricerca** mostra solo il 41% delle
+  impressioni; per i CTR si usa la vista per **pagina**. E un cambio di titolo su questo sito
+  **non è misurabile**: i titoli si decidono per pertinenza.
+
+**Prossimi passi**
+
+1. Chiedere l'indicizzazione della pagina Prezzi e registrarla.
+2. Quando lo dice Maurizio: la guida grande (672 impressioni in **posizione 32,2**, nove
+   famiglie di domande su una pagina sola), le 16 ricerche in incognito, la parte A sulla
+   consegna.
+
 ## 05/12/2026, notte (19) – Pubblicato, misurato, e trovato un doppione
 
 **Obiettivo**
@@ -398,184 +490,31 @@ e vale comunque la regola «foto dei clienti solo con permesso e con il Faster»
   mai indicizzate. Per queste la richiesta non garantisce niente: «Rilevata, ma non indicizzata»
   è una scelta di priorità di Google, e contatti e privacy policy hanno poco contenuto proprio.
 
-## 01/12/2026, 22:15 (12) – Il link diretto a Search Console non esiste: sezione riscritta
+## 01/12/2026, notte (8–12) – Riassunto: l'email unica dell'agente, e il 404 di Search Console
 
-**Obiettivo**
+Cinque sezioni compresse. Quello che resta buono da sapere:
 
-Mettere in funzione la terza sezione dell'email del lunedì, quella chiesta da Maurizio
-(«deve indicizzare anche le pagine»), e provarla davvero nel suo browser.
-
-**Scoperta, verificata nel browser di Maurizio (già collegato a Search Console)**
-
-L'indirizzo che aprirebbe l'ispezione di una singola pagina **non esiste più: dà 404.**
-Provate tutte le forme:
-
-- `…/search-console/inspect?resource_id=sc-domain%3A…&id=https%3A%2F%2F…` → 404
-- la stessa con i valori in chiaro → 404
-- `resource_id` come prefisso URL invece di `sc-domain:` → 404
-
-Mentre rispondono `…/search-console?resource_id=…` («Introduzione») e
-`…/search-console/index?resource_id=…` («Indicizzazione delle pagine»). Quindi i link che il
-commit `222971a` aveva messo nell'email erano **tutti rotti**.
-
-**Come è stata risolta**
-
-La sezione ora dà **gli indirizzi da copiare**, uno per riga col suo motivo, più **un** link che
-apre Search Console sulla proprietà giusta (rotta `/search-console/index`, che esiste), con
-l'istruzione: incolla l'indirizzo nella casella in alto («Controlla qualsiasi URL»), premi
-Invio, poi «Richiedi indicizzazione». Un link che si rompe in silenzio è peggio di un
-indirizzo da copiare.
-
-- `posta.py`: via `_indicizzazione()` e `link_indicizzazione`; dentro `link_search_console()`.
-- `giornaliero.py`: `da_indicizzare` è ora `{"pagine": […], "search_console": <link>}`.
-- `LEGGIMI.md` e `prompt-settimanale.md` allineati, col 404 scritto nero su bianco perché una
-  sessione futura non rimetta il link per pagina.
-- 206 prove verdi.
-
-**Il clic non si può dare da qui: il classificatore lo blocca**
-
-Sul Mac **passano** navigazioni (`location.href=…`), `focus()`, clic semplici e letture mirate.
-**Sono stati negati** (`[Auto-Mode Bypass]`): eventi tastiera sintetici, `System Events …
-keystroke` (digitazione vera), il dump di tutti gli anchor, un comando composto con variabili.
-Senza digitare non si può né incollare l'indirizzo nella casella né premere il pulsante.
-È una decisione di Maurizio: autorizzare la digitazione sul suo Mac, oppure farlo lui dalle
-righe dell'email (quattro indirizzi, una volta ciascuno).
-
-**Stato attuale**
-
-Niente è andato in giro: nessuna email inviata, niente caricato sul server,
-`stato/proposte.jsonl` intatto, nessun pulsante premuto in Search Console.
-
-**Materiali**
-
-- `agente-indicizzazione/posta.py`, `giornaliero.py`, `prove/prova_posta.py`
-- anteprima:
-  `/tmp/claude-0/-home-user-concessionariovelecoitalia/34f5ae82-2194-5931-90a2-9af0d801f0b1/scratchpad/anteprima-email-lunedi.png`
-- sul Mac: `/Users/mauri/claude-access/veleco/chrome-scheda.applescript` — trova la scheda in
-  qualsiasi finestra e vi esegue JS (`osascript … "<pezzo di indirizzo>" "<JS>"`)
-
-**Punti aperti**
-
-- Il clic su «Richiedi indicizzazione» per `/contatti/`, `/privacy-policy/`, `/` e
-  `/modelli-veleco/`: aspetta la decisione di Maurizio.
-- Non è escluso che un formato di link diretto funzionante esista; per trovarlo servirebbe
-  aprire l'ispezione dall'interfaccia e leggere `location.href`, cosa che richiede di digitare.
-- Nota del Mac da riferire: ci sono impostazioni locali di Claude Code non accettate per le
-  sessioni cloud; si rivedono con `claude apply-project-settings` in un terminale lì.
-
-**Prossimi passi**
-
-1. Far vedere l'anteprima rifatta e spiegare il 404.
-2. Chiedere a Maurizio come procedere col clic (autorizza la digitazione sul Mac, o lo fa lui).
-3. Se autorizza: fare le quattro pagine e riferire l'esito.
-
-## 01/12/2026, notte (11) – Terza sezione: le pagine da far indicizzare
-
-**Chiesto da Maurizio:** «deve indicizzare anche le pagine. Search Console, indicizzare le
-pagine. Il browser aperto o lo fa da terminale, non so.»
-
-**Risposta, verificata:** da terminale **non si può**. Per le pagine normali Google non ha
-nessuna API — l'Indexing API vale solo per annunci di lavoro e dirette (documentazione Google,
-ricontrollata l'1/12/2026) — e il pulsante «Richiedi indicizzazione» di Search Console non ha
-un equivalente da chiamare. Serve il clic di una persona collegata. Bing e Yandex invece sono
-già automatici da sempre, con IndexNow nel controllo giornaliero.
-
-**Quindi l'email ha una terza sezione, «Da far indicizzare: serve un clic tuo»:** un link per
-pagina che apre Search Console già sull'ispezione giusta. Ci finiscono le pagine che Google non
-ha (dal controllo di stamattina, col motivo scritto) e quelle che cambiano se Maurizio approva
-una proposta di quell'email. Se non c'è niente da chiedere, la sezione non compare.
-Nell'anteprima sono quattro: `/contatti/`, `/privacy-policy/`, `/` e `/modelli-veleco/`.
-
-Aggiunto anche a `giornaliero.py --confermato`: dopo aver applicato una proposta restituisce
-`da_indicizzare` con lo stesso link, da mettere nel messaggio a Maurizio.
-
-206 prove verdi (erano 200). Due prove sistemate: quella del «niente altro» ora controlla che
-le sezioni siano **tre** e che non ci sia nient'altro; l'altra contava il link senza tener
-conto che nell'HTML la `&` diventa `&amp;`.
-
-Testo dell'attività settimanale aggiornato di conseguenza (dichiara la terza sezione, se no una
-sessione futura la toglierebbe credendo di rispettare il «niente altro»).
-
-**Mobility scooter:** Maurizio ha detto di lasciar perdere per ora («non so se ci servono tutte
-queste visualizzazioni»). Resta scritto in (10) com'è la situazione, se un giorno si riprende.
-
-## 01/12/2026, notte (10) – Fatto tutto: attività aggiornata e ramo unito in main
-
-Maurizio ha detto di procedere, e le due cose che mancavano sono fatte.
-
-- **Attività settimanale** `trig_019Uezqws1JGS5zwAm1oqM1F`: testo nuovo applicato (quello di
-  `agente-indicizzazione/prompt-settimanale.md`). Una email sola, e il **controllo gira per
-  primo** perché è lui a scrivere nello storico il resoconto che va in cima. Prossimo giro
-  lunedì 7/12 alle 7:20.
-- **Ramo unito in `main`** in avanti veloce: `main` è a `849b6bd`, identico a
-  `claude/tender-hypatia-yqjfx0`. Verificato che su `main` ci siano `blocco_resoconto`,
-  `oggetto_email`, `email_settimanale(…, esito)`, `ultimo_controllo_di_oggi` e `solo_email`.
-  200 prove verdi.
-
-**Perché contava l'ordine:** con il testo vecchio le proposte venivano prima del controllo, e il
-codice nuovo prende il resoconto dallo storico del giorno. Unire `main` e lasciare il testo
-vecchio avrebbe mandato due email, e la prima avrebbe dichiarato il controllo fallito mentre
-riusciva benissimo poco dopo.
-
-**Resta aperto, da decidere:** le due cose tolte dall'email per via del «niente altro» (i link
-«Richiedi indicizzazione» di Search Console, il commento a mano in coda al resoconto), e
-«mobility scooter» — 153 impressioni, posizione 9,1, zero clic su
-`/guida/mobility-scooter-cosa-sono/` — che l'agente non può aggiustare da sé perché il titolo è
-ripetuto in quattro o cinque posti: va fatto a mano.
-
-## 01/12/2026, notte (9) – Compattazione. L'anteprima è pronta da far vedere
-
-Sessione compattata oltre i 300.000 token. Lo stato non è cambiato da (8): il codice dell'email
-unica è fatto, provato e spinto; resta l'attività pianificata da aggiornare e il ramo da unire.
-
-**Dove sono i file dell'anteprima** (fuori dal repo, nella cartella temporanea della sessione):
-`/tmp/claude-0/-home-user-concessionariovelecoitalia/34f5ae82-2194-5931-90a2-9af0d801f0b1/scratchpad/anteprima-email-lunedi.html`
-e `...-lunedi.png`. Composti con i dati veri (controllo del 30/11, occasioni di Search Console
-dell'1/12), su registro temporaneo: niente è partito, niente è stato caricato, `stato/proposte.jsonl`
-è intatto. Se servono di nuovo si rifanno con `anteprima.py` nella stessa cartella.
-
-**Primo prossimo passo:** far vedere l'anteprima a Maurizio, dicendo che i pulsanti non sono
-attivi e che due cose sono state tolte per via del «niente altro» (i link «Richiedi
-indicizzazione» di Search Console e il commento a mano in coda al resoconto).
-
-## 01/12/2026, notte (8) – L'email unica è fatta. Resta da applicarla all'attività
-
-**Fatto.** Il lunedì l'agente manda **una email sola**: in cima il resoconto di quello che ha
-analizzato, sotto le proposte numerate, ognuna col suo perché e il suo pulsante. Niente altro.
-Commit `a10a907` sul ramo `claude/tender-hypatia-yqjfx0`, 200 prove verdi (erano 183).
-
-- `posta.py`: `blocco_resoconto()` scrive il resoconto in HTML leggibile (verdetto, il quadro a
-  pallini, i problemi in ordine di gravità con GRAVE/DA GUARDARE/MINORE, e in piccolo le note
-  su quello che non si è potuto controllare); `email_settimanale(proposte, gettoni, esito)` lo
-  mette sopra le proposte. `esito=None` vuol dire che il controllo non è riuscito, e l'email lo
-  **dichiara** invece di tacerlo. Le proposte hanno il numero e la riga «Perché:».
-- `settimanale.py`: l'ordine si è rovesciato, il **controllo va per primo** perché è lui a
-  scrivere nello storico il resoconto che `--proponi` mette in cima. Nuovo `--email` per le
-  settimane senza proposte. Numeri e date della riga sulla ricerca all'italiana (21/11, -21,7%).
-- Tolte due cose dall'email, per via del «niente altro»: i link «Richiedi indicizzazione» di
-  Search Console in fondo, e il commento a mano della sessione in coda al resoconto. Si
-  rimettono quando si vuole, sono in `posta.py` e nel testo dell'attività.
-- `leggibile()` butta via quello che è marcato `aria-hidden`: se no il «+» del pulsantino delle
-  domande frequenti finiva in mezzo alla frase mostrata a Maurizio.
-
-**Resta da fare, una cosa sola:** l'attività pianificata settimanale
-(`trig_019Uezqws1JGS5zwAm1oqM1F`) ha ancora il testo vecchio, che manda due email. Il testo
-nuovo è pronto in `agente-indicizzazione/prompt-settimanale.md`, da copiare dentro l'attività.
-Da questa sessione il cambio è stato **negato dal classificatore della modalità automatica**;
-si applica da una sessione con il permesso, o a mano dall'elenco delle attività su claude.ai.
-Finché non è fatto, lunedì 7/12 alle 7:20 partono ancora due email con il codice vecchio —
-e il ramo **non è unito in `main`**, che è quello su cui gira l'attività.
-
-**Anteprima vista da Maurizio?** L'email è stata composta con i dati veri (controllo del 30/11,
-occasioni di Search Console dell'1/12) e mostrata prima di mettere in giro qualunque cosa:
-niente è stato caricato sul server, nessuna email è partita, il registro delle proposte non è
-stato toccato (anteprima su registro temporaneo).
-
-**Da sapere, scoperto strada facendo:** la ricerca più grossa di oggi, «mobility scooter» (153
-impressioni, posizione 9,1, zero clic su `/guida/mobility-scooter-cosa-sono/`), **l'agente non
-la può aggiustare**: la cura è il titolo, e su quella pagina il titolo è ripetuto anche
-nell'h1 e nei dati strutturati, quindi `applica_testo` lo rifiuta per non riscrivere il corpo
-della pagina di nascosto. Va fatto a mano, nei quattro o cinque posti.
+- **L'email del lunedì è una sola**: in cima il resoconto di quello che l'agente ha analizzato
+  (verdetto, quadro a pallini, problemi in ordine di gravità), sotto le proposte numerate col
+  loro «Perché:» e il pulsante, e **niente altro**. Il controllo gira **prima** delle proposte,
+  perché è lui a scrivere nello storico il resoconto che va in cima. Quando il controllo non
+  riesce, l'email lo **dichiara** invece di tacerlo. `posta.py`, `settimanale.py`,
+  `giornaliero.py`; 206 prove verdi. Attività `trig_019Uezqws1JGS5zwAm1oqM1F` aggiornata col
+  testo di `agente-indicizzazione/prompt-settimanale.md`; ramo unito, `main` a `849b6bd`.
+- **Terza sezione, «Da far indicizzare: serve un clic tuo».** Per le pagine normali Google non
+  ha **nessuna API**: l'Indexing API vale solo per annunci di lavoro e dirette, e «Richiedi
+  indicizzazione» non ha un equivalente da chiamare. Bing e Yandex sì, con IndexNow, già
+  automatici nel controllo giornaliero.
+- **L'indirizzo che aprirebbe l'ispezione di una singola pagina non esiste più: 404.** Provate
+  tutte le forme di `…/search-console/inspect?resource_id=…&id=…`. Rispondono solo
+  `…/search-console?resource_id=…` e `…/search-console/index?resource_id=…`. Quindi l'email dà
+  **gli indirizzi da copiare**, uno per riga col motivo, più **un** link che apre Search Console
+  sulla proprietà giusta. Scritto nero su bianco in `LEGGIMI.md` e `prompt-settimanale.md`
+  perché una sessione futura non rimetta il link per pagina.
+- **Sul Mac il clic non si può dare da qui**: passano navigazioni, `focus()`, clic semplici e
+  letture mirate; sono negati dal classificatore della modalità automatica gli eventi tastiera
+  sintetici e `System Events … keystroke`, cioè la digitazione vera. Senza digitare non si
+  incolla l'indirizzo nella casella né si preme il pulsante.
 
 ## 01/12/2026, notte (6–7) – Riassunto: concorrenti archiviati, email unica decisa
 
