@@ -2,6 +2,94 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026, notte (18) – Il vocabolario dei concorrenti è entrato nei titoli
+
+**Obiettivo**
+
+Chiudere il punto 1 dell'ordine approvato nella sezione 17: titoli e descrizioni, una passata
+sola, con le parole che usano davvero i concorrenti e i clienti. Prima però serviva saperle:
+Maurizio ha fatto fare la ricerca a due strumenti (una chat di Claude e Claude in Chrome sul
+Mac) e me ne ha passato i risultati.
+
+**Contesto**
+
+Ramo `claude/brave-hopper-6ji8rd`. **Niente è stato caricato sul server in tutta la sessione**,
+e `main` è indietro rispetto al ramo (nessun caricamento, quindi nessuna urgenza).
+
+**Decisioni prese**
+
+1. **La questione dei prezzi è chiusa.** Maurizio: «Lasciamo stare questo ragionamento sui
+   prezzi perché Amazon lo vende a 1880. E se il produttore lo propone a 1880 con IVA ridotta,
+   non ci interessa.» La frase sulla pagina Prezzi resta come è.
+2. **La normativa si lascia stare**, «ne parliamo dopo». Nessuna frase nuova sulla circolazione
+   finché non si leggono le norme: le fonti in prima pagina si contraddicono (6, 12, 15 o
+   25 km/h) e nessuna è istituzionale.
+3. **EasyScooter**: tenere a mente, ne parliamo dopo.
+4. **Via libera alla passata sui testi** («ok procedi»), compresa la scelta di toccare **l'H1
+   della home e non il title**: l'H1 non si vede nei risultati di ricerca, quindi aggiunge
+   pertinenza senza sporcare la valutazione del titolo del 29/10.
+
+**Il vocabolario, in breve**
+
+Sui 14 siti commerciali aperti da Genova, nei **titoli**: «per anziani **e disabili**» 8 volte
+(noi in 2 titoli su 20), «**cabinato/con tettuccio**» 6 (noi dicevamo solo «coperto»),
+«a 4 ruote» 6, «ausili» 5, «motorino» 2 nei titoli e 5 nei testi, «mobility scooter» 2,
+«scooter per invalidi» e «quadriciclo» **zero**. Altri fatti: siamo **11°** su «scooter per
+disabili» (non 37°, come avevo detto); il riquadro AI compare su **1 ricerca su 14** e cita
+easyscootergenova.it, non noi; `easyscootergenova.it` esce su **5 ricerche su 14 coi nostri
+prezzi**; «consegna già montato» non la scrive nessun altro venditore del Faster.
+
+**Stato attuale**
+
+Commit **`fc614bf`** sul ramo, spinto. 14 pagine più la sitemap:
+
+- **11 title riscritti**, tutti sotto 60 caratteri, con og:title, twitter:title, `headline` e
+  breadcrumb allineati nello stesso passaggio;
+- **9 meta description** riscritte, tutte sotto 160 caratteri;
+- **home**: cambiato solo l'H1 («Veleco Faster, lo scooter elettrico a 4 ruote per anziani e
+  disabili»), title e description **non toccati**;
+- **normativa**: paragrafo nuovo che riconosce «motorino per anziani» come nome d'uso senza
+  adottarlo come categoria (il sito spiega giustamente che un motorino è un ciclomotore);
+- **coperto**: frase nuova su «scooter con tettuccio» e sul perché «cabinato» non è giusto;
+- **sitemap**: 14 `lastmod` al 2026-12-05.
+
+Controllato dopo le modifiche: **45 blocchi di dati strutturati, nessuno rotto**, sitemap XML
+valida, un solo H1 per pagina.
+
+**Materiali**
+
+- `seo/ricerche-concorrenti/chrome-google-it.md` (550 righe) — la ricerca più attendibile
+- `seo/ricerche-concorrenti/chat-claude.md` (202 righe) — la seconda, concorda
+- `seo/ricerche-concorrenti/lettura-5-dicembre-2026.md` — gli 11 punti con le decisioni
+- `seo/prompt-ricerca-concorrenti-dicembre-2026.md` — il prompt usato, riusabile
+- `seo/serp-da-controllare-dicembre-2026.md` — le 16 ricerche da guardare in incognito
+
+**Punti aperti**
+
+- **Il caricamento sul server non è stato chiesto né fatto**: l'«ok procedi» copriva le
+  modifiche, non la pubblicazione. Va chiesto a parte.
+- Le 16 ricerche in incognito: l'elenco è pronto, nessuno le ha ancora digitate.
+- Il titolo della home del 29/10 **non è ancora stato valutato** (CTR prima/dopo): è la
+  condizione per rimettere in discussione quel title.
+- La parte A sulla consegna (home: `shippingRate: 0 €` nei dati strutturati e nove righe sotto
+  «i costi si concordano»): il via non è ancora stato dato.
+- `veleco.it` e `shop.veleco.eu` rispondono **403** a qualunque lettura automatica: servono
+  occhi nel browser.
+- Non ancora scritta l'integrazione approvata degli 11 blocchi (4 paragrafi in `CLAUDE.md`,
+  `docs/strade-chiuse.md`, una riga su Liguria e una su Brevo).
+
+**Prossimi passi**
+
+1. Mostrare a Maurizio il riepilogo prima/dopo e **chiedere il via per il caricamento**.
+2. Col suo via: caricare via API Hostinger (verificando prima che online e versione precedente
+   in git coincidano, perché sul server non c'è copia di sicurezza) e **unire subito il ramo in
+   `main`**.
+3. Chiedere l'indicizzazione delle pagine modificate e registrarla con
+   `python3 -I agente-indicizzazione/chieste.py /pagina/`.
+4. Quando lo dice lui: le 16 ricerche in incognito.
+5. La parte A sulla consegna, se dà il via.
+
+
 ## 05/12/2026, sera (17) – Via ai testi: l'ordine è approvato
 
 **Obiettivo**
@@ -529,162 +617,14 @@ ma non è mai stata proposta; «coperto»/«con tetto» fra le congrue è una sc
 ratificata; cosa significa un sì su una cosa che l'agente non può eseguire da sé (pagina nuova,
 domanda a Valentina) resta da chiarire.
 
-## 01/12/2026, notte (5) – Primo giro chiuso, ricerche congrue, link corto
+## 01/12/2026, sera e notte (3–5) – Riassunto: l'agente di indicizzazione messo in piedi
 
-**Obiettivo.** Chiudere il giro proposta → sì → online per la prima volta, poi i due lavori
-nuovi chiesti da Maurizio: eliminare le ricerche non congrue e accorciare il link dell'email.
+Tre sezioni condensate: il codice dell'agente letto e i prompt riscritti, la prova a secco sulle
+pagine vere (un difetto trovato e corretto), il primo giro completo con le ricerche congrue e il
+link corto. Tutto chiuso e documentato in `CLAUDE.md` (paragrafo «Agente di indicizzazione») e in
+`agente-indicizzazione/`. Le due attività pianificate girano: giornaliera alle 7:00, settimanale
+il lunedì alle 7:20.
 
-**Decisioni di Maurizio (oggi)**
-- «Tutte le ricerche che non sono congrue vanno eliminate. Certo, scooter elettrico non è il
-  nostro target.»
-- «Fai il link corto, sono d'accordo.»
-
-**Fatto**
-
-1. **Pagina di conferma corretta** (`public_html/approva/index.php`): mostrava solo il pulsante
-   del link cliccato, e — difetto mio, su una pagina che autorizza — **approvava per difetto**
-   quando la risposta mancava. Ora la scelta vale solo se è `si` o `no` esatti, e la pagina
-   offre i due pulsanti in un form POST. Tre prove nuove. Commit `a8be709`.
-
-2. **Prima proposta applicata online.** Maurizio ha premuto il sì; la sessione ha applicato il
-   titolo nuovo di `/rivenditori-veleco-italia/` («Rivenditori Veleco in Italia | Concessionario
-   ufficiale», tre righe sole: `<title>`, `og:title`, `twitter:title`), verificato online==git
-   prima e dopo, IndexNow Bing 200 / Yandex 200. Commit `18005be`. Si valuta in Search Console
-   nelle prossime due settimane (oggi: posizione 2,8, 92 impressioni, 1 clic).
-
-3. **Filtro delle ricerche congrue** in `agente-indicizzazione/occasioni.py`: passa solo chi
-   nomina marca o modello, chi ne ha bisogno (anziani, disabili, mobilità ridotta, legge 104,
-   IVA 4%…) o una categoria che un due ruote non è (mobility, 3/4 ruote, quadriciclo, coperto).
-   Sui 28 giorni dell'1/12: **dentro 150 ricerche con tutti e 14 i clic, fuori 103 con 374
-   impressioni e zero clic**. Eccezioni a mano in `agente-indicizzazione/ricerche-escluse.txt`
-   (riga = mai, riga con `+` = sempre; un «mai» vince su un «+»); per ora vuoto.
-
-4. **Link corto.** Il pulsante dell'email porta a `/ok/<gettone>`, che il `.htaccess` serve con
-   `/approva/index.php` per **riscrittura interna** (nessun redirect). Serve perché Gmail,
-   davanti alla query lunga di prima, ci metteva davanti la sua pagina «Redirect Notice».
-   Un pulsante solo nell'email («Guarda e decidi»), perché il sì e il no si premono sulla
-   pagina. `.htaccess` caricato dopo aver verificato online==git; provato live: `/ok/<finto>`
-   → 410, `/ok/x` → 404, `/recensione` → 302 come prima, home 200. **183 prove verdi.**
-   Commit `447684e`, unito in `main`.
-
-**Da portare a Maurizio**
-- Due scelte fatte da me, da ribaltare in `ricerche-escluse.txt` se non piacciono:
-  **«scooter senza patente» (8 impressioni) e «scooter elettrico senza patente e assicurazione»
-  (5) restano fuori** — da sole prendono anche chi cerca un cinquantino, anche se abbiamo la
-  pagina `/scooter-elettrico-senza-patente-anziani/`; **«coperto»/«con tetto» restano dentro**,
-  perché ci abbiamo scritto un articolo apposta.
-- La descrizione di `/rivenditori-veleco-italia/` è pronta e verificata ma non proposta (una
-  proposta per pagina): con la quarantena di 28 giorni toccherebbe verso il 29/12.
-
-**Punti aperti** (gli stessi di prima): indicizzazione a mano di `/contatti/` e
-`/privacy-policy/`; Merchant Center, video di verifica in showroom (solo Maurizio) e reso a 14
-giorni che l'API legge ancora vuoto; collegamento Merchant ↔ Ads rimandato; redirect dei vecchi
-indirizzi WordPress da approvare; frase «in 3 giorni ti diciamo peso e misure» da confermare
-con Valentina.
-
-## 01/12/2026, sera (4) – Prova a secco sulle pagine vere: un difetto trovato e corretto
-
-**Obiettivo.** Prima di mandare la prima email di proposte, provare a secco l'applicazione dei
-tre testi scelti sulle pagine vere, senza scrivere niente online.
-
-**Fatto**
-
-1. **Difetto vero trovato.** Due proposte su tre venivano fermate con «Il punto d'inserimento
-   compare 3 volte». Causa: su queste pagine il **titolo vive in tre posti** (`<title>`,
-   `og:title`, `twitter:title`) e la descrizione in due o tre, quindi il controllo di unicità
-   dell'ancora rifiutava sempre i due tipi (`titolo`, `meta-description`) che servono di più
-   su una pagina quasi in prima pagina. Era rotta la forma con la **frase nuda**; la forma col
-   **tag intero** `<title>…</title>` funzionava già.
-
-2. **Corretto** in `agente-indicizzazione/applica.py`: aggiunte `_zone_testata(html)` (gli
-   intervalli dell'elemento `<title>` e di ogni tag `<meta>`) e `occorrenze(html, punto)`, che
-   torna quante occorrenze in tutto e quante dentro la testata. Per `titolo` e
-   `meta-description`: se stanno **tutte** nella testata si sostituiscono tutte (perché `og:` e
-   `twitter:` devono restare uguali al titolo); se una sta nel **corpo** della pagina non si
-   sostituisce niente. Per gli altri tipi l'ancora resta unica come prima.
-   Sei prove nuove in `prove/prova_applica.py` (classe `TitoloEDescrizione`): **163 prove, tutte
-   verdi**. Nota di `LEGGIMI.md` riscritta: la prima versione diceva che il tag intero non si
-   può usare, e per il titolo non è vero.
-
-3. **Prova a secco rifatta sulle pagine vere**: titolo con frase nuda PASSA (3 posti cambiati),
-   titolo col tag intero PASSA (1 posto), paragrafo prima dell'`<h1` PASSA, descrizione della
-   guida `mobility-scooter-cosa-sono` **FERMATA** perché quella frase compare anche nel corpo
-   della pagina. Il freno nuovo si comporta come deve.
-
-4. **Commit `67e0c22`** spinto sul ramo e unito in `main`.
-
-**Da portare a Maurizio**
-- Manca un **elenco di ricerche da ignorare**: la terza occasione trovata è «scooter elettrico»
-  generico sulla home, che il 29/10 avevamo deciso di **non** inseguire («porta chi cerca un due
-  ruote»). L'agente non ha modo di saperlo.
-- Il suo via sui tre testi preparati, prima di mandare la prima email di proposte.
-
-**Punti aperti** (gli stessi di prima, più sopra): prima email di proposte da guardare a mano
-prima di lunedì 7/12; indicizzazione a mano di `/contatti/` e `/privacy-policy/`; Merchant
-Center, video di verifica in showroom e reso a 14 giorni; frase «in 3 giorni ti diciamo peso e
-misure» da confermare con Valentina.
-
-## 01/12/2026, sera (3) – Agente armato: codice letto, prompt riscritti, primo giro vero
-
-**Obiettivo.** Chiudere l'ultimo passo: leggere il codice recuperato con occhi miei e armare
-le due attività pianificate, finora costruite ma spente.
-
-**Fatto**
-
-1. **Connettori verificati.** L'attività settimanale (`trig_019Uezqws1JGS5zwAm1oqM1F`) adesso
-   porta **Hostinger, Gmail, Notion e Slack** (prima nessuno); la giornaliera li aveva già.
-   Entrambe abilitate. Repository raggiungibile: la giornaliera dell'1/12 è girata su `main` e
-   ha chiuso bene.
-
-2. **Codice letto riga per riga** (`applica.py`, `proposte.py`, `occasioni.py`, `posta.py`,
-   `esecuzione.py`, i due ritmi). Regge. I freni ci sono davvero: il testo approvato si applica
-   byte per byte, l'impronta della pagina blocca una modifica fatta nel frattempo, le cifre si
-   ricontrollano al momento di applicare, l'ancora deve comparire una volta sola, il controllo
-   delle perdite guarda titolo, h1, link, immagini, dati strutturati, canonical, noindex e il
-   15% delle parole. `in_chiaro` scioglie le entità HTML prima di cercare i prezzi, quindi
-   «2.200 &euro;» viene riconosciuto come prezzo: dettaglio che sul nostro sito serve davvero.
-   Se Search Console non risponde, il settimanale non propone niente invece di concludere «non
-   c'è nulla da fare».
-
-3. **Tre cose trovate, scritte in `LEGGIMI.md`** (sezione «Tre dettagli che si scoprono solo
-   leggendo il codice»):
-   - `titolo` e `meta-description` **sostituiscono il testo, non il tag**: `<meta …>` nel testo
-     fa rifiutare la proposta. Il `punto` è la frase vecchia nuda, il `testo` quella nuova.
-   - **L'impronta della pagina è sul file locale, non su quello online**: Python non vede il
-     server. Se qualcuno modifica una pagina a mano su Hostinger, il controllo non lo vede. Per
-     questo il prompt della giornaliera impone, prima di ogni caricamento, di confrontare la
-     versione online con `git show HEAD:<percorso>` e di non caricare niente se differiscono.
-   - **Gli esiti vanno passati col nome del file**: `approva/index.php` scrive solo `ident`,
-     `impronta`, `risposta`, `quando`. Il campo `file` lo aggiunge la sessione, altrimenti
-     `esiti-letti.json` non funziona e ogni mattina ricompare la stessa nota.
-
-4. **Primo giro vero, in sola lettura**: `settimanale.py --occasioni` ha letto Search Console e
-   trovato **157 occasioni**, scegliendone tre. La seconda è un ritrovamento concreto: la pagina
-   `/rivenditori-veleco-italia/` sta in **posizione 2,8** per «veleco rivenditori» con 92
-   impressioni e **1 solo clic**, e la parola «rivenditori» **non compare in nessun punto
-   leggibile** — sta solo dentro gli indirizzi (canonical, og:url, un link nel piè). Titolo e H1
-   dicono «Dove comprare». Verificato a mano, non è un falso positivo.
-
-5. **I due prompt riscritti e messi nelle attività.** Via la regola «non modificare mai il
-   sito», che era superata; via il ramo fisso `claude/laughing-wozniak-q8lzcp` (ogni sessione
-   usa il ramo che le viene assegnato, poi unisce in `main`).
-   - **Settimanale**: le proposte per prime (l'ispezione è lenta e i gettoni non si
-     rigenerano), poi il controllo di sempre. Due email distinte: quella delle proposte coi
-     pulsanti, e il resoconto tecnico.
-   - **Giornaliera**: legge `approva/esiti/`, esegue, **confronta online contro git prima di
-     caricare**, carica, conferma, IndexNow, commit e unione in `main`.
-
-**Stato.** L'agente è armato. Prossima partenza: giornaliera **2/12 alle 7:00** (senza sì da
-eseguire non farà niente di nuovo), settimanale **lunedì 7/12 alle 7:20**, che manderà la prima
-email di proposte.
-
-**Punti aperti**
-- La prima email di proposte non l'ha ancora vista nessuno: conviene far girare il settimanale
-  a mano prima di lunedì e guardarla.
-- Richiesta di indicizzazione a mano per `/contatti/` e `/privacy-policy/`: non fatta.
-- Merchant Center: resta il video di verifica in showroom, solo Maurizio. E il reso a 14 giorni
-  che il pannello non ha salvato.
-- Frase in sospeso da confermare con Valentina: «in 3 giorni ti diciamo peso e misure».
 
 ## 01/12/2026, dalla mattina alla notte (riassunto delle sezioni 1–2 e di quelle precedenti)
 
