@@ -2,6 +2,65 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026, notte tarda (21) – «SPEDIZIONE GRATUITA»: il sito smette di contraddirsi
+
+**Obiettivo**
+
+Chiudere la parte A: a Google dichiariamo `shippingRate` 0 € e «Free shipping» su Merchant
+Center, ma il sito in più punti diceva ancora che i costi di consegna si concordano all'ordine.
+
+**Decisione presa**
+
+Maurizio, in una parola: **«SPEDIZIONE GRATUITA»**. Poi «TUTTE» sui punti proposti, e «OK» al
+caricamento. La consegna a domicilio in Italia continentale è compresa nel prezzo, non è una
+promozione e non scade; a scadere il 31/12 sono solo i tre accessori.
+
+**Quanti punti erano davvero**
+
+Ne avevo contati **7**: erano **23**. La prima ricerca cercava «costi» a meno di 60 caratteri da
+«consegna» sulla stessa riga, e le frasi delle regionali sono più lunghe. Corretti tutti:
+
+| dove | punti | cosa diceva |
+|---|---|---|
+| home | 5 | «Tempi e costi si concordano al momento dell'ordine»; e in nessun punto diceva che è compresa |
+| 5 regionali | 15 | «Tempi e costi esatti per la tua provincia…» (FAQ visibile + FAQPage) |
+| rivenditori | 2 | «Per il resto d'Italia tempi e costi… al momento dell'ordine» |
+| condizioni, art. 2 | 1 | «Concordiamo prezzo, pagamento, **tempi e costi** di consegna» |
+
+Adesso si concordano i **tempi**, mai i costi. **Lasciate stare di proposito**: «Per Sicilia e
+Sardegna tempi e costi precisi» (le isole si valutano caso per caso) e, nelle condizioni,
+l'elenco di ciò che la conferma d'ordine deve contenere — art. 51 comma 7 del Codice del
+Consumo, che li indica anche quando sono zero. L'art. 9 era già giusto dal 10/11.
+
+**La trappola del 1° gennaio, disinnescata**
+
+Due **commenti HTML** dicevano «la spedizione è gratuita perché la promozione corre fino al
+31/12» (home) e «dal 1° gennaio va aggiornato `shippingRate`» (pagina Prezzi): chi avesse
+lavorato qui a gennaio avrebbe rimesso un costo che non esiste. Riscritti. Corretta anche la
+voce di `CLAUDE.md` che diceva «Free shipping da rivedere dopo il 31/12».
+
+**Stato attuale: online e verificato**
+
+10 file. Verifica preventiva: **10 identici** alla versione git di partenza. Caricati via TUS,
+**10 POST 201 / PATCH 204**. Riscaricati: **10 identici byte per byte**. 66 blocchi JSON-LD, 0
+rotti. Contate sulle pagine online, le volte che il sito dice che è compresa: home **5**, ogni
+regionale **3**, rivenditori **2**, condizioni **2**. Le due «tempi e costi» rimaste sono quelle
+volute. `lastmod` di rivenditori e condizioni portati a oggi. **`main` a `50112af`.**
+Richiesta di indicizzazione per `/rivenditori-veleco-italia/` fatta da Maurizio e registrata: **9
+pagine in coda**.
+
+**Punti aperti**
+
+- La **guida grande**: 672 impressioni in **posizione 32,2**, nove famiglie di domande su una
+  pagina sola. È il buco più grande che i dati mostrano, e si cura spezzandola.
+- Le 16 ricerche da guardare in incognito; l'integrazione degli 11 blocchi; la bozza Ads da
+  ripulire; `/guida/` da togliere dalla coda delle richieste (è un 301 da ieri sera).
+
+**Prossimi passi**
+
+1. La guida grande, quando lo dice Maurizio.
+2. Le 16 ricerche in incognito.
+
 ## 05/12/2026, notte tarda (20) – Il sito ha la pagina del Veleco Faster
 
 **Obiettivo**

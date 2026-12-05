@@ -18,6 +18,22 @@ anche nello stato dell'agente, così l'email del lunedì non le ripropone:
 Una pagina registrata torna fra quelle da chiedere se cambia dopo la richiesta o se dopo 30
 giorni Google non l'ha presa. Il dettaglio è in `LEGGIMI.md`, sezione «Da far indicizzare».
 
+## 5 dicembre 2026, notte tarda (seconda infornata)
+
+La passata «spedizione gratuita»: 23 punti su 9 file, dove il sito diceva ancora che i costi di
+consegna si concordano al momento dell'ordine mentre a Google dichiariamo spedizione gratuita.
+Caricati e verificati online byte per byte prima di chiedere la rilettura.
+
+| Indirizzo | Che cosa è cambiato | Esito |
+|---|---|---|
+| `/rivenditori-veleco-italia/` | la frase sui costi all'ordine, in 2 posti (FAQ e dati strutturati) | aggiunto alla coda prioritaria |
+
+**Non** sono state richieste le altre sei pagine col testo cambiato (home e cinque regionali):
+erano **già in coda dallo stesso giorno** per i cambi precedenti, e Google quando ci arriva
+legge la pagina dal vivo, quindi prende comunque il testo nuovo. Ripresentarle avrebbe speso la
+quota giornaliera senza spostare la coda. `/condizioni-vendita/` non è stata richiesta: è una
+pagina legale, con poche impressioni, e il cambio è una riga dell'art. 2.
+
 ## 5 dicembre 2026, notte tarda
 
 La pagina Prezzi è diventata **la pagina del Veleco Faster** (commit `eb7de07`): titolo,
