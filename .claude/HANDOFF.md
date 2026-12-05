@@ -2,6 +2,90 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026, pomeriggio (16) – Le 580 ricerche: dove non compariamo
+
+**Obiettivo**
+
+Analisi delle parole chiave **anche dove non compariamo** (priorità approvata da Maurizio:
+«mi piace la tua strategia. Parti da lì e poi le butti su Keywords Planner»). A metà lavoro
+Maurizio ha caricato il file che serviva:
+`Ricerche_Google_su_scooter_per_anziani_e_Veleco_Faster_dicembre_2026.xlsx` — 580 frasi da
+autocompletamento, ricerche correlate e «Le persone hanno chiesto anche», più il controllo di
+chi tiene la prima pagina su 18 ricerche.
+
+**Decisioni prese**
+
+- Nessuna decisione nuova in questa sezione: l'analisi è finita, le mosse sono **proposte**.
+- Resta valida la regola dei due domini approvata stamattina (vedi sezione 15 e `CLAUDE.md`).
+
+**Stato attuale: fatto**
+
+Scritti due file, niente toccato sul sito:
+- `seo/parole-chiave-dicembre-2026.md` — l'analisi.
+- `seo/ricerche-google-dicembre-2026.tsv` — le 580 frasi con gruppo, fonte, e l'esito del
+  confronto col testo visibile di tutte le 30 pagine (frase intera presente sì/no, copertura
+  delle parole, parole che il sito non dice mai). È il mazzo da incollare in Keyword Planner.
+- Una riga di rimando in testa a `seo/parole-chiave.md`.
+
+**Il dato che conta più di tutti**
+
+Su **«veleco faster»** `easyscootergenova.it` è **2°** e `concessionariovelecoitalia.it`
+**non è in prima pagina**. Il sito del noleggio è in prima pagina su 5 ricerche su 18, il
+concessionario su 3; dove ci siamo entrambi loro stanno sopra tranne su «veleco». Spegnere
+l'acquisto sull'altro sito non basta: le pagine restano e si posizionano meglio delle nostre.
+
+**Gli altri risultati**
+
+- Prima pagina in mano ai negozi generalisti di ausili: carraroautomobili.it 11/18,
+  freemo.it 10, vita-facile.it 10, medisanshop.com 8, amazon.it 8. Hanno un carrello, noi no.
+  L'**unica** ricerca generica senza marca dove siamo in prima pagina è «scooter elettrico per
+  anziani normativa» (6°): vinciamo sulle domande, non sul catalogo.
+- Il mercato dice **«disabili» 1,5 volte più di «anziani»** (180 frasi contro 119 su 386 senza
+  marca). Gli indirizzi non si toccano, la parola si può aggiungere dove è vera.
+- «mobility scooter» quasi non si cerca (2 frasi su 386): `parole-chiave.md` lo dava come buco,
+  non lo è.
+- Delle 386 frasi senza marca, **206 descrivono davvero il Faster**; 180 chiedono altro (47
+  usato, 34 coperto/cabinato, 29 marchi altrui, 27 carrozzina, 18 biposto, 17 pieghevole, 16
+  veloce/4x4, 11 noleggio). Da non inseguire. Due da valutare: coperto/cabinato (Veleco ha
+  modelli con tetto; il sito non dice mai *cabinato*, *tettuccio*, *coperto*, *chiuso*, e il
+  noleggio è 4° su «scooter per anziani con tettuccio») e l'usato, già nella guida.
+- Il buco vero sono le **domande nelle parole in cui vengono fatte**: il sito copre il 91% del
+  vocabolario ma quasi mai la frase intera. Agevolazioni/ASL/104: **39 frasi, zero**, e sono
+  quasi tutte domande che Google mostra già («Posso acquistare uno scooter con la legge 104?»
+  ricorre in 8 ricerche, «Qual è la normativa…» in 9). Poi normativa/circolazione 14 → 0,
+  città 21 → 0 (si cerca Roma, Torino, Milano, Napoli, Bologna, Bari, Rimini, Verona: mai una
+  regione, e noi abbiamo cinque pagine regionali), prestazioni 16 → 0, prezzo 34 → 3.
+- **Freno messo per iscritto**: sulla famiglia ASL/bonus la risposta onesta non la sappiamo.
+  Se un mobility scooter sia prescrivibile dal nomenclatore tariffario, e cosa siano i «bonus
+  2026», va verificato su fonti ufficiali prima di scrivere. Salute e soldi pubblici.
+
+**Punti aperti**
+
+- **I volumi**: non si leggono da qui (Supermetrics non abbonato, account Ads senza spesa →
+  solo fasce). Li legge Maurizio da Keyword Planner dell'account CAME, o Claude in Chrome.
+- **Search Console non è leggibile in questa sessione**: la variabile
+  `GOOGLE_SERVICE_ACCOUNT_JSON_B64` non è più nell'ambiente cloud «clienti-siti» (verificato
+  con `get_environment`: c'è solo `PABBLY_WEBHOOK_VELECO`). Quindi la coda delle ricerche a
+  1-3 impressioni non è stata guardata. Maurizio la può rimettere dalle impostazioni
+  dell'ambiente (menu dell'ambiente nella barra del titolo → Edit); una sessione nuova la
+  prende.
+- Restano aperti i punti della sezione 15 (Cowork, Conoscenza del progetto chat, Search
+  Console fra qualche giorno, bozza Ads da ripulire).
+- **Non ancora scritta** l'integrazione approvata degli 11 blocchi: 4 paragrafi in `CLAUDE.md`
+  (IVA confermata il 5/12; i tre divieti e il limite sulla voce di Valentina; la regola dei due
+  domini con la distinzione referral «uno a scelta» / promo «tutti e tre»; il modo di lavorare)
+  più il solo file nuovo `docs/strade-chiuse.md`, e una riga su Liguria e una su Brevo.
+
+**Prossimi passi**
+
+1. Maurizio decide sulle pagine Veleco di `easyscootergenova.it` (togliere o reindirizzare):
+   è la mossa che costa zero contenuti e nessun'altra la rende irrilevante.
+2. Volumi su `seo/ricerche-google-dicembre-2026.tsv` da Keyword Planner, poi la domanda che
+   decide: i gruppi con volume sono le stesse persone o un altro mercato?
+3. Rimettere `GOOGLE_SERVICE_ACCOUNT_JSON_B64` nell'ambiente, per leggere la coda di Search
+   Console.
+4. Scrivere l'integrazione degli 11 blocchi (elenco sopra).
+
 ## 05/12/2026 (15) – Cosa tenere in chat e cosa nel repo; recuperati due documenti
 
 **Obiettivo**

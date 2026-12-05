@@ -1,5 +1,9 @@
 # Parole chiave — concessionariovelecoitalia.it
 
+> **Aggiornamento 5/12/2026:** questo file guarda le parole su cui *già* compariamo.
+> Per la domanda che oggi non raggiungiamo — 580 frasi raccolte dai suggerimenti di Google e
+> il controllo di chi tiene la prima pagina — vedi `seo/parole-chiave-dicembre-2026.md`.
+
 Stato al 3/11/2026. Fonti: Search Console (impressioni e posizione nostre, 5/8–1/11/2026), suggerimenti e
 «ricerche correlate» di Google (ricerche in incognito del 3/11), Google Ads Keyword Planner
 (`keyword-planner-2026-11-03.csv`, volumi a fasce 50 / 500 / 5.000 perché l'account non ha spesa; Italia, italiano,
