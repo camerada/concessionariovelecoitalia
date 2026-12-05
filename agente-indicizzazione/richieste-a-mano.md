@@ -18,6 +18,30 @@ anche nello stato dell'agente, così l'email del lunedì non le ripropone:
 Una pagina registrata torna fra quelle da chiedere se cambia dopo la richiesta o se dopo 30
 giorni Google non l'ha presa. Il dettaglio è in `LEGGIMI.md`, sezione «Da far indicizzare».
 
+## 5 dicembre 2026
+
+Titoli e meta description riscritti lo stesso giorno (passata del vocabolario dei concorrenti,
+commit `fc614bf`), caricati e verificati online file per file **prima** di chiedere la
+rilettura. Tutte e tre erano già indicizzate, ma con il titolo vecchio. Richieste fatte da
+Claude in Chrome sul Mac, tutte accettate, limite giornaliero non raggiunto:
+
+| Indirizzo | Stato prima | Esito |
+|---|---|---|
+| `/guida/` | «L'URL si trova su Google», «La pagina è indicizzata» | aggiunto alla coda prioritaria |
+| `/scooter-elettrico-anziani-prezzi/` | idem | aggiunto alla coda prioritaria |
+| `/scooter-elettrico-senza-patente-anziani/` | idem | aggiunto alla coda prioritaria |
+
+Escluse di proposito, benché modificate lo stesso giorno: la **home** e
+`/guida/mobility-scooter-cosa-sono/`, già in coda dal 4/12 — Google quando ci arriva legge la
+pagina dal vivo, quindi prende comunque il titolo nuovo, e ripresentarle non sposta la coda. Le
+cinque **regionali** e la **promo**: titolo cambiato ma poche impressioni, e la quota
+giornaliera è limitata.
+
+Cosa guardare, e quando: il titolo nuovo nei risultati di ricerca (non la posizione: tre giorni
+non dicono niente) e «Ultima scansione» nell'ispezione. Sulla **home** il titolo del 29/10 è
+ancora da valutare con il CTR prima/dopo: è quella misura, non questa, che dice se cambiare un
+titolo serve.
+
 ## 4 dicembre 2026
 
 Cinque indirizzi, tutti accettati, nessun avviso di quota esaurita. Messaggio identico per
