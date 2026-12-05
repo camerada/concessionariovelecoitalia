@@ -2,6 +2,78 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026, notte fonda (22) – Qual è l'argomento più cercato della guida grande
+
+**Obiettivo**
+
+Prima di spezzare `/guida-scooter-elettrico-anziani/`, misurare quale dei suoi argomenti ha
+domanda vera. Non a naso: con Search Console, ricerca per ricerca.
+
+**La misura**
+
+La pagina, dal 21/7 al 5/12: **673 impressioni, 16 clic**. Google nomina solo il **44%** delle
+impressioni (293 su 673), e nelle nominate la pagina ha **0 clic**: i suoi 16 clic vengono da
+ricerche che Google non dice. Raggruppate per argomento:
+
+| argomento | impressioni nominate | clic | posizione |
+|---|---|---|---|
+| **disabili e agevolazioni** | **113** | 0 | 55,1 |
+| codice della strada | 69 | 0 | 60,9 |
+| «scooter elettrico per anziani» generico | 58 | 0 | 60,2 |
+| autonomia e batteria | 44 | 0 | 72,3 |
+| modelli e marche | 9 | 0 | 2,2 |
+
+Ricerca singola più grossa: **«agevolazioni scooter elettrico disabili»**, 62 impressioni,
+posizione 49,9.
+
+**La scoperta che conta più della risposta: ci facciamo concorrenza da soli**
+
+Su «scooter elettrico per anziani codice della strada» (**217 impressioni**, la ricerca non di
+marca più grossa del sito) Google presenta **cinque pagine nostre**: l'articolo normativa 58
+impr **in posizione 8,8**, la guida grande 65 impr in 60,9, senza-patente 48 impr in 64,6,
+chi-puo-guidarlo 35 impr in 36,3, `/guida/` 11 impr in 78,9. Stessa cosa sulle agevolazioni.
+
+**Conclusione detta a Maurizio**: la guida grande **non va spezzata in nove** — quasi tutti i
+suoi argomenti hanno già il loro articolo; il male è che compete con i propri figli. L'unico
+argomento con domanda vera e **senza pagina propria sono le agevolazioni** (famiglia completa sul
+sito: 4 ricerche nominate, 73 impressioni, 0 clic, posizione media 47).
+
+**Decisione dell'utente**
+
+«Dammi un prompt per la ricerca sulle agevolazioni.» Non l'articolo: prima la ricerca normativa.
+
+**Stato attuale**
+
+Scritto `seo/prompt-ricerca-agevolazioni.md`: il prompt da incollare in una sessione con la
+ricerca sul web, sette domande (IVA 4%, detrazione 19%, ASL e nomenclatore, legge 104, contributi
+regionali e INAIL, cosa non spetta, chi certifica cosa), fonti solo primarie (Normattiva, Agenzia
+delle Entrate, Ministero della Salute, INPS, Gazzetta Ufficiale), e l'ordine di **verificare le
+15 pagine nostre** che già parlano di agevolazioni e segnalarne gli errori. Niente è stato
+scritto sul sito.
+
+**Materiali**
+
+- `/home/user/concessionariovelecoitalia/seo/prompt-ricerca-agevolazioni.md`
+- `/tmp/claude-0/s/875311393773/scratchpad/guida/guida.py` – raggruppa per argomento le ricerche
+  che atterrano sulla guida grande
+- `/tmp/claude-0/s/875311393773/scratchpad/guida/chi.py` – per una ricerca, quali pagine nostre
+  Google serve: è lo strumento che ha trovato la concorrenza interna
+
+**Punti aperti**
+
+- La concorrenza interna su «codice della strada»: cinque pagine, nessuna mossa decisa.
+- Le agevolazioni sono materia fiscale: in `CLAUDE.md` alcune frasi sul tema sono già segnate
+  «da confermare con Valentina» (la sezione sull'usato).
+- `/guida/` è ancora nella coda delle richieste di indicizzazione ma risponde 301: riga da
+  togliere da `stato/indicizzazione-chieste.json`, innocua.
+- Restano: le 16 ricerche in incognito, l'integrazione degli 11 blocchi, la bozza Ads da ripulire.
+
+**Prossimi passi**
+
+1. Maurizio fa la ricerca con il prompt.
+2. Con i risultati in mano: decidere se e dove fare la pagina sulle agevolazioni.
+3. Poi la concorrenza interna sul «codice della strada».
+
 ## 05/12/2026, notte tarda (21) – «SPEDIZIONE GRATUITA»: il sito smette di contraddirsi
 
 **Obiettivo**
