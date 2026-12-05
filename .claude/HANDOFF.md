@@ -2,6 +2,105 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 06/12/2026, notte fonda (24) – Agevolazioni caricate; la concorrenza interna sul Codice della Strada
+
+**Obiettivo**
+
+Due cose: chiudere la riscrittura delle frasi su IVA 4% e detrazione (fatto e online), e la
+«mossa» sulla concorrenza interna, cioè dire a Google quale nostra pagina risponde alla domanda
+sul Codice della Strada.
+
+**Decisioni dell'utente**
+
+- «**Vai con tutto**»: applicare e caricare tutti i punti del blocco A.
+- **Blocco B: no.** «Di ASL non ne parliamo, neanche dell'incapienza.»
+- **Blocco C: no.** I riferimenti che cambiano il 1° gennaio 2027 restano come sono.
+- **Blocco D: no.** «Valentina verifica i documenti e li fa vedere al commercialista, quindi è
+  certa.» Niente clausola di tutela.
+- **Privacy: non è un problema.** Valentina fa firmare un'informativa sua quando ritira i
+  documenti, diversa da quella del sito.
+- **L'indirizzo si rinvia**: lo showroom si sta spostando, si decide insieme a Valentina.
+- «**Ok, fai la mossa**» sulla concorrenza interna.
+
+**Stato attuale – fatto e online**
+
+**35 righe su 13 pagine** riscritte prendendo i dati solo dalla guida AdE di febbraio 2026,
+caricate via API Hostinger e verificate identiche online. Commit `c001589` (il cui messaggio dice
+«ventisei punti»: il conteggio giusto è trentacinque, detto a Maurizio), più il PDF della guida
+nel repo e la regola in CLAUDE.md. Tutto unito in `main`.
+
+Via dal sito: «uno di questi» documenti, la certificazione ASL, «a fattura emessa resta al 22%»,
+la Legge 104 come condizione dell'aliquota, l'obbligo di pagamento tracciabile, il numero della
+Tabella A. Dentro: il **tipo di disabilità A** (niente gravità dell'art. 3 comma 3, niente
+accompagnamento), la **detrazione integrale** senza franchigia, il verbale di altre commissioni
+pubbliche, il limite di 2.840,51 €, e il familiare a carico spostato sotto la **detrazione**
+(per l'IVA la guida lo dà «limitatamente alle agevolazioni auto»).
+
+**La misura della concorrenza interna, chiarita**
+
+Avevo riferito «217 impressioni». Il numero è giusto ma è un altro conteggio, e va detto per
+esteso. Su «scooter elettrico per anziani codice della strada», dal 21/7 al 5/12:
+
+| conteggio | valore |
+|---|---|
+| ricerche (dimensione query) | **132**, 0 clic, posizione media 34,0 |
+| impressioni di pagina (dimensione page), somma | **217** |
+| differenza | **85 ricerche su 132 (64%) mostrano più di una nostra pagina** |
+
+Le cinque pagine: `/guida-scooter-elettrico-anziani/` 65 impr **pos 60,9**;
+`/guida/scooter-elettrico-anziani-normativa/` 58 impr **pos 8,8**;
+`/scooter-elettrico-senza-patente-anziani/` 48 impr pos 64,6;
+`/guida/scooter-per-disabili-chi-puo-guidarlo/` 35 impr pos 36,3; `/guida/` 11 impr pos 78,9.
+
+**Il dato che conta più della cannibalizzazione**: l'articolo normativa è in **prima pagina**
+(posizione 8,8) su 58 impressioni e fa **zero clic**. Quello non è un problema di quale pagina
+Google sceglie: è titolo, descrizione o SERP occupata. Da guardare prima di toccare altro.
+
+**La mossa, applicata**
+
+Tre link interni che indicano l'articolo normativa come la pagina della domanda:
+
+1. `scooter-elettrico-senza-patente-anziani` – rimando dopo la tabella «Dove si può guidare»
+   (prima non linkava l'articolo **da nessuna parte**).
+2. `guida-scooter-elettrico-anziani` – rimando dopo la tabella «Dove si può andare» (prima un
+   solo link, nell'elenco finale degli articoli).
+3. `guida/scooter-per-disabili-chi-puo-guidarlo` – ancora rafforzata: da «Le regole complete le
+   trovi qui» a «Qui trovi tutte le regole del Codice della Strada che lo riguardano».
+
+Testo del rimando: «Queste sono le regole in breve. Per esteso, caso per caso: *scooter elettrico
+per anziani, normativa e Codice della Strada*». Verificati: tag chiusi, paragrafo portato fuori
+dal contenitore con scorrimento orizzontale nella guida grande, resa fotografata su tutt'e due.
+
+**Portata realistica, da non gonfiare**: tre link interni sono un segnale, non una leva. Non
+ribaltano una classifica, e su questo sito un effetto del genere non sarebbe nemmeno misurabile.
+
+**Materiali**
+
+- `/home/user/concessionariovelecoitalia/seo/guida-agenzia-entrate-disabilita-feb-2026.pdf` – **la
+  fonte unica** per IVA e detrazione
+- `/home/user/concessionariovelecoitalia/seo/ricerca-agevolazioni-dicembre-2026.md` – seconda
+  mano, non si cita
+- `/home/user/concessionariovelecoitalia/seo/query-search-console-dicembre-2026.tsv` – 433 ricerche
+- `/tmp/claude-0/s/875311393773/scratchpad/guida/verifica.py` – i due conteggi a confronto
+- `/tmp/claude-0/s/875311393773/scratchpad/carica.sh` – caricamento TUS di un file
+
+**Punti aperti**
+
+- **Zero clic in posizione 8,8** sull'articolo normativa: da capire (titolo? descrizione? AI
+  Overview?). È il punto più promettente che abbia visto oggi.
+- L'**indirizzo di Via Oberdan**: 27 pagine, 72 punti, 5 forme diverse. Rinviato.
+- Tre FAQ della home formulate diversamente fra dati strutturati e testo visibile: disordine, non
+  rischio. Da sistemare quando si tocca la home per altro.
+- Dalle parti precedenti: le 16 ricerche in incognito (`seo/serp-da-controllare-dicembre-2026.md`);
+  l'integrazione degli 11 blocchi; la bozza Ads da ripulire
+  (`seo/report-settembre-2026-e-annunci-ads.md`: Milano come se fosse una sede, 8 recensioni e non
+  7, consegna compresa); `/guida/` da togliere dalla coda delle richieste di indicizzazione.
+
+**Prossimi passi**
+
+1. Guardare perché l'articolo normativa non prende clic dalla prima pagina.
+2. Il resto dei punti aperti, se Maurizio lo chiede.
+
 ## 06/12/2026, notte fonda (23) – La guida dell'Agenzia delle Entrate, edizione febbraio 2026
 
 **Obiettivo**
