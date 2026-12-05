@@ -9,6 +9,20 @@ Questo file guarda **la domanda**, non le nostre posizioni: completa `seo/parole
 (3/11/2026), che partiva da Search Console e quindi vedeva solo le parole su cui già
 compariamo. Niente è stato cambiato sul sito.
 
+> **Aggiornamento del 5/12/2026, sera** — il punto rimasto aperto qui sotto («Search Console
+> non è leggibile in questa sessione») è stato chiuso: la chiave è tornata sull'ambiente e le
+> 433 ricerche vere, coda a 1 impressione compresa, sono state scaricate e incrociate con le
+> 580 frasi. Risultato in **`seo/coda-search-console-dicembre-2026.md`**, dati in
+> `seo/query-search-console-dicembre-2026.tsv`. Due cose scritte qui vanno lette con quella
+> correzione a fianco:
+> - **«mobility scooter quasi non si cerca… non lo è»** (più sotto): le ricerche vere dicono
+>   il contrario — circa 300 impressioni, seconda famiglia non di marca, zero clic. Nel mazzo
+>   dell'autocompletamento non c'era perché Google in italiano non lo propone.
+> - **Solo 74 delle 580 frasi (13%) ci hanno mai portato un'impressione**, e sette gruppi
+>   interi zero. Questo file resta buono come mazzo per Keyword Planner, ma non misura la
+>   domanda; e gli mancano i **termini secchi** («veleco faster», «scooter elettrico»,
+>   «mobility scooter»), che sono le righe con più volume.
+
 ## Prima di tutto: una cosa che non riguarda i contenuti
 
 Sulla ricerca **«veleco faster»** — il nostro prodotto, il nostro nome — la prima pagina è:
