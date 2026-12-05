@@ -2,6 +2,92 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026, sera (17) – Via ai testi: l'ordine è approvato
+
+**Obiettivo**
+
+Decidere cosa fare di testi e parole chiave dopo l'analisi delle 580 ricerche (sezione 16).
+Maurizio: «Per quanto riguarda invece i test e le parole chiave, cosa proponi?» → proposta
+presentata a parole, senza toccare niente → **«ok»**.
+
+**Contesto**
+
+L'analisi delle 580 frasi e i volumi di Keyword Planner sono finiti e in `main` (commit
+`8465838`). Search Console e GA4 **non sono leggibili in questa sessione**: la variabile
+`GOOGLE_SERVICE_ACCOUNT_JSON_B64` è sull'ambiente «analisi pos», non su «clienti-siti»
+(vedi `CLAUDE.md`). Maurizio la stava rimettendo.
+
+**Decisioni prese**
+
+1. **EasyScooter si lascia com'è per ora.** Le istruzioni per il redirect delle pagine Veleco
+   su `easyscootergenova.it` **sono già state mandate a Valentina**, che le deve passare a chi
+   gestisce quel sito. Il punto è in moto, in mano a un terzo: da ricontrollare fra due
+   settimane che i 301 siano davvero su. Finché non lo sono, su «veleco faster» restiamo
+   divisi (loro 2°, noi fuori dalla prima pagina).
+2. **Approvato l'ordine di lavoro sui testi** (quattro punti, sotto). In particolare:
+   - **non si fanno pagine nuove adesso** (30 pagine, 22 indicizzate, `/contatti/` e
+     `/privacy-policy/` non ancora prese da Google);
+   - **un test alla volta**: il titolo della home cambiato il 29/10 non è ancora stato
+     valutato, quindi si valuta quello prima di riscrivere altri titoli;
+   - su «scooter per disabili» (la parola più grande, 1.000-10.000, CPC 1,58 €) **siamo 37° e
+     non ci arriveremo** cambiando titoli: la parola serve per essere ammessi alle
+     combinazioni che la contengono, non per vincere la testa.
+
+**L'ordine approvato**
+
+- **0. Prima leggere, poi scrivere.** Appena la chiave è sull'ambiente: valutare il titolo
+  della home del 29/10 (CTR prima/dopo) e scaricare la coda delle ricerche a 1-3 impressioni,
+  per sapere su quali parole siamo già a pagina 3-4. Mezza giornata, sblocca il resto.
+- **1. Titoli e descrizioni, 20 pagine, una passata sola.** Aggiungere *disabili* (oggi in 2
+  titoli su 20), *motorino* e *4 ruote* dove è vero. Tabella prima/dopo, approvazione riga per
+  riga, poi caricamento in un colpo. «Motorino per anziani» è il pezzo più interessante (CPC
+  1,58 €, 100-1.000, il sito lo dice in 2 pagine su 30) ma **va guardata prima la sua prima
+  pagina**: non ce l'abbiamo nel foglio.
+- **2. Le domande, dentro la guida che c'è già.** Dove può circolare, casco, assicurazione, chi
+  può guidarlo, quanto costa: è l'unico terreno dove siamo in prima pagina senza averci provato
+  (6° su «normativa»). Paragrafi e FAQ in `/guida/`, non pagine nuove.
+- **3. In parcheggio, con il perché.** ASL/104/gratis (CPC 0,21 €, pubblico che non compra, e la
+  risposta onesta richiederebbe di verificare il nomenclatore: salute e soldi pubblici);
+  cabinato/biposto/pieghevole/usato/noleggio (domanda che non serviamo); pagine per città
+  (sede sola a Genova; semmai si rivedono le cinque regionali, non se ne aggiungono).
+
+**Stato attuale**
+
+Approvato l'ordine, cominciata la preparazione del **punto 1**: tabella prima/dopo di titoli e
+meta description delle pagine, da far approvare riga per riga prima di qualsiasi caricamento.
+Niente è stato modificato sul sito.
+
+**Materiali**
+
+- `seo/parole-chiave-dicembre-2026.md` — l'analisi delle 580 frasi + i volumi.
+- `seo/ricerche-google-dicembre-2026.tsv` — 580 frasi con esito del confronto.
+- `seo/volumi-keyword-planner-dicembre-2026.tsv` — 50 parole con fasce e CPC.
+- `CLAUDE.md` — paragrafo sull'ambiente della chiave Google.
+
+**Punti aperti**
+
+- La chiave sull'ambiente «clienti-siti»: Maurizio la stava rimettendo; senza, niente
+  Search Console né GA4 né Merchant da qui.
+- Prima pagina di «motorino per anziani»: da guardare in incognito prima di usare la parola.
+- I 301 su `easyscootergenova.it`: in mano a terzi tramite Valentina, ricontrollare verso il
+  19/12.
+- **Non ancora scritta** l'integrazione approvata degli 11 blocchi: 4 paragrafi in `CLAUDE.md`
+  più il solo file nuovo `docs/strade-chiuse.md`, e una riga su Liguria e una su Brevo.
+- Restano i punti della sezione 15 (Cowork, Conoscenza del progetto chat, bozza Ads da
+  ripulire: Milano come se fosse una sede, 7→8 recensioni, consegna in Italia continentale
+  compresa).
+
+**Prossimi passi**
+
+1. Preparare la tabella prima/dopo di titoli e meta description (punto 1), pronta per quando
+   arrivano i dati del punto 0.
+2. Nella sessione con la chiave: valutare il titolo home del 29/10 e scaricare la coda di
+   Search Console.
+3. Guardare la prima pagina di «motorino per anziani».
+4. Far approvare la tabella riga per riga, poi caricare in un colpo e unire subito in `main`.
+5. Ricontrollare i 301 di `easyscootergenova.it` verso il 19/12.
+6. Scrivere l'integrazione degli 11 blocchi.
+
 ## 05/12/2026, pomeriggio (16) – Le 580 ricerche: dove non compariamo
 
 **Obiettivo**
