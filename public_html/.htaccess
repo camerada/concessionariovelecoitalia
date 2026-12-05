@@ -38,6 +38,12 @@ RewriteRule ^genova/?$ https://concessionariovelecoitalia.it/#dove-siamo [R=301,
 RewriteRule ^shop/?$ https://concessionariovelecoitalia.it/modelli-veleco/ [R=301,L]
 RewriteRule ^(s|home|casa|prova|err|409)/?$ https://concessionariovelecoitalia.it/ [R=301,L]
 
+# --- Doppione della guida: /guida/ era un secondo indice, senza un solo link entrante ---
+# La guida vera e' /guida-scooter-elettrico-anziani/ (25 pagine la linkano, 4.764 parole) e fa
+# già da indice ai cinque articoli. /guida/ ne duplicava la funzione e il titolo. Il `$` nel
+# pattern e' indispensabile: prende /guida/ esatto e NON i figli /guida/<articolo>/.
+RewriteRule ^guida/?$ https://concessionariovelecoitalia.it/guida-scooter-elettrico-anziani/ [R=301,L]
+
 # --- Indirizzo breve da stampare (biglietti, fogli di consegna): porta alle recensioni Google della scheda ---
 RewriteRule ^recensione/?$ https://g.page/r/CcP-5oF7kAJGEB0/review [R=302,L]
 
