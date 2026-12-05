@@ -17,6 +17,7 @@ Prima il sito, poi i post, poi la scheda Google. I post promettono consegna comp
 | 6 | Merchant Center: Faster nei Negozi | dopo la pagina Prezzi | [ ] |
 | 7 | Blog: un articolo a settimana | dal 20 novembre | [ ] |
 | 8 | Report di novembre | 1–2 dicembre | approvato |
+| 9 | **Cambio di indirizzo in Via Oberdan** (vedi §7) | da decidere: tre domande aperte dal 5/12 | [ ] |
 
 Se il blocco 1 non va online entro mercoledì 5, il post di giovedì va messo in bozza.
 
@@ -100,3 +101,69 @@ Il via a ogni blocco; la scelta fra «post programmati» e «tutti in bozza» fi
 Fuori, per scelta: le condizioni di vendita, la notizia del martedì e le storie, il link da veleco.it, la risposta sull'ASL, i reel con video.
 
 Misura (approvato): report a fine novembre e fine dicembre con `report/strumenti/dati-google.py`, confronto sulle sette frasi chiave e sui contatti dal sito. Prima verifica vera delle posizioni a fine gennaio.
+
+## 7. Cambio di indirizzo: Via Oberdan (5/12/2026, da decidere)
+
+Maurizio, il 5/12/2026: **l'indirizzo del concessionario è adesso Via Oberdan, non più
+Via Giuseppe Pessale 20r. È la stessa sede di Easy Scooter.** Niente è stato toccato:
+si decide prima, poi si fa in un blocco solo. Inventario fatto il 5/12.
+
+**Tre cose da decidere prima di muovere un file:**
+
+1. **La grafia esatta.** «Via Guglielmo Oberdan, 32/o/r» (è quella che `404.html` porta
+   già, residuo di un vecchio modello) o «Via Oberdan 32R» (come Google la mostra sulla
+   scheda EasyScooter)? Deve essere identica nei 72 punti del sito, sulla scheda Google e
+   su Merchant Center: un civico scritto in due modi è una NAP incoerente.
+2. **È cambiata solo la sede operativa o anche la legale?** Se la sede legale resta
+   Pessale 20/r, nelle pagine legali (privacy, cookie policy, art. del recesso «per
+   posta» nelle condizioni di vendita) ci va quella, e l'indirizzo nuovo solo dove si
+   parla di showroom. Se è cambiata tutto, cambia tutto.
+3. **Due schede Google allo stesso indirizzo**, la più delicata. La scheda EasyScooter
+   del noleggio è già in Via Oberdan 32R e dentro ci compare «Concessionaria Veleco»
+   (visto nelle ricerche del 1/12, `seo/ricerche-concorrenti/chrome-google-it.md`).
+   Portando lì anche «Concessionario Veleco Italia Distributore Ufficiale» ci sono due
+   schede con stesso titolare, stesso indirizzo e nomi parenti: Google le unisce o ne
+   sospende una, e quella sospesa potrebbe essere la nostra, con le 8 recensioni e i 17
+   prodotti caricati il 5/11. Due schede separate si tengono solo se sono attività
+   distinte e documentabili (noleggio due ruote / vendita ausili per la mobilità),
+   altrimenti conviene consolidare.
+
+**L'ordine conta, e non è quello solito** (prima il sito, poi Google):
+
+| # | Cosa | Perché in quest'ordine | Via libera |
+|---|---|---|---|
+| 1 | **Scheda Google**, per prima | È da lì che la gente prende le indicazioni: adesso manda i clienti all'indirizzo sbagliato. Le recensioni non si perdono cambiando indirizzo sulla stessa scheda, ma Google rimette la scheda in verifica: qualche giorno di ballo nei risultati locali è probabile, e Genova è la zona dove andiamo meglio (145 impressioni, posizione 3,7, la migliore del sito) | [ ] |
+| 2 | **Merchant Center**, prima del video di verifica | I dati dell'attività sono ancora da verificare (`Business details not verified`, CRITICAL, riletto dall'API il 5/12: è l'unica cosa che tiene i due Faster fuori da Google). Se il video si gira dentro lo showroom di Oberdan mentre su Google c'è Pessale, **la verifica salta** | [ ] |
+| 3 | **Sito**, tutto in una passata | Con le coordinate nuove prese da Google Maps, non inventate | [ ] |
+| 4 | Instagram, file di lavoro, `sitemap.xml`, richiesta di rilettura | L'agente di indicizzazione vede le pagine cambiate e manda IndexNow da solo | [ ] |
+
+**Sul sito: 27 pagine, 72 punti.** Non è un cerca-e-sostituisci: l'indirizzo compare in
+cinque forme diverse.
+
+| Dove | Quante | Nota |
+|---|---|---|
+| Piè di pagina | 26 pagine | tre grafie: «Via Giuseppe Pessale 20r», «Via Giuseppe Pessale, 20r», «Via Pessale 20/r» |
+| Dati strutturati `streetAddress` | 9 pagine | home, chi-siamo (×2), le 5 regionali, assistenza-ricambi, contatti |
+| Coordinate `latitude`/`longitude` | 7 pagine | `44.382792, 9.02742` sono di Pessale: vanno rifatte da Maps |
+| Mappa Google incorporata | home | più il link «Apri su Google Maps» in `/contatti/` |
+| Testi visibili e FAQ | home, chi-siamo, guida, assistenza-ricambi, rivenditori, prezzi, promo, senza-patente | ogni FAQ porta l'indirizzo due volte: nel JSON-LD e nel testo visibile |
+| Pagine legali | privacy, cookie policy, condizioni (recesso per posta) | indirizzo del titolare, non dello showroom: vedi domanda 2 |
+| `llms.txt` e `llms1.txt` | 2 | |
+
+**Foto da rifare:** `assets/showroom-insegna-via-pessale.webp` e
+`assets/post-google/foto/showroom-insegna-via-pessale.jpg`, usate su `chi-siamo` con
+didascalia «L'ingresso in Via Giuseppe Pessale 20r» e alt sulla targa della via. Serve
+una foto dell'ingresso nuovo; finché non c'è, quel blocco si toglie, non si ritocca il
+testo lasciando la foto vecchia.
+
+**Fuori dal sito:** indirizzo nel profilo Instagram (`seo/instagram.md`), i due script dei
+video (`post-google/strumenti/cornice-video.js`,
+`post-google/strumenti/video-intro-chiusura.js`) e i testi pronti in
+`post-google/scheda-google.md`, `post-google/prompt-scheda-google.md`, `seo/youtube.md`,
+`seo/prompt-youtube.md`, `seo/post-riscritti-nov-dic-2026.md`.
+
+**Due cose già verificate, da non rifare:**
+- **Metricool è a posto.** Letti tutti i 23 post programmati dal 5/12 al 31/12: nessuno
+  nomina la via. Non si riscrive niente, e vale comunque la regola dell'8/11 (i post già
+  programmati non si modificano).
+- `404.html` dice **già** «Via Guglielmo Oberdan, 32/o/r, 16167 Genova».
