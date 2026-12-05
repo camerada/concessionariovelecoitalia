@@ -2,6 +2,116 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026, notte (19) – Pubblicato, misurato, e trovato un doppione
+
+**Obiettivo**
+
+Quattro cose: mettere online la passata di titoli e descrizioni; dare a Maurizio il prompt per
+le richieste di indicizzazione; **valutare il titolo della home del 29/10**, ora che la chiave
+Google è leggibile; e capire quali pagine sono a un passo dal portare clic.
+
+**Contesto**
+
+Ramo `claude/brave-hopper-6ji8rd`, ambiente «clienti-siti». La variabile
+`GOOGLE_SERVICE_ACCOUNT_JSON_B64` **adesso c'è** su questo ambiente: Search Console e GA4 si
+leggono da qui.
+
+**Decisioni prese**
+
+1. **Via al caricamento**, con la regola detta da Maurizio: «I file su Hostinger sono gli
+   ultimi… sono, diciamo, la linea guida». Quindi niente sovrascritture con versioni vecchie
+   di git senza prima confrontare.
+2. Via al prompt per Claude in Chrome, e poi via all'analisi delle pagine a portata.
+3. **Via al punto 1 della proposta**: sciogliere il doppione della guida.
+
+**Stato attuale: fatto**
+
+- **15 file online**, verificati tre volte: scaricati prima e confrontati con `28b0c0c`
+  (tutti e 15 identici, nessun lavoro più recente da sovrascrivere), caricati con l'API
+  Hostinger (POST 201 / PATCH 204), riscaricati e confrontati byte per byte (**15 identici,
+  0 diversi**). `main` aggiornato in fast-forward a `cc6d475`.
+- **Tre richieste di indicizzazione** fatte da Maurizio in Search Console, tutte accettate:
+  `/guida/`, `/scooter-elettrico-anziani-prezzi/`, `/scooter-elettrico-senza-patente-anziani/`.
+  Registrate con `chieste.py` (8 in coda) e in `agente-indicizzazione/richieste-a-mano.md`.
+- **`origin/main` è a `cd82909`**: tutto quello che è online è anche su main. L'unico commit del
+  ramo che non è su main è il 301 della guida, e giustamente: non è ancora stato caricato.
+
+**Il verdetto sul titolo della home: il test non è vincibile**
+
+| | clic | impressioni | CTR | posizione |
+|---|---|---|---|---|
+| Home, prima (24/9–28/10) | 46 | 2.275 | 2,02% | 6,3 |
+| Home, dopo (29/10–2/12) | 26 | 1.769 | **1,47%** | 5,9 |
+| Resto del sito, prima | 66 | 1.636 | 4,03% | 12,7 |
+| Resto del sito, dopo | 99 | 5.761 | **1,72%** | 12,7 |
+
+Il calo della home **non è concludente**: z = −1,32, cioè 19% di probabilità che sia caso. E il
+controllo smonta l'ipotesi: il resto del sito, dove nessun titolo era cambiato, ha perso il
+quadruplo (−2,32 punti, z = −5,6) per **diluizione** — impressioni +252% su posizioni 12,7,
+dove nessuno clicca. I clic totali del sito sono **saliti** da 112 a 125.
+Per rilevare mezzo punto di CTR sulla home servirebbero 12.300 impressioni per periodo: **otto
+mesi**. Conseguenza scritta in `CLAUDE.md`: **la regola «un test alla volta» non vale per i
+titoli**, che si decidono per pertinenza. Resta misurabile quello che supera il rumore: clic e
+impressioni per pagina, e la comparsa su una famiglia di ricerche nuova.
+Numeri e metodo in `seo/titolo-home-29-ottobre-verdetto.md`.
+
+**L'errore trovato: ci sono due guide**
+
+| | parole | link entranti | impressioni | posizione |
+|---|---|---|---|---|
+| `/guida-scooter-elettrico-anziani/` | 4.764 | **25** | 441 | **36,1** |
+| `/guida/` | 1.301 | **0** | poche | — |
+
+Stamattina ho riscritto il titolo di `/guida/` credendo fosse la guida, e su quella ho speso una
+delle tre richieste di indicizzazione: i due titoli sono diventati quasi gemelli. Mappando i
+link si è visto che `/guida/` è un **doppione funzionale** — linka gli stessi cinque articoli
+che la guida grande già linka, e non riceve un solo link.
+
+**Stato attuale: pronto in locale, NON caricato**
+
+Commit **`6684bda`** (ramo, spinto): 301 da `^guida/?$` in `.htaccess` (il `$` esclude i figli
+`/guida/<articolo>/`) e via la voce di `/guida/` dalla sitemap. Il `.htaccess` online è già
+stato verificato identico a git (2.101 byte entrambi, blocchi ERRORPAGEID intatti), quindi
+sovrascriverlo è sicuro. **Serve il via per caricare.**
+
+**Le altre pagine, dove sono i clic (29/10–2/12, 125 clic / 7.530 impressioni)**
+
+- `/guida/scooter-per-disabili-chi-puo-guidarlo/` **18 clic, 900 impr, 2,00%, pos 7,1** — il
+  secondo incassatore del sito: il terreno delle domande funziona.
+- `/guida/mobility-scooter-cosa-sono/` **1 clic, 579 impr, pos 15,8** — il buco più grande; su
+  «mobility scooter» siamo pos 9,1 con 176 impressioni e **zero clic**.
+- `/modelli-veleco/` 6 clic, 651 impr, 0,92%, pos 11,7 — seconda pagina sulle ricerche di marca.
+- `/guida-scooter-elettrico-anziani/` 9 clic, 441 impr, **pos 36,1** — nove famiglie di domande
+  addosso a una pagina sola.
+
+**Materiali**
+
+- `seo/titolo-home-29-ottobre-verdetto.md` — la misura e perché non è ripetibile
+- `agente-indicizzazione/prompt-chrome-2026-12-05.md` — il prompt consegnato
+- `agente-indicizzazione/richieste-a-mano.md` — sezione «5 dicembre 2026»
+- `CLAUDE.md` — paragrafo «Un cambio di titolo su questo sito non è misurabile»
+
+**Punti aperti**
+
+- **Il 301 della guida non è online**: serve il via. Dopo il caricamento, verificare con curl
+  che `/guida/` dia **301** e che tutti e 5 i figli diano ancora **200**; se si rompe, rimettere
+  il `.htaccess` da git. Poi unire il ramo in `main`.
+- Avvertenza sul metodo: la vista Search Console per **ricerca** mostra solo il 41% delle
+  impressioni e il 19% dei clic. Per i CTR si usa la vista per **pagina**, che è completa.
+- Claude in Chrome **non è pilotabile da qui**: nessun canale verso l'estensione, e
+  `list_computer_folders` è rifiutato (`repository_trust_required`, scelta permanente: non l'ho
+  chiesta). Strada non provata: digitare con `System Events` invece che con JavaScript.
+- Restano: le 16 ricerche in incognito, la parte A sulla consegna, l'integrazione degli 11
+  blocchi, i punti della sezione 15.
+
+**Prossimi passi**
+
+1. Chiedere il via per caricare `.htaccess` e `sitemap.xml` (il 301 di `/guida/`), poi
+   verificare 301 e 200 con curl e unire in `main`.
+2. **Punto 2, già approvato**: rifare la cima di `/guida/mobility-scooter-cosa-sono/` perché chi
+   cerca «mobility scooter» veda subito il Faster, il prezzo e il link ai modelli.
+3. Punto 3: `/modelli-veleco/` e la guida grande da riportare in prima pagina.
+
 ## 05/12/2026, notte (18) – Il vocabolario dei concorrenti è entrato nei titoli
 
 **Obiettivo**
@@ -176,157 +286,39 @@ Niente è stato modificato sul sito.
 5. Ricontrollare i 301 di `easyscootergenova.it` verso il 19/12.
 6. Scrivere l'integrazione degli 11 blocchi.
 
-## 05/12/2026, pomeriggio (16) – Le 580 ricerche: dove non compariamo
+## 05/12/2026 (15–16) – Riassunto: dove lavorare, e le 580 ricerche
 
-**Obiettivo**
+**Sezione 15 – cosa tenere in chat e cosa nel repo.** Lo schema: **Code ha i fatti** (repo, git,
+Search Console, GA4, Merchant, Metricool, server), la chat no — la sua Conoscenza è una copia
+ferma. La prova per scegliere: «per rispondere bene, serve guardare qualcosa?» Se sì è lavoro da
+Code. Tre livelli nel repo: `CLAUDE.md` (fatti stabili) · `.claude/HANDOFF.md` (dove siamo) ·
+file tematici. Il ponte: una decisione presa in chat non esiste finché non è nel repo.
+Verificati **tutti** gli artifact (oltre 60): solo due non avevano gemello nel repo, ora
+recuperati — `seo/report-settembre-2026-e-annunci-ads.md` e
+`docs/superpowers/specs/2026-12-01-agenti-seo-open-source-ricerca.md`. Il progetto Cowork
+`019f33e3-26b1-739e-aecf-3ed1cc39707c` **non è raggiungibile da una sessione cloud** (quattro
+tentativi): risposta definitiva, non un permesso da sistemare. Restano da controllare i nomi dei
+file della Conoscenza chat e, prima di usarla, la bozza Ads da ripulire (Milano come se fosse
+una sede, 8 recensioni, consegna compresa).
 
-Analisi delle parole chiave **anche dove non compariamo** (priorità approvata da Maurizio:
-«mi piace la tua strategia. Parti da lì e poi le butti su Keywords Planner»). A metà lavoro
-Maurizio ha caricato il file che serviva:
-`Ricerche_Google_su_scooter_per_anziani_e_Veleco_Faster_dicembre_2026.xlsx` — 580 frasi da
-autocompletamento, ricerche correlate e «Le persone hanno chiesto anche», più il controllo di
-chi tiene la prima pagina su 18 ricerche.
-
-**Decisioni prese**
-
-- Nessuna decisione nuova in questa sezione: l'analisi è finita, le mosse sono **proposte**.
-- Resta valida la regola dei due domini approvata stamattina (vedi sezione 15 e `CLAUDE.md`).
-
-**Stato attuale: fatto**
-
-Scritti due file, niente toccato sul sito:
-- `seo/parole-chiave-dicembre-2026.md` — l'analisi.
-- `seo/ricerche-google-dicembre-2026.tsv` — le 580 frasi con gruppo, fonte, e l'esito del
-  confronto col testo visibile di tutte le 30 pagine (frase intera presente sì/no, copertura
-  delle parole, parole che il sito non dice mai). È il mazzo da incollare in Keyword Planner.
-- Una riga di rimando in testa a `seo/parole-chiave.md`.
-
-**Il dato che conta più di tutti**
-
-Su **«veleco faster»** `easyscootergenova.it` è **2°** e `concessionariovelecoitalia.it`
-**non è in prima pagina**. Il sito del noleggio è in prima pagina su 5 ricerche su 18, il
-concessionario su 3; dove ci siamo entrambi loro stanno sopra tranne su «veleco». Spegnere
-l'acquisto sull'altro sito non basta: le pagine restano e si posizionano meglio delle nostre.
-
-**Gli altri risultati**
-
-- Prima pagina in mano ai negozi generalisti di ausili: carraroautomobili.it 11/18,
-  freemo.it 10, vita-facile.it 10, medisanshop.com 8, amazon.it 8. Hanno un carrello, noi no.
-  L'**unica** ricerca generica senza marca dove siamo in prima pagina è «scooter elettrico per
-  anziani normativa» (6°): vinciamo sulle domande, non sul catalogo.
-- Il mercato dice **«disabili» 1,5 volte più di «anziani»** (180 frasi contro 119 su 386 senza
-  marca). Gli indirizzi non si toccano, la parola si può aggiungere dove è vera.
-- «mobility scooter» quasi non si cerca (2 frasi su 386): `parole-chiave.md` lo dava come buco,
-  non lo è.
-- Delle 386 frasi senza marca, **206 descrivono davvero il Faster**; 180 chiedono altro (47
-  usato, 34 coperto/cabinato, 29 marchi altrui, 27 carrozzina, 18 biposto, 17 pieghevole, 16
-  veloce/4x4, 11 noleggio). Da non inseguire. Due da valutare: coperto/cabinato (Veleco ha
-  modelli con tetto; il sito non dice mai *cabinato*, *tettuccio*, *coperto*, *chiuso*, e il
-  noleggio è 4° su «scooter per anziani con tettuccio») e l'usato, già nella guida.
-- Il buco vero sono le **domande nelle parole in cui vengono fatte**: il sito copre il 91% del
-  vocabolario ma quasi mai la frase intera. Agevolazioni/ASL/104: **39 frasi, zero**, e sono
-  quasi tutte domande che Google mostra già («Posso acquistare uno scooter con la legge 104?»
-  ricorre in 8 ricerche, «Qual è la normativa…» in 9). Poi normativa/circolazione 14 → 0,
-  città 21 → 0 (si cerca Roma, Torino, Milano, Napoli, Bologna, Bari, Rimini, Verona: mai una
-  regione, e noi abbiamo cinque pagine regionali), prestazioni 16 → 0, prezzo 34 → 3.
-- **Freno messo per iscritto**: sulla famiglia ASL/bonus la risposta onesta non la sappiamo.
-  Se un mobility scooter sia prescrivibile dal nomenclatore tariffario, e cosa siano i «bonus
-  2026», va verificato su fonti ufficiali prima di scrivere. Salute e soldi pubblici.
-
-**Punti aperti**
-
-- **I volumi**: non si leggono da qui (Supermetrics non abbonato, account Ads senza spesa →
-  solo fasce). Li legge Maurizio da Keyword Planner dell'account CAME, o Claude in Chrome.
-- **Search Console non è leggibile in questa sessione**: la variabile
-  `GOOGLE_SERVICE_ACCOUNT_JSON_B64` non è più nell'ambiente cloud «clienti-siti» (verificato
-  con `get_environment`: c'è solo `PABBLY_WEBHOOK_VELECO`). Quindi la coda delle ricerche a
-  1-3 impressioni non è stata guardata. Maurizio la può rimettere dalle impostazioni
-  dell'ambiente (menu dell'ambiente nella barra del titolo → Edit); una sessione nuova la
-  prende.
-- Restano aperti i punti della sezione 15 (Cowork, Conoscenza del progetto chat, Search
-  Console fra qualche giorno, bozza Ads da ripulire).
-- **Non ancora scritta** l'integrazione approvata degli 11 blocchi: 4 paragrafi in `CLAUDE.md`
-  (IVA confermata il 5/12; i tre divieti e il limite sulla voce di Valentina; la regola dei due
-  domini con la distinzione referral «uno a scelta» / promo «tutti e tre»; il modo di lavorare)
-  più il solo file nuovo `docs/strade-chiuse.md`, e una riga su Liguria e una su Brevo.
-
-**Prossimi passi**
-
-1. Maurizio decide sulle pagine Veleco di `easyscootergenova.it` (togliere o reindirizzare):
-   è la mossa che costa zero contenuti e nessun'altra la rende irrilevante.
-2. Volumi su `seo/ricerche-google-dicembre-2026.tsv` da Keyword Planner, poi la domanda che
-   decide: i gruppi con volume sono le stesse persone o un altro mercato?
-3. Rimettere `GOOGLE_SERVICE_ACCOUNT_JSON_B64` nell'ambiente, per leggere la coda di Search
-   Console.
-4. Scrivere l'integrazione degli 11 blocchi (elenco sopra).
-
-## 05/12/2026 (15) – Cosa tenere in chat e cosa nel repo; recuperati due documenti
-
-**Obiettivo**
-
-Quattro domande di Maurizio: dove conviene lavorare (progetti di Claude Code o progetti della
-chat di Claude), se può fare tutto in Code, cosa fare della Conoscenza del progetto chat, e —
-prima di svuotarla — se in chat c'è qualcosa che serve.
-
-**Decisioni prese**
-
-- Nessuna decisione operativa nuova. Lo svuotamento della Conoscenza resta una **proposta**
-  di Claude, sospesa da Maurizio in attesa della verifica.
-
-**Lo schema di lavoro, come l'ho spiegato**
-
-- **Code ha i fatti**: repo, git, Search Console, GA4, Merchant API, Metricool, server. Tutto
-  quello che tocca dati, file o numeri — analisi comprese — si fa qui.
-- **La chat non ha i fatti**: la Conoscenza è una copia ferma. Serve per domande generiche
-  (più sbrigativa: una sessione Code accende un container e clona il repo) e per documenti.
-- **La prova per scegliere**: «per rispondere bene, serve guardare qualcosa?» Se sì, è lavoro
-  da Code anche senza scrivere codice.
-- **Tre livelli nel repo**: `CLAUDE.md` (fatti stabili) · `.claude/HANDOFF.md` (dove siamo
-  adesso) · file tematici in `seo/`, `post-google/`, `agente-indicizzazione/`, `report/`.
-- **Il ponte**: una decisione presa in chat non esiste finché il paragrafo che la spiega non è
-  nel repo.
-
-**Stato attuale: la verifica degli artifact è finita**
-
-Prima avevo filtrato per «veleco» e mi era sfuggito un titolo che non contiene quella parola.
-Guardato tutto l'elenco (oltre 60 voci, gli altri clienti non riguardano Veleco). Esito:
-
-| Documento | Esito |
-|---|---|
-| Veleco: cose da fare (3/11) | gemello in `seo/cose-da-fare.md` |
-| Agente indicizzazione (30/11) | gemello in `agente-indicizzazione/LEGGIMI.md` |
-| Le novità dell'11 novembre | gemelli in `report/` e `seo/giornata-11-11-2026.md` |
-| Domande per Valentina (15/10) | risposte in `CLAUDE.md`, pagina tolta il 21/10 |
-| Registro dei fatti (1/12) | niente, e va bene: la specifica lo registra come approccio scartato |
-| **Report Analitico 90 giorni (20/09)** | mancava → `seo/report-settembre-2026-e-annunci-ads.md` |
-| **Agenti SEO open source (1/12)** | mancava → `docs/superpowers/specs/2026-12-01-agenti-seo-open-source-ricerca.md` |
-| Brief per Claude Code: 16 aggiunte ai siti (30/09) | **non è di Veleco**: è il sito del servizio online di CAME; Veleco compare solo nel portfolio |
-
-I due recuperati sono l'unico materiale di quel progetto chat che non aveva gemello nel repo.
-La ricerca sugli agenti SEO è quella che sta sotto `2026-12-01-agente-propone-design.md`: dieci
-progetti letti uno per uno (seo-autopilot, iannuttall/seo, claude-seo e gli altri) con stelle,
-commit, licenza, e per ciascuno cosa copiare e cosa no. Il collegamento fra i due file è ora
-scritto in testa alla specifica.
-
-**Punti aperti: resta solo quello che può controllare Maurizio**
-
-- **Il progetto Cowork** `.../cowork/project/019f33e3-26b1-739e-aecf-3ed1cc39707c`: da una
-  sessione cloud **non è raggiungibile**, verificato con quattro tentativi (strumenti degli
-  artifact e dei Doc). Non è un permesso da sistemare, è una risposta definitiva.
-- **La Conoscenza del progetto chat**: non è visibile da qui. Servono i nomi dei file.
-- Offerta non accolta: rendere automatica la lettura di `.claude/HANDOFF.md` a ogni sessione
-  nuova (oggi l'hook `SessionStart` scatta solo dopo la compattazione).
-
-**Prossimi passi**
-
-1. Maurizio guarda il progetto Cowork e l'elenco dei file della Conoscenza, e dice se c'è
-   qualcosa che non ha gemello nel repo.
-2. Fra qualche giorno, ricontrollare in Search Console «Ultima scansione» di `/`,
-   `/guida/mobility-scooter-cosa-sono/`, `/modelli-veleco/` e lo stato di `/contatti/` e
-   `/privacy-policy/`.
-3. Prima di usare la bozza Google Ads, correggere le cose invecchiate elencate in fondo a
-   `seo/report-settembre-2026-e-annunci-ads.md` (Milano come se fosse una sede, 8 recensioni,
-   consegna in Italia continentale compresa nel prezzo).
+**Sezione 16 – le 580 ricerche.** Analisi in `seo/parole-chiave-dicembre-2026.md`, dati in
+`seo/ricerche-google-dicembre-2026.tsv` (580 frasi con gruppo, fonte e confronto col testo di
+tutte le 30 pagine). Il dato che conta: su **«veleco faster»** `easyscootergenova.it` è **2°** e
+noi non siamo in prima pagina; il sito del noleggio tiene la prima pagina su 5 ricerche su 18,
+il concessionario su 3. La prima pagina generica è dei negozi di ausili con carrello
+(carraroautomobili 11/18, freemo 10, vita-facile 10): l'unica generica dove siamo in prima
+pagina è «scooter elettrico per anziani normativa» (6°) — **vinciamo sulle domande, non sul
+catalogo**. Il mercato dice «disabili» 1,5 volte più di «anziani». Delle 386 frasi senza marca,
+206 descrivono il Faster e 180 chiedono altro (usato, cabinato, altri marchi, carrozzina,
+biposto): da non inseguire. Il buco sono le **domande nelle parole in cui vengono fatte**:
+agevolazioni/ASL/104 **39 frasi, zero coperte**; normativa 14 → 0; città 21 → 0 (si cerca Roma,
+Torino, Milano, mai una regione, e noi abbiamo cinque pagine regionali). **Freno messo per
+iscritto**: su ASL e «bonus 2026» la risposta onesta non la sappiamo, va verificata su fonti
+ufficiali prima di scrivere — salute e soldi pubblici.
+**Due correzioni arrivate dopo** (vedi `CLAUDE.md` e sezione 17–19): «mobility scooter» **è** un
+buco vero (~300 impressioni, 0 clic), al contrario di quanto diceva questa sezione; e le città
+che ci cercano sono **Genova** in testa, non Roma o Milano. Quel mazzo di 580 frasi è materiale
+per Keyword Planner, non una misura di domanda: solo 74 ci hanno mai portato un'impressione.
 
 ## 04/12/2026, notte (14) – Le cinque immagini sono online
 
