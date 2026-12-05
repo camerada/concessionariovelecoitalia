@@ -2,6 +2,101 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 06/12/2026, notte fonda (23) – La guida dell'Agenzia delle Entrate, edizione febbraio 2026
+
+**Obiettivo**
+
+Rifare le frasi del sito che parlano di IVA al 4% e detrazione del 19%, prendendo i dati **solo**
+dalla guida ufficiale dell'Agenzia delle Entrate.
+
+**Decisione dell'utente**
+
+«**I dati prendiamoli solo da qui.**» La ricerca normativa fatta col prompt
+(`seo/ricerca-agevolazioni-dicembre-2026.md`) resta materiale di seconda mano: si usa per sapere
+*dove guardare*, non come fonte. Poi Maurizio ha consegnato l'**edizione febbraio 2026** della
+guida, che sostituisce quella del 2023 su cui avevo appena rifatto i testi.
+
+**Stato attuale**
+
+Lette dell'edizione 2026 le pagine 1-3 e 26-34 (spese sanitarie, mezzi di ausilio, IVA ridotta).
+Restano da leggere il **quadro riassuntivo e le note, pagine 39-44**: sono quelle che dicono quale
+tipo di disabilità serve e quali documenti, cioè la sostanza dei 15 testi del blocco A.
+
+Cosa conferma l'edizione 2026, rispetto a quanto avevo detto sulla base del 2023:
+
+- **La detrazione del 19% sullo scooter è integrale**, senza la franchigia di 129,11 € (p. 27:
+  «Nel caso in cui il dispositivo medico rientri tra i mezzi necessari all'accompagnamento, alla
+  deambulazione, alla locomozione e al sollevamento delle persone con disabilità ... il diritto
+  alla detrazione del 19% può essere fatto valere sull'intero importo»).
+- **Niente obbligo di pagamento tracciabile** per i dispositivi medici (p. 29, riquadro). La FAQ
+  della home che lo chiede è sbagliata: è il quindicesimo punto del blocco A.
+- **Non serve la disabilità grave**: risoluzione 79/E del 2016, «la grave e permanente invalidità
+  o menomazione non implica necessariamente la condizione di necessità di sostegno intensivo
+  indicata nell'art. 3, comma 3, della legge n. 104/1992» (p. 30).
+- **Persona con disabilità** = chi ha l'attestazione della Commissione dell'art. 4 della L. 104,
+  **ma anche** chi ha la certificazione di altre Commissioni mediche pubbliche (invalidità civile,
+  di lavoro, di guerra). Il possesso si può **autocertificare** (p. 29).
+- La detrazione spetta anche al familiare **solo se** la persona con disabilità è fiscalmente a
+  suo carico, e spetta **per intero a prescindere dal reddito** (art. 15, comma 3-quater, Tuir).
+- Aliquota IVA 4% per «poltrone e veicoli simili, per inabili e persone con disabilità non
+  deambulanti, **anche con motore o altro meccanismo di propulsione**» (p. 32). È la voce dello
+  scooter.
+- **Attenzione**: la documentazione descritta a p. 33 (certificato di invalidità funzionale
+  permanente dell'ASL o della Commissione medica integrata, più il medico curante se il
+  collegamento funzionale non risulta) sta nella sezione dei **sussidi tecnici e informatici**,
+  non in quella dei mezzi di ausilio. Quindi non si può ancora dire che valga per lo scooter:
+  serve il quadro riassuntivo.
+- Novità dell'edizione 2026: recepisce il **D.Lgs. 62/2024**, che cambia la definizione di
+  «persona con disabilità» nell'art. 3 della L. 104. Si applica nei territori in sperimentazione
+  dal 1° gennaio 2025 e **sul resto del territorio dal 1° gennaio 2027**.
+
+**Materiali**
+
+- Guida AdE **febbraio 2026**, 50 pagine, la fonte da usare:
+  `/root/.claude/uploads/0de1d8c0-92d2-53f2-a6ea-7f8e964baf14/8b235d37-Le_Agevolazioni_fiscali_per_le_persone_con_disabilita_102026.pdf`
+  (da copiare nel repo come `seo/guida-agenzia-entrate-disabilita-feb-2026.pdf`)
+- Guida AdE febbraio 2023, superata:
+  `/root/.claude/uploads/0de1d8c0-92d2-53f2-a6ea-7f8e964baf14/a62c9731-Guida_alle_agevolazioni_fiscali_per_le_persone_con_disabilita_.pdf`
+- `/home/user/concessionariovelecoitalia/seo/ricerca-agevolazioni-dicembre-2026.md` – la ricerca,
+  verificata frase per frase ma **non fonte**
+- `/home/user/concessionariovelecoitalia/seo/prompt-ricerca-agevolazioni.md`
+
+**I quattro blocchi proposti** (niente è stato toccato sul sito)
+
+- **A** – le frasi che espongono Valentina: «uno di questi» documenti, la «certificazione ASL»,
+  «IVA al 4% **e Legge 104**», «ai sensi della Legge 104» nelle condizioni di vendita, chi-siamo
+  che fa dipendere il 4% dalla classe del dispositivo, «a fattura emessa resta al 22%», e la FAQ
+  sul pagamento tracciabile. 15 punti su 5 file.
+- **B** – «l'invalidità conta per una cosa sola» (conta per tre); manca la via ASL (codice
+  12.23.03.006); manca l'avviso sull'incapienza e sul limite di 2.840,51 € per il familiare a
+  carico.
+- **C** – il «n. 31» della Tabella A scritto come fatto certo; i riferimenti che cambiano il
+  1° gennaio 2027.
+- **D** – clausola di tutela nelle condizioni di vendita.
+
+L'argomento che regge tutto: **se l'Agenzia contesta l'aliquota, la differenza la paga il
+venditore** – 324,59 € su un Faster piombo, contro un margine di 300-500 €.
+
+**Punti aperti**
+
+- «A fattura emessa resta al 22%»: nessuna delle due edizioni la sostiene o la smentisce. Resta
+  la scelta di toglierla senza metterci altro.
+- Due righe di confine fra A e B: il «fiscalmente a carico» nella home e l'avviso
+  sull'incapienza.
+- La via ASL: dirla è onesto ma ci costa. Decide Maurizio.
+- Il commit della ricerca (`958ec6c`) è sul ramo, **non ancora unito in `main`**.
+- Restano dalle parti precedenti: le 16 ricerche in incognito, l'integrazione degli 11 blocchi,
+  la bozza Ads da ripulire, `/guida/` da togliere dalla coda delle richieste di indicizzazione, e
+  il **cambio di indirizzo in Via Oberdan** (27 pagine, 72 punti) da non mescolare con questo
+  lavoro.
+
+**Prossimi passi**
+
+1. Leggere il quadro riassuntivo e le note (pagine 39-44) dell'edizione 2026.
+2. Riverificare su quella fonte i 15 testi del blocco A e dire a Maurizio cosa cambia.
+3. Copiare il PDF 2026 nel repo e unire in `main` il commit della ricerca.
+4. Col via di Maurizio: applicare, verificare e caricare via API Hostinger.
+
 ## 05/12/2026, notte fonda (22) – Qual è l'argomento più cercato della guida grande
 
 **Obiettivo**
