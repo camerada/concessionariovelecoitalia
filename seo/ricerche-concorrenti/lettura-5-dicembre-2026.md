@@ -8,41 +8,21 @@ vocabolario e per il contenuto delle pagine, non per chi sta davanti.
 
 ---
 
-## 1. Il prezzo: il confronto che abbiamo scritto noi è probabilmente sbagliato, e ci costa 320 €
+## 1. Il prezzo: questione chiusa da Maurizio il 5/12/2026
 
-Sulla pagina Prezzi c'è scritto, di nostra mano:
+Nelle ricerche risultava che il produttore `veleco.it` vende il Faster direttamente in Italia a
+**1.880 € «con IVA ridotta»** (che con IVA al 22% farebbero 2.205 €, cioè il nostro stesso
+prezzo), e che su Amazon oggi comparivano solo versioni con tetto a 2.290 € e 2.564 €. Ne era
+nata l'ipotesi che la frase della pagina Prezzi — «su Amazon il Faster si trova a circa
+1.880 €, qui a 2.200 €, la differenza di 320 € corrisponde a un servizio» — confrontasse due
+IVA diverse.
 
-> «Su Amazon il Faster si trova a circa 1.880 €, qui a 2.200 €. La differenza di 320 €
-> corrisponde a un servizio.»
+**Decisione di Maurizio: la questione si chiude qui.** Amazon lo vende a 1.880 € al pubblico,
+quindi il confronto sulla pagina Prezzi è fra due prezzi omogenei (Amazon espone sempre con
+IVA al 22%: l'agevolata al 4% richiede documenti e non è il prezzo esposto) e **la frase resta
+come è**. Il prezzo del produttore con IVA ridotta **non è un confronto che ci riguarda**.
 
-E più sopra: «Sono i prezzi di listino, **IVA al 22% inclusa**».
-
-Cosa dicono le ricerche:
-
-- **veleco.it, il produttore, vende il Faster direttamente in Italia a 1.880 € «con IVA
-  ridotta»**, spedizione gratuita, garanzia 12 mesi (36 a +499 €). Litio 2.313 €.
-- Su **Amazon oggi** non c'è più nessun Faster a 1.880 €: solo versioni con tetto a 2.290 € e
-  2.564 €.
-- Galox lo vende a 1.840 €, IVA non indicata.
-
-Il conto che cambia tutto: **1.880 € con IVA al 4% fanno 2.205 € con IVA al 22%**
-(1.880 ÷ 1,04 × 1,22). Il nostro 2.200 € è IVA 22%. Se il prezzo del produttore è davvero
-IVA agevolata, **siamo allineati al produttore al centesimo**, non più cari di 320 €.
-
-Quindi oggi sulla nostra pagina dei prezzi:
-
-1. citiamo un prezzo Amazon che non esiste più;
-2. ci scusiamo per una differenza di 320 € che potrebbe non esistere, perché nasce dal
-   confronto fra due IVA diverse;
-3. e la promozione dei tre accessori è stata motivata (4/11) proprio con «coprire i 320 € di
-   differenza con Amazon».
-
-**Da verificare a mano, perché veleco.it risponde 403 alle letture automatiche:** aprire
-veleco.it e la scheda Amazon del Faster e leggere prezzo e IVA. Due minuti di browser.
-
-Se si conferma, la correzione è gratuita e vale più di qualunque titolo: si smette di
-regalare al cliente un argomento che non ha, e si spiega la sola differenza vera (chi
-consegna, chi monta, chi assiste, chi risponde al telefono).
+Da non riaprire in sessioni future: non è un'informazione mancante, è una scelta.
 
 ## 2. La normativa: il punto più serio di tutta la ricerca
 
@@ -186,8 +166,8 @@ separatamente, con un prezzo in mano.
 
 ## Cosa cambia nell'ordine di lavoro
 
-1. **Verificare il prezzo del produttore e di Amazon** (browser, 2 minuti) → poi correggere il
-   confronto sulla pagina Prezzi. È la cosa che vale più soldi e costa meno lavoro.
+1. ~~Il prezzo~~ — chiuso da Maurizio il 5/12: la frase sulla pagina Prezzi resta come è.
+
 2. **I 301 su `easyscootergenova.it`**: promossi a primo posto fra le leve SEO.
 3. **Leggere le norme** prima di scrivere ancora sulla circolazione. Nessuna fretta, nessuna
    modifica alle frasi esistenti finché non si è letto.
