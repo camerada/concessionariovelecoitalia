@@ -197,3 +197,101 @@ forma interrogativa.
 - **La domanda che decide tutto**, da fare dopo i volumi: i gruppi con volume sono le stesse
   persone o un altro mercato? Solo allora si decide se nascono pagine, sezioni della guida o
   niente.
+
+---
+
+# I volumi — aggiunta del 5/12/2026, sera
+
+Maurizio ha portato il foglio «Volumi (Keyword Planner)»: 50 parole chiave con fascia di
+ricerche mensili, variazione annua e CPC. Dati grezzi in
+`seo/volumi-keyword-planner-dicembre-2026.tsv`. Le altre due schede del file non sono
+cambiate. Fasce e non numeri, perché l'account Ads non ha ancora speso.
+
+Il **CPC** qui vale quanto il volume: è quello che gli inserzionisti pagano davvero per quel
+clic, cioè quanto è commerciale il pubblico. Sopra 1,30 € si compra; sotto 0,70 € si guarda.
+
+## La risposta alla domanda che avevamo lasciato aperta
+
+«I gruppi con volume sono le stesse persone o un altro mercato?» Sono **tre mercati diversi**,
+e si distinguono dal CPC.
+
+**Nostro, e grosso.** Una sola testa da migliaia di ricerche è davvero nostra:
+
+| parola | ricerche/mese | CPC |
+|---|---|---|
+| **scooter per disabili** | **1.000-10.000** | 0,28 – **1,58 €** |
+
+Siamo **37°** (`parole-chiave.md`, 3/11). Per confronto, le parole su cui il sito è costruito
+stanno **una fascia sotto**: «scooter elettrico per anziani» e «scooter per anziani» sono
+100-1.000, con lo stesso CPC (1,57 €). Stesso pubblico, stesso valore, **un ordine di
+grandezza di differenza nel volume** — e nei titoli del sito «disabili» compare in **2 pagine
+su 20**. È la conferma col numero di quello che diceva già il conteggio delle frasi.
+
+**Altro mercato, lo lasciamo stare.**
+
+| parola | ricerche/mese | CPC | perché non è nostro |
+|---|---|---|---|
+| carrozzina elettrica | 1.000-10.000 | 0,15 – 0,79 € | sedia a rotelle elettrica, altro prodotto |
+| scooter elettrico senza patente | 1.000-10.000 | **0,04** – 1,01 € | intento misto: microcar e scooter per ragazzi |
+| scooter elettrico per anziani usato | 100-1.000 | **0,01** – 0,51 € | non compra |
+| scooter per disabili usato | 100-1.000 | **0,02** – 0,49 € | non compra |
+| scooter per disabili **gratis** | 100-1.000 | 0,21 – 0,62 € | cerca un mezzo gratuito |
+
+I CPC a 1-2 centesimi sull'usato chiudono la questione: nessuno paga per quel pubblico perché
+quel pubblico non compra. Era già la scelta del 3/11, ora ha una prova.
+
+**Quello che cresce.**
+
+| parola | ricerche/mese | variazione | CPC |
+|---|---|---|---|
+| scooter per anziani **senza patente** | 100-1.000 | **+900%** | 0,25 – 1,55 € |
+| quadriciclo elettrico per anziani | 100-1.000 | **+900%** | 0,27 – 1,57 € |
+| scooter per anziani torino | 10-100 | nuova | — |
+| scooter elettrico per anziani 2 posti | 10-100 | nuova | 0,47 – 1,57 € |
+
+Il +900% di «scooter per anziani senza patente» è nostro e abbiamo già la pagina. Quello di
+«quadriciclo elettrico per anziani» è in buona parte microcar — ed è la ricerca su cui
+`easyscootergenova.it` è 4°.
+
+**Il regalo**: **«motorino per anziani»**, 100-1.000 ricerche al mese con CPC fino a **1,58 €**
+— il più alto di tutto l'elenco, insieme a «scooter per disabili». È il modo in cui la gente
+comune chiama questo mezzo. **Il sito lo dice in 2 pagine su 30.** Volume, pubblico che compra,
+e una parola che non usiamo: non capita spesso.
+
+## Due cose che avevo scritto stamattina e che i volumi correggono
+
+1. **«mobility scooter» non è trascurabile.** Stamattina, contando le frasi dei suggerimenti
+   (2 su 386), avevo concluso che quasi non si cerca. Keyword Planner la dà a **100-1.000**,
+   la stessa fascia di «scooter elettrico per anziani», con CPC fino a 1,57 €. Le due fonti
+   misurano cose diverse: i suggerimenti contano quante *varianti* si digitano, il Planner
+   quante *ricerche* arrivano. La parola sta bene dov'è, nelle 6 pagine che la usano.
+
+2. **La famiglia ASL / Legge 104 / gratis vale molto meno di quanto sembrasse.** L'avevo messa
+   come il buco più grande: 39 frasi raccolte, zero risposte sul sito. Ma prese una per una,
+   «scooter per disabili asl», «con legge 104», «detrazione fiscale» danno tutte **dati
+   insufficienti**; «agevolazioni» sta a 10-100; l'unica con volume vero è «scooter per
+   disabili gratis» (100-1.000) e ha **CPC 0,21-0,62 €**, cioè un pubblico che cerca un mezzo
+   gratis e non lo compra. I suggerimenti di Google moltiplicano le varianti di una domanda
+   che fanno in pochi. **Resta materia da guida**, dove costa poco e serve a chi è già
+   arrivato; **non una pagina**, e non la priorità.
+
+## Quello che i volumi promuovono, in ordine
+
+1. **«scooter per disabili»** e la parola *disabili* nei titoli e nei testi dove è vera. Unica
+   testa grande e commerciale, noi 37°, 2 titoli su 20 la contengono.
+2. **«motorino per anziani»**: CPC più alto dell'elenco, il sito non la usa.
+3. **Senza patente per anziani** (+900%): la pagina c'è, va separata meglio dalla microcar.
+4. **4 ruote**: 39 frasi e «scooter elettrico 4 ruote» a 100-1.000 con CPC 1,32 €. Il Faster è
+   a quattro ruote e il sito lo dice (11 pagine «4 ruote», 19 «quattro ruote»): qui siamo a
+   posto, va solo controllato che lo dicano i titoli giusti.
+5. **Prezzi**: «scooter elettrico per anziani prezzi» 100-1.000, CPC 1,57 €. La pagina c'è.
+
+Niente di tutto questo è stato fatto: sono proposte, e vanno decise da Maurizio.
+
+## Resta aperto
+
+- **La coda di Search Console** (ricerche a 1-3 impressioni): non letta, la chiave Google non
+  era sull'ambiente di questa sessione. È l'unica fonte che dice su quali di queste parole
+  *noi* stiamo già comparendo senza accorgercene.
+- **Le pagine Veleco su `easyscootergenova.it`**: vedi la prima sezione di questo file. Nessun
+  volume cambia quel punto.
