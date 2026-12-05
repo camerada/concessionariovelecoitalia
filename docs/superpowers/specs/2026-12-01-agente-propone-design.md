@@ -2,6 +2,8 @@
 
 **Scritto il 1/12/2026.** Sostituisce `2026-12-01-agente-indicizzazione-azioni-design.md`, che
 partiva da un altro presupposto (l'agente scriveva da sé, con un registro di fatti come freno).
+La ricerca che sta sotto queste scelte — dieci agenti SEO open source letti uno per uno, con
+cosa copiare e cosa no — è in `2026-12-01-agenti-seo-open-source-ricerca.md`.
 
 ## L'intento
 

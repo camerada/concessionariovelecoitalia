@@ -2,6 +2,74 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 05/12/2026 (15) – Cosa tenere in chat e cosa nel repo; recuperati due documenti
+
+**Obiettivo**
+
+Quattro domande di Maurizio: dove conviene lavorare (progetti di Claude Code o progetti della
+chat di Claude), se può fare tutto in Code, cosa fare della Conoscenza del progetto chat, e —
+prima di svuotarla — se in chat c'è qualcosa che serve.
+
+**Decisioni prese**
+
+- Nessuna decisione operativa nuova. Lo svuotamento della Conoscenza resta una **proposta**
+  di Claude, sospesa da Maurizio in attesa della verifica.
+
+**Lo schema di lavoro, come l'ho spiegato**
+
+- **Code ha i fatti**: repo, git, Search Console, GA4, Merchant API, Metricool, server. Tutto
+  quello che tocca dati, file o numeri — analisi comprese — si fa qui.
+- **La chat non ha i fatti**: la Conoscenza è una copia ferma. Serve per domande generiche
+  (più sbrigativa: una sessione Code accende un container e clona il repo) e per documenti.
+- **La prova per scegliere**: «per rispondere bene, serve guardare qualcosa?» Se sì, è lavoro
+  da Code anche senza scrivere codice.
+- **Tre livelli nel repo**: `CLAUDE.md` (fatti stabili) · `.claude/HANDOFF.md` (dove siamo
+  adesso) · file tematici in `seo/`, `post-google/`, `agente-indicizzazione/`, `report/`.
+- **Il ponte**: una decisione presa in chat non esiste finché il paragrafo che la spiega non è
+  nel repo.
+
+**Stato attuale: la verifica degli artifact è finita**
+
+Prima avevo filtrato per «veleco» e mi era sfuggito un titolo che non contiene quella parola.
+Guardato tutto l'elenco (oltre 60 voci, gli altri clienti non riguardano Veleco). Esito:
+
+| Documento | Esito |
+|---|---|
+| Veleco: cose da fare (3/11) | gemello in `seo/cose-da-fare.md` |
+| Agente indicizzazione (30/11) | gemello in `agente-indicizzazione/LEGGIMI.md` |
+| Le novità dell'11 novembre | gemelli in `report/` e `seo/giornata-11-11-2026.md` |
+| Domande per Valentina (15/10) | risposte in `CLAUDE.md`, pagina tolta il 21/10 |
+| Registro dei fatti (1/12) | niente, e va bene: la specifica lo registra come approccio scartato |
+| **Report Analitico 90 giorni (20/09)** | mancava → `seo/report-settembre-2026-e-annunci-ads.md` |
+| **Agenti SEO open source (1/12)** | mancava → `docs/superpowers/specs/2026-12-01-agenti-seo-open-source-ricerca.md` |
+| Brief per Claude Code: 16 aggiunte ai siti (30/09) | **non è di Veleco**: è il sito del servizio online di CAME; Veleco compare solo nel portfolio |
+
+I due recuperati sono l'unico materiale di quel progetto chat che non aveva gemello nel repo.
+La ricerca sugli agenti SEO è quella che sta sotto `2026-12-01-agente-propone-design.md`: dieci
+progetti letti uno per uno (seo-autopilot, iannuttall/seo, claude-seo e gli altri) con stelle,
+commit, licenza, e per ciascuno cosa copiare e cosa no. Il collegamento fra i due file è ora
+scritto in testa alla specifica.
+
+**Punti aperti: resta solo quello che può controllare Maurizio**
+
+- **Il progetto Cowork** `.../cowork/project/019f33e3-26b1-739e-aecf-3ed1cc39707c`: da una
+  sessione cloud **non è raggiungibile**, verificato con quattro tentativi (strumenti degli
+  artifact e dei Doc). Non è un permesso da sistemare, è una risposta definitiva.
+- **La Conoscenza del progetto chat**: non è visibile da qui. Servono i nomi dei file.
+- Offerta non accolta: rendere automatica la lettura di `.claude/HANDOFF.md` a ogni sessione
+  nuova (oggi l'hook `SessionStart` scatta solo dopo la compattazione).
+
+**Prossimi passi**
+
+1. Maurizio guarda il progetto Cowork e l'elenco dei file della Conoscenza, e dice se c'è
+   qualcosa che non ha gemello nel repo.
+2. Fra qualche giorno, ricontrollare in Search Console «Ultima scansione» di `/`,
+   `/guida/mobility-scooter-cosa-sono/`, `/modelli-veleco/` e lo stato di `/contatti/` e
+   `/privacy-policy/`.
+3. Prima di usare la bozza Google Ads, correggere le cose invecchiate elencate in fondo a
+   `seo/report-settembre-2026-e-annunci-ads.md` (Milano come se fosse una sede, 8 recensioni,
+   consegna in Italia continentale compresa nel prezzo).
+
 ## 04/12/2026, notte (14) – Le cinque immagini sono online
 
 Maurizio ha dato il via («carica, al massimo non vengono utilizzate»): le cinque immagini che
