@@ -18,6 +18,33 @@ anche nello stato dell'agente, così l'email del lunedì non le ripropone:
 Una pagina registrata torna fra quelle da chiedere se cambia dopo la richiesta o se dopo 30
 giorni Google non l'ha presa. Il dettaglio è in `LEGGIMI.md`, sezione «Da far indicizzare».
 
+## 5 dicembre 2026, notte tarda
+
+La pagina Prezzi è diventata **la pagina del Veleco Faster** (commit `eb7de07`): titolo,
+descrizione, H1, breadcrumb, cinque righe nuove di scheda tecnica, e su 25 pagine il link nel
+piè è passato da «Prezzi degli scooter per anziani» a «Veleco Faster: prezzi e scheda tecnica».
+Caricata e verificata online byte per byte **prima** di chiedere la rilettura; richiesta fatta
+da Maurizio e accettata.
+
+| Indirizzo | Che cosa è cambiato | Esito |
+|---|---|---|
+| `/scooter-elettrico-anziani-prezzi/` | title, description, H1, breadcrumb, scheda tecnica | aggiunto alla coda prioritaria |
+
+È la **seconda** richiesta per questa pagina nello stesso giorno: la prima era per il titolo del
+mattino, questa per la versione del Faster. La data in `stato/indicizzazione-chieste.json` non
+cambia (è la stessa giornata), e va bene così: quello che Google leggerà quando arriverà è la
+pagina dal vivo, cioè questa.
+
+Le altre 24 pagine non sono state richieste: è cambiata una riga del piè di pagina, non il
+contenuto, e i loro `lastmod` sono rimasti quelli di prima di proposito — falsarli farebbe
+ripartire 24 riscansioni inutili.
+
+**Da sistemare quando si torna sull'agente:** `/guida/` è ancora nella coda delle richieste
+(segnata il 5/12 al mattino), ma dalla sera di quel giorno risponde **301** verso
+`/guida-scooter-elettrico-anziani/` e non è più nella sitemap. La voce non fa danni — nessun
+ritmo la ripesca, perché le pagine da chiedere vengono dalla sitemap — ma è una riga da togliere
+per non confondere chi legge il file.
+
 ## 5 dicembre 2026
 
 Titoli e meta description riscritti lo stesso giorno (passata del vocabolario dei concorrenti,
