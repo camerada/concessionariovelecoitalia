@@ -2,6 +2,64 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 06/12/2026, notte (25) – Le schermate: tre correzioni mie, e un concorrente che avevamo già scritto
+
+**Obiettivo**
+
+Guardare, schermata per schermata, cosa c'è davvero nelle ricerche dove non prendiamo clic.
+Maurizio ha mandato cinque immagini; sono fatti osservati, non misure.
+
+**Decisioni dell'utente, dalla parte precedente**
+
+- «**1 SCRIVILO**»: il paragrafo di risposta in apertura dell'articolo normativa. Fatto, online,
+  commit `a1266f4`.
+- «**2 DIREI DI NO**»: su «scooter per anziani senza patente» non si fa niente. Quella schermata
+  è fatta di prodotti e lì non si entra scrivendo meglio.
+
+**Le tre cose che avevo detto male**
+
+1. **Avevo affermato che su «scooter per anziani senza patente» non comparivamo.** Falso:
+   `concessionariovelecoitalia.it` è in **fondo alla prima pagina**, con uno snippet buono («Il
+   Veleco Faster, quattro ruote senza patente · Autonomia 45-60 km · Portata 160 kg · 12 km/h»).
+   Ci siamo anche su «scooter elettrico senza patente e assicurazione», ultimo risultato della
+   prima pagina (coerente con la posizione media 16,4).
+2. **Il Faster a 1.889 € l'avevo attribuito a eBay IT.** In questa schermata la fonte è
+   **Amazon.it**. Il carosello sponsorizzato ruota: la fonte di quella scheda non è un dato fermo.
+3. **GaloxScooter a 1.840 € l'ho presentato come scoperta nuova. Non lo è**: era già scritto nei
+   nostri appunti del 5 dicembre, `seo/ricerche-concorrenti/chat-claude.md`, con anche il **Faster
+   con tetto a 2.180 €**. Non l'ho riletto quando ho consigliato il video di verifica Merchant.
+
+**Quello che le schermate aggiungono su Galox, e che non avevamo**
+
+galoxscooter.com (Galox Group, Lentate sul Seveso, MB) sulle nostre stesse ricerche:
+- **compra annunci Google** («Scooter Anziani Senza Patente – Scopri La Gamma a 4 Ruote», con
+  cinque sitelink di categoria);
+- ha una **scheda Google locale** con pulsanti Sito web / Indicazioni / Chiamaci e **108
+  recensioni a 5,0** (noi: 8 a 5,0);
+- esce anche in **organico normale** sulla ricerca dove usciamo noi, col prezzo in snippet.
+
+Dagli appunti del 5/12, non verificato stanotte: carrello, officina in Brianza, ritiro e
+riconsegna in tutta Italia, garanzia, e «**è il negozio che spiega meglio il quadro normativo**»
+(cita artt. 46 e 190). Nessuna persona dell'azienda nominata.
+
+**Perché conta**
+
+1.840 € contro 2.200 € sono **360 €**, più del nostro margine minimo (300–500 €). E contro Galox
+l'argomento «da noi c'è l'assistenza» è più debole che contro Amazon: loro hanno officina,
+garanzia e 108 recensioni. La **FAQ della pagina Prezzi nomina solo Amazon** («circa 1.880 €»):
+contro un rivenditore italiano strutturato quella risposta non copre.
+
+**Non verificato alla fonte**: galoxscooter.com risponde **202 con corpo vuoto** alla lettura
+automatica (come easyscootergenova.it; ebay.it 403, veleco.it e shop.veleco.eu 403). I prezzi
+stanotte vengono dagli snippet di Google, non dalle pagine.
+
+**Punti aperti**
+
+- Cosa fare del confronto di prezzo: è una decisione commerciale, non SEO. Non proposta.
+- Il video di verifica Merchant resta l'unica cosa che tiene i Faster fuori da Google, ma entrare
+  significa stare nella stessa fila di Galox a 1.840 €.
+- Tutto il resto dei punti aperti è nelle sezioni precedenti.
+
 ## 06/12/2026, notte fonda (24) – Agevolazioni caricate; la concorrenza interna sul Codice della Strada
 
 **Obiettivo**
