@@ -53,6 +53,36 @@ contro un rivenditore italiano strutturato quella risposta non copre.
 automatica (come easyscootergenova.it; ebay.it 403, veleco.it e shop.veleco.eu 403). I prezzi
 stanotte vengono dagli snippet di Google, non dalle pagine.
 
+**Correzione alla correzione (Maurizio, subito dopo)**
+
+Le posizioni medie **escludono la prima pagina**: 16,4 e 31,2 sono seconda pagina e oltre. Il
+«fondo della prima pagina» che avevo letto nelle schermate era **seconda pagina**: le immagini
+scorrono di continuo e non mostrano dove finisce la prima. Quindi l'affermazione di partenza
+(«non siamo in prima pagina») era giusta, e l'ho corretta con una sbagliata. Un solo risultato
+nostro è in prima pagina su queste ricerche: l'articolo normativa, posizione 8,8.
+
+**Le immagini: ci siamo, e si misura** (letto da Search Console, `type: "image"`, 21/7–5/12)
+
+| tipo di ricerca | impressioni | clic | CTR | posizione |
+|---|---|---|---|---|
+| web | 14.711 | 430 | 2,92% | 8,5 |
+| **immagini** | **515** | **6** | 1,17% | **32,0** |
+| video | 0 | 0 | – | – |
+
+Pagine: `/` 129 impr (1 clic, pos 24,8); `/scooter-elettrico-senza-patente-anziani/` 111 impr
+(**0 clic**, pos 44,5); `/modelli-veleco/` 62 (0, pos 39,7); **`/chi-siamo/` 55 impr, 3 clic, pos
+12,1** — metà dei clic da immagini del sito, e la sola pagina con immagini in alto; poi le
+regionali (Campania 49, Piemonte 33, Lombardia 31).
+
+Il fatto che conta: **le foto delle persone si posizionano, quelle del prodotto no.** `/chi-siamo/`
+sta a 12,1 e porta clic; le pagine di prodotto stanno fra 37 e 48 e portano zero. «veleco
+assistenza» per immagini è in **posizione 3,0**.
+
+Su «scooter per anziani senza patente» le nostre immagini sono a **posizione 58,3** con 3
+impressioni: l'immagine in alto nel blocco della schermata **probabilmente non è nostra**, anche
+se il titolo tronco combacia col nostro `<title>` e l'alt nostro comincia con «Veleco Faster».
+Non verificabile da una schermata.
+
 **Punti aperti**
 
 - Cosa fare del confronto di prezzo: è una decisione commerciale, non SEO. Non proposta.
