@@ -1,28 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <url><loc>https://concessionariovelecoitalia.it/</loc><lastmod>2026-12-05</lastmod></url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/</loc><lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-dettaglio-motore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-ricarica-cavo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-sospensioni-dettaglio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-freni.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-luci.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-cruscotto-usb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/video-anteprima.jpg</image:loc></image:image>
+  </url>
 
   <url><loc>https://concessionariovelecoitalia.it/contatti/</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/chi-siamo/</loc><lastmod>2026-11-30</lastmod></url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/chi-siamo/</loc><lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/valentina-colomba-veleco.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/showroom-insegna-via-pessale.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/showroom-interno.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-showroom.webp</image:loc></image:image>
+  </url>
   <url><loc>https://concessionariovelecoitalia.it/guida-scooter-elettrico-anziani/</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/modelli-veleco/</loc><lastmod>2026-11-30</lastmod></url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/modelli-veleco/</loc><lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-faster.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-gravis.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-sharpy.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-looper.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-jumpy.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-faster-tetto.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-draco.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-turris.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-cristal.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-zt15.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-zt63.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-zt16.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-cosmo.webp</image:loc></image:image>
+  </url>
   <url><loc>https://concessionariovelecoitalia.it/assistenza-ricambi/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://concessionariovelecoitalia.it/rivenditori-veleco-italia/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/promo/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-prezzi/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/scooter-elettrico-senza-patente-anziani/</loc><lastmod>2026-12-05</lastmod></url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/promo/</loc><lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/promo/borsa-bracciolo-montata.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/promo/borsa-bracciolo-posizione.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/promo/supporto-telefono-manubrio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/promo/copertura-scooter-coperto.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-prezzi/</loc><lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-faster.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-rosso.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-blu.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-nero.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-antracite.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/scooter-elettrico-senza-patente-anziani/</loc><lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/modelli/veleco-faster.webp</image:loc></image:image>
+  </url>
   <url><loc>https://concessionariovelecoitalia.it/guida/scooter-per-disabili-chi-puo-guidarlo/</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://concessionariovelecoitalia.it/guida/mobility-scooter-cosa-sono/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://concessionariovelecoitalia.it/guida/scooter-elettrico-anziani-coperto/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://concessionariovelecoitalia.it/guida/scooter-elettrico-anziani-normativa/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://concessionariovelecoitalia.it/guida/autonomia-scooter-elettrico-anziani/</loc><lastmod>2026-11-10</lastmod></url>
 
-  <url><loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-piemonte/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-lombardia/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-toscana/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-lazio/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-campania/</loc><lastmod>2026-12-05</lastmod></url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-piemonte/</loc><lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-dettaglio-motore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-ricarica-cavo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-sospensioni-dettaglio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-freni.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-luci.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-cruscotto-usb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/video-anteprima.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-lombardia/</loc><lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-dettaglio-motore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-ricarica-cavo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-sospensioni-dettaglio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-freni.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-luci.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-cruscotto-usb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/video-anteprima.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-toscana/</loc><lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-dettaglio-motore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-ricarica-cavo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-sospensioni-dettaglio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-freni.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-luci.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-cruscotto-usb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/video-anteprima.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-lazio/</loc><lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-dettaglio-motore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-ricarica-cavo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-sospensioni-dettaglio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-freni.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-luci.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-cruscotto-usb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/video-anteprima.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://concessionariovelecoitalia.it/scooter-elettrico-anziani-campania/</loc><lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-dettaglio-motore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-ricarica-cavo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-sospensioni-dettaglio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-freni.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-luci.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/veleco-faster-cruscotto-usb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://concessionariovelecoitalia.it/assets/video-anteprima.jpg</image:loc></image:image>
+  </url>
 
   <url><loc>https://concessionariovelecoitalia.it/privacy-policy/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://concessionariovelecoitalia.it/cookie-policy/</loc><lastmod>2026-10-06</lastmod></url>
