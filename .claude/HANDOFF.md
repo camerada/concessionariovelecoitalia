@@ -2,6 +2,69 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 07/12/2026, notte (26) – Immagini: misure, i quattro colori, sitemap immagini
+
+**Obiettivo**
+
+Eseguire i tre interventi che Maurizio aveva approvato dopo il censimento delle immagini, e
+caricarli.
+
+**Decisioni dell'utente**
+
+- «**fai il punto 1**»: gli attributi `width`/`height` sulle 35 immagini delle cinque pagine
+  regionali.
+- «**anche le immagini dei colori del faster le puoi mettere, dove parliamo del faster**»: via
+  libera al blocco «I quattro colori» sulla pagina Prezzi.
+- «**e aggiorniamo anche la sitemap**»: sitemap immagini.
+- «**Crea le immagini che servono e poi aggiorna. Ho connesso anche Hostinger.**», con allegata
+  la **foto del Faster rosso nel verso giusto** (guarda a destra, come blu, nero e antracite:
+  quella vecchia era specchiata).
+
+**Stato: fatto nel repo**
+
+1. **Misure sulle regionali** – 35 immagini, 7 per pagina, `width`/`height` reali dopo l'`alt`.
+   Verificato con Playwright: nessuna deformazione. Si è scoperto che il difetto era meno grave
+   di come l'avevo presentato: `.f-media` ha già `aspect-ratio:4/3`, quindi solo le 5 hero
+   facevano saltare il layout, non 35.
+2. **Blocco «I quattro colori»** sulla pagina Prezzi, dopo la scheda tecnica. Testo: «Il Faster
+   esiste in rosso, blu, nero e antracite. La meccanica è la stessa: cambia solo la carrozzeria.
+   Dicci quale ti interessa quando ci chiami.» Nessuna promessa su disponibilità o tempi.
+3. **Sitemap immagini** – namespace `sitemap-image/1.1` e **75 tag `image:image` su 11 URL**.
+   Loghi esclusi. `lastmod` a `2026-12-07` sulle 6 pagine toccate.
+4. **Foto rossa nuova** – da PNG 788×678 a `assets/veleco-faster-rosso.webp` **550×481, 30.180
+   byte**, ritagliando il bianco in eccesso perché il soggetto riempisse il **96%** come nelle
+   altre tre; attributi in pagina aggiornati da `450 450` a `550 481`. Verificato a schermo:
+   quattro scooter della stessa dimensione, tutti rivolti nello stesso verso.
+
+**Lezioni tecniche**
+
+- `convert -quality` **non arriva al delegato webp** su questa macchina: quattro qualità diverse
+  davano tutte 22.626 byte. `cwebp` non è installato. Si usa **Pillow**
+  (`r.save(f, 'WEBP', quality=82, method=6)`), che risponde: 82 → 27,5 KB, 86 → 31 KB, 90 → 38 KB.
+- Gli attributi `width`/`height` **fissano l'altezza e annullano `aspect-ratio`** se nel CSS manca
+  `height:auto`. Le foto colore venivano 260×450, 260×489, 260×550, 260×499.
+- Gli screenshot con `file://` non caricano `/assets/...`: serve `python3 -m http.server 8777`
+  dentro `public_html`. E va cliccato «Accetta» sul banner, che altrimenti copre il fondo.
+
+**Punti aperti**
+
+- L'indirizzo di Via Oberdan: rinviato, si decide con Valentina (27 pagine, 72 punti, 5 forme).
+- Verifica Merchant Center: il video in showroom resta l'unica cosa che tiene i due Faster fuori
+  da Google. Ma entrare significa stare nella stessa fila di Galox a 1.840 €.
+- La FAQ della pagina Prezzi nomina **solo Amazon**: contro Galox (officina, garanzia, 108
+  recensioni a 5,0) quella risposta non copre.
+- Difetti del censimento non toccati: foto Valentina 359 KB (ed è l'immagine che si posiziona
+  meglio), `video-anteprima.jpg` 258 KB, e **14 pagine su 26 senza nessuna immagine propria**.
+- Bozza Ads da ripulire in `seo/report-settembre-2026-e-annunci-ads.md`.
+- `/guida/` da togliere dalla coda delle richieste di indicizzazione.
+
+**Prossimi passi**
+
+1. Caricare su Hostinger: `assets/veleco-faster-rosso.webp` **prima**, poi `sitemap.xml`,
+   `scooter-elettrico-anziani-prezzi/index.html` e le 5 regionali. Verificare online = locale dopo.
+2. Unire il ramo in `main` subito dopo il caricamento.
+
+
 ## 06/12/2026, notte (25) – Le schermate: tre correzioni mie, e un concorrente che avevamo già scritto
 
 **Obiettivo**
