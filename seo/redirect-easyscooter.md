@@ -2,7 +2,7 @@
 
 Per Giorgio · 13 novembre 2026 · CAME Comunicazione
 
-Sono **40 indirizzi**: le pagine e i prodotti **Veleco** del sito. Vendono gli stessi mezzi che
+Sono **39 indirizzi**: le pagine e i prodotti **Veleco** del sito. Vendono gli stessi mezzi che
 oggi vende il concessionario Veleco Italia, e finché restano attivi i due siti si contendono le
 stesse ricerche su Google.
 
@@ -21,7 +21,7 @@ Il sito ha già il plugin **Rank Math**. Si lavora lì.
    - **Redirection Type**: **301 Permanent Move**
 4. Salvare.
 
-Quaranta righe, un quarto d'ora. **Il codice dev'essere 301**: con il 302 il lavoro non serve a
+Trentanove righe, un quarto d'ora. **Il codice dev'essere 301**: con il 302 il lavoro non serve a
 niente, perché Google non trasferisce nulla al sito nuovo.
 
 Le verifiche le facciamo noi: appena hai finito, scrivi a Valentina e controlliamo tutto dal
@@ -44,7 +44,6 @@ nostro lato.
 | `/es/shop/veleco-zt63-3-ruote-anziani-disabili-2/` | `https://concessionariovelecoitalia.it/modelli-veleco/#zt63` |
 | `/es/veleco/` | `https://concessionariovelecoitalia.it/modelli-veleco/` |
 | `/guida-pratica-veleco/` | `https://concessionariovelecoitalia.it/guida-scooter-elettrico-anziani/` |
-| `/guida-pratica-veleco/` | `https://concessionariovelecoitalia.it/modelli-veleco/` |
 | `/rivenditore-ufficiale-veleco/` | `https://concessionariovelecoitalia.it/modelli-veleco/` |
 | `/scooter-disabili-anziani-milano/` | `https://concessionariovelecoitalia.it/scooter-elettrico-anziani-lombardia/` |
 | `/scooter-disabili-anziani-napoli/` | `https://concessionariovelecoitalia.it/scooter-elettrico-anziani-campania/` |
@@ -72,15 +71,16 @@ nostro lato.
 | `/shop/veleco-zt16-3-ruote-anziani-disabili/` | `https://concessionariovelecoitalia.it/modelli-veleco/#zt16` |
 | `/shop/veleco-zt63-3-ruote-anziani-disabili/` | `https://concessionariovelecoitalia.it/modelli-veleco/#zt63` |
 
-**40 indirizzi.** Tutti con codice **301** (spostato in modo permanente).
+**39 indirizzi.** Tutti con codice **301** (spostato in modo permanente).
 
 Le pagine `/en/` e `/es/` sono le versioni inglese e spagnola: il sito nuovo è solo in italiano,
 quindi portano alla pagina italiana corrispondente.
 
 ## Scorciatoia, se puoi usarla
 
-In allegato c'è lo stesso elenco in formato **CSV** (`redirect-veleco.csv`), già pronto con i
-codici 301.
+In allegato c'è lo stesso elenco in formato **CSV** (`redirect-veleco.csv`): tre colonne —
+`source` (l'indirizzo completo della pagina vecchia, con `https://easyscootergenova.it`),
+`destination` (dove deve portare) e `type` (il codice, **301** su tutte le righe).
 
 - Se hai **Rank Math PRO**: *Redirections → Import/Export* → carica il CSV e hai finito.
 - Se usi il plugin gratuito **Redirection** di John Godley: ha l'importazione CSV anche nella

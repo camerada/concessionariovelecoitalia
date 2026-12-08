@@ -31,7 +31,7 @@ Tre regole che ho seguito scrivendolo:
 > normale che succeda — i Veleco per anni li ho venduti da lì — però il risultato è che ci
 > togliamo visite a vicenda.
 >
-> Ti chiederei di reindirizzare quelle pagine al sito nuovo. Sono 40 indirizzi, tutti e soli
+> Ti chiederei di reindirizzare quelle pagine al sito nuovo. Sono 39 indirizzi, tutti e soli
 > quelli dei prodotti Veleco: il noleggio, le biciclette, i monopattini, i cabinati Vitale e le
 > pagine delle province restano esattamente come sono. Anzi, il sito ci guadagna in chiarezza,
 > perché resta concentrato su quello che continua a vendere.
@@ -56,7 +56,7 @@ Tre regole che ho seguito scrivendolo:
 > del sito nuovo si contendono le stesse ricerche su Google: ci togliamo visite a vicenda. È
 > normale, prima i Veleco li vendevo da lì.
 >
-> Ti chiederei di reindirizzare quelle pagine al sito nuovo: sono 40, solo i prodotti Veleco.
+> Ti chiederei di reindirizzare quelle pagine al sito nuovo: sono 39, solo i prodotti Veleco.
 > Noleggio, bici, monopattini e tutto il resto restano come sono.
 >
 > Maurizio ti ha preparato l'elenco già pronto, si fa da Rank Math. Dice che è un quarto d'ora.
@@ -69,7 +69,7 @@ Tre regole che ho seguito scrivendolo:
 Non insistere sul tecnico: la resistenza, se arriva, non è tecnica. Due cose da dire, in
 quest'ordine:
 
-1. **«Il sito resta tuo e non cambia».** Si toccano 40 indirizzi su oltre 400: tutto il resto —
+1. **«Il sito resta tuo e non cambia».** Si toccano 39 indirizzi su oltre 400: tutto il resto —
    noleggio, bici, monopattini, province — rimane dov'è e come è.
 2. **«Non si butta via niente».** Un reindirizzamento 301 non cancella la pagina: passa al sito
    nuovo il valore che quella pagina ha accumulato in anni. È l'opposto di buttare.
