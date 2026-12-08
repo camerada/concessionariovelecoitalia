@@ -16,6 +16,27 @@ Tre regole che ho seguito scrivendolo:
 
 ---
 
+## Prima: il messaggio per Valentina (da Maurizio, WhatsApp)
+
+Serve a consegnarle i file e a spiegarle in due righe di cosa si tratta, perché poi è lei a
+parlarne con Giorgio. Allegati: il PDF e i due CSV.
+
+> Ciao Valentina, ti mando quello che serve per Giorgio.
+>
+> È la cosa di cui ti parlavo: le pagine Veleco del vecchio sito e quelle del sito nuovo si
+> contendono le stesse ricerche su Google, e finché ci sono tutte e due ci togliamo visite da
+> soli. Si sistema mandando quelle pagine sul sito nuovo. Sono 39, solo i prodotti Veleco:
+> noleggio, bici, monopattini e tutto il resto restano come sono.
+>
+> Nel PDF c'è l'elenco completo, pagina per pagina: quello è il documento da girare a Giorgio.
+> I due file .csv sono sempre lo stesso elenco, ma in un formato che gli permette di caricarle
+> tutte insieme invece di scriverle a mano una per una.
+>
+> Il messaggio per lui te l'ho già preparato, così lo copi e lo mandi tu 👇 Meglio che arrivi da
+> te: il sito è suo, e la richiesta gli toglie visite.
+>
+> Se ha dubbi mi può chiamare direttamente, nessun problema.
+
 ## Email
 
 **Oggetto:** Una mano sui link del sito — mezz'oretta di lavoro
