@@ -12,8 +12,17 @@ provincia e blog restano esattamente dove sono.
 ## Cosa fare
 
 **301 in corrispondenza esatta** dagli indirizzi della prima colonna a quelli della seconda. Il
-come lo decidi tu: sul sito c'è Rank Math, e in allegato c'è lo stesso elenco in CSV
-(`source`, `destination`, `type`) se ti conviene importarlo.
+come lo decidi tu.
+
+Se vuoi evitare 39 inserimenti a mano: l'import da CSV in Rank Math è PRO, mentre il plugin
+**Redirection** di John Godley è gratuito e lo fa (*Redirection → Import/Export → Import*,
+con anteprima prima di confermare). Negli allegati trovi due file:
+
+- `redirect-veleco-redirection.csv` — già nel formato di Redirection: percorso di partenza,
+  destinazione, `0` (nessuna regex), `301`. Senza intestazione, perché la leggerebbe come una
+  riga da importare.
+- `redirect-veleco.csv` — lo stesso elenco con gli indirizzi completi, da leggere o da adattare
+  a un altro strumento.
 
 L'unica cosa che ci serve davvero è il **301**: con il 302 Google non trasferisce nulla al sito
 nuovo e il lavoro non serve a niente.
