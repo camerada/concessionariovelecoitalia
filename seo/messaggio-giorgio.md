@@ -36,9 +36,9 @@ Tre regole che ho seguito scrivendolo:
 > pagine delle province restano esattamente come sono. Anzi, il sito ci guadagna in chiarezza,
 > perché resta concentrato su quello che continua a vendere.
 >
-> Maurizio ti ha preparato l'elenco già pronto, con per ogni pagina vecchia il suo indirizzo
-> nuovo: lo trovi allegato. Si fa da Rank Math, che sul sito c'è già. Lui dice che sono un
-> quarto d'ora di lavoro, e che l'unica cosa a cui stare attenti è usare il codice 301.
+> Maurizio ti ha preparato l'elenco, con per ogni pagina vecchia il suo indirizzo nuovo: lo
+> trovi allegato, anche in CSV se ti torna comodo importarlo. L'unica cosa che ti chiede è di
+> usare il 301.
 >
 > Dimmi tu quando ti viene comodo, non c'è nessuna fretta. E se qualcosa dell'elenco non ti
 > convince, scrivi direttamente a Maurizio (328 975 4412): meglio parlarne prima che dopo.
@@ -59,8 +59,7 @@ Tre regole che ho seguito scrivendolo:
 > Ti chiederei di reindirizzare quelle pagine al sito nuovo: sono 39, solo i prodotti Veleco.
 > Noleggio, bici, monopattini e tutto il resto restano come sono.
 >
-> Maurizio ti ha preparato l'elenco già pronto, si fa da Rank Math. Dice che è un quarto d'ora.
-> Te lo mando qui 👇
+> Maurizio ti ha preparato l'elenco, anche in CSV. Te lo mando qui 👇
 >
 > Quando ti viene comodo, non c'è fretta. Se hai dubbi sentilo pure direttamente.
 

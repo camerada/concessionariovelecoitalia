@@ -11,21 +11,14 @@ provincia e blog restano esattamente dove sono.
 
 ## Cosa fare
 
-Il sito ha già il plugin **Rank Math**. Si lavora lì.
+**301 in corrispondenza esatta** dagli indirizzi della prima colonna a quelli della seconda. Il
+come lo decidi tu: sul sito c'è Rank Math, e in allegato c'è lo stesso elenco in CSV
+(`source`, `destination`, `type`) se ti conviene importarlo.
 
-1. *Rank Math → Dashboard → Moduli* → accendere **Redirections**, se non è già acceso.
-2. *Rank Math → Redirections → Aggiungi nuovo*.
-3. Per ogni riga della tabella qui sotto:
-   - **Source URL**: l'indirizzo della prima colonna, modalità **Exact**
-   - **Destination URL**: l'indirizzo della seconda colonna
-   - **Redirection Type**: **301 Permanent Move**
-4. Salvare.
+L'unica cosa che ci serve davvero è il **301**: con il 302 Google non trasferisce nulla al sito
+nuovo e il lavoro non serve a niente.
 
-Trentanove righe, un quarto d'ora. **Il codice dev'essere 301**: con il 302 il lavoro non serve a
-niente, perché Google non trasferisce nulla al sito nuovo.
-
-Le verifiche le facciamo noi: appena hai finito, scrivi a Valentina e controlliamo tutto dal
-nostro lato.
+Appena hai finito scrivi a Valentina, le verifiche le facciamo noi.
 
 ## Gli indirizzi
 
@@ -75,19 +68,6 @@ nostro lato.
 
 Le pagine `/en/` e `/es/` sono le versioni inglese e spagnola: il sito nuovo è solo in italiano,
 quindi portano alla pagina italiana corrispondente.
-
-## Scorciatoia, se puoi usarla
-
-In allegato c'è lo stesso elenco in formato **CSV** (`redirect-veleco.csv`): tre colonne —
-`source` (l'indirizzo completo della pagina vecchia, con `https://easyscootergenova.it`),
-`destination` (dove deve portare) e `type` (il codice, **301** su tutte le righe).
-
-- Se hai **Rank Math PRO**: *Redirections → Import/Export* → carica il CSV e hai finito.
-- Se usi il plugin gratuito **Redirection** di John Godley: ha l'importazione CSV anche nella
-  versione libera.
-
-Nella versione gratuita di Rank Math l'importazione da CSV non c'è: lì le righe vanno inserite a
-mano, come sopra.
 
 ---
 
