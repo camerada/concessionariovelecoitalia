@@ -31,8 +31,10 @@ tutti e due i ritmi escono subito senza toccare niente e lo scrivono nel resocon
    dall'email non decide niente, perché i programmi di posta aprono i link da soli.
    L'indirizzo è corto e senza parametri di proposito: davanti a un link con una query lunga,
    Gmail ci mette davanti la sua pagina «Redirect Notice» invece di aprirlo (1/12/2026).
-5. **La mattina dopo** il controllo giornaliero legge le risposte, applica quelle approvate,
-   carica i file, fa il commit e manda IndexNow.
+5. **Al giro successivo** (giovedì, oppure il lunedì dopo) l'attività legge le risposte, applica
+   quelle approvate, carica i file, fa il commit e manda IndexNow. Il gettone dura 7 giorni e
+   conta il momento del clic, non quello dell'esecuzione: un sì dato in tempo non scade mai
+   perché l'attività gira due volte a settimana.
 
 Il gettone vale una volta sola e scade in 7 giorni. Nel repository non c'è mai il gettone in
 chiaro, solo il suo sha256.
@@ -80,35 +82,37 @@ pianificata fa il caricamento, l'email e il git. È la stessa divisione di prima
 
 ## Quando gira
 
-| Quando | Cosa | Attività pianificata |
-|---|---|---|
-| Ogni giorno alle 7:00 | Controllo leggero | «Veleco: indicizzazione, controllo giornaliero» |
-| Lunedì alle 7:20 | Controllo completo | «Veleco: indicizzazione, controllo settimanale» |
+| Quando | Cosa |
+|---|---|
+| Lunedì alle 7:00 | Esegue i sì arrivati, poi controllo completo e proposte (una email) |
+| Giovedì alle 7:00 | Esegue i sì arrivati, poi controllo tecnico leggero (una email) |
 
-ID: `trig_015hPztDEhEkyZ1XkyGSGMXD` (giornaliero), `trig_019Uezqws1JGS5zwAm1oqM1F` (settimanale).
-Il testo dell'attività settimanale sta anche nel repository, in `prompt-settimanale.md`: se i
-due si discostano vale quello dell'attività, ma il file dice com'è stato pensato.
+Un'attività pianificata sola, «Veleco: indicizzazione (lunedì e giovedì)», `trig_015hPztDEhEkyZ1XkyGSGMXD`,
+connettori Gmail e Hostinger. Il suo testo sta anche nel repository, in `prompt-attivita.md`: se i due si
+discostano vale quello dell'attività. `prompt-settimanale.md` è il testo della vecchia attività del lunedì,
+tenuto per storia.
 
-> **Da sistemare una volta sola:** le due attività sono state create da una sessione cloud e
-> **non portano con sé il connettore Gmail**, quindi la sessione che parte non riesce a mandare
-> l'email. Si apre ciascuna delle due dall'elenco delle attività pianificate su claude.ai e si
-> attiva il connettore **Gmail**. Finché non è fatto, il controllo gira lo stesso e lo storico si
-> aggiorna, ma il resoconto resta nel repository invece di arrivare in posta.
+**Perché due volte a settimana** (21/12/2026, deciso da Maurizio): dall'1 al 21 dicembre il controllo
+giornaliero ha dato 19 volte su 21 «tutto a posto», e i due problemi trovati erano di media importanza.
+Prima c'erano due attività, giornaliera (7:00) e settimanale (lunedì 7:20, `trig_019Uezqws1JGS5zwAm1oqM1F`, ora
+spenta): il lunedì partivano due email e i due commit su `main` andavano in conflitto su `storico.jsonl`.
+Con un giro solo al giorno il conflitto non c'è più. Lo stato delle attività prima del cambio è salvato sul Mac
+in `~/claude-access/automazioni-backup/`.
 
-Girano da sole nell'ambiente cloud: ogni volta parte una sessione nuova, che esegue lo
+Gira da sola nell'ambiente cloud: ogni volta parte una sessione nuova, che esegue gli
 script e manda l'email. Non c'è niente da avviare a mano.
 
 ## Cosa controlla
 
-**Ogni giorno**
-1. La sitemap di oggi contro quella di ieri: pagine nuove, modificate, sparite.
+**Il giovedì**
+1. La sitemap di oggi contro quella dell'ultimo controllo: pagine nuove, modificate, sparite.
 2. Per le nuove e modificate: segnalazione a Bing e Yandex con IndexNow, e ispezione su
    Search Console. Una pagina non si risegnala se la sua data di modifica non è cambiata.
 3. `robots.txt` non deve bloccare le pagine importanti, e nessuna pagina deve avere
    `noindex` per sbaglio (si guardano sia il meta tag sia l'intestazione `X-Robots-Tag`).
 4. Tutte le pagine della sitemap devono rispondere 200, senza catene di redirect.
 
-**Il lunedì, in più**
+**Il lunedì** (al posto del controllo leggero)
 1. Ogni pagina ispezionata su Search Console: indicizzata o no, e perché.
 2. Stato della sitemap inviata, errori e avvisi.
 3. Core Web Vitals e usabilità mobile.
