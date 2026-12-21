@@ -2,6 +2,18 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 21/12/2026, sera (27) – Agente di indicizzazione: un'attività sola, lunedì e giovedì
+
+**Decisione di Maurizio**: nella revisione di tutte le automazioni, il controllo giornaliero diventa
+due volte a settimana («va bene il cambio, va bene da lunedì al venerdì se tanto guarda qualche giorno
+indietro»; i dati: 19 giri su 21 «tutto a posto» dall'1 al 21/12).
+
+**Stato: fatto**
+- `trig_015hPztDEhEkyZ1XkyGSGMXD` rinominata «Veleco: indicizzazione (lunedì e giovedì)», 7:00 lun e gio,
+  connettori solo Gmail e Hostinger, testo nuovo = `agente-indicizzazione/prompt-attivita.md`.
+- `trig_019Uezqws1JGS5zwAm1oqM1F` (settimanale) **spenta**: da cancellare dall'app (l'API non cancella).
+- LEGGIMI e CLAUDE.md aggiornati. Prima prova: giovedì 24/12 alle 7:00, controllare l'email.
+
 ## 07/12/2026, notte (26) – Immagini: misure, i quattro colori, sitemap immagini
 
 **Obiettivo**
