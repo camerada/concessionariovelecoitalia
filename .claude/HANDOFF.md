@@ -34,7 +34,7 @@ Maurizio ha chiesto la verifica delle recensioni, poi di metterle sul sito. Sear
 
 **Prossimi passi**
 1. ~~Collegare YouTube a Metricool~~: fatto e verificato.
-2. Short di gennaio: proposta di uno a settimana, da approvare (vedi `CLAUDE.md` per il titolo di `reel-stabilita.mp4`).
+2. ~~Short e reel di gennaio~~: programmati il 5, 12, 19 e 26 alle 12:00. Il 5/1 dopo le 12 controllare che siano usciti.
 3. Fine promo fra il 31/12 e l'1/1.
 4. Immagini e inserimento dei post di gennaio (primo il 5/1), dopo il sì sul ritmo.
 

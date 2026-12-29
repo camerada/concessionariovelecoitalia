@@ -5,6 +5,18 @@ alle 12:00, martedì–giovedì–sabato, come il calendario di novembre e dicem
 
 **Non sono ancora su Metricool**: qui ci sono i testi, pronti per il via di Maurizio.
 
+## I video, già programmati (29/12/2026)
+
+Alle 12:00, su YouTube (Short) e Instagram (reel). **Nei quattro martedì il reel prende il posto del post Instagram
+con la foto**: di quei giorni resta da inserire solo la scheda Google.
+
+| Data | File in `bozze/video/` | Titolo su YouTube |
+|---|---|---|
+| 5/1 | `reel-senza-patente.mp4` | Lo scooter per anziani si guida senza patente? |
+| 12/1 | `reel-autonomia.mp4` | Quanti km fa uno scooter elettrico per anziani? |
+| 19/1 | `reel-nervi-verticale.mp4` | Scooter elettrico per anziani: una passeggiata a Genova Nervi |
+| 26/1 | `reel-stabilita.mp4` (titolo corretto) | Scooter elettrico a 4 ruote per anziani: perché è più stabile |
+
 ## Le regole applicate
 
 - **Niente promozione**: gli accessori in regalo finiscono il 31/12. Nessun post di gennaio

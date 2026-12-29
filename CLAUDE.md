@@ -97,9 +97,13 @@ Sito statico (HTML scritto a mano) di Concessionario Veleco Italia — EasyScoot
 - **Le correzioni GEO del 29/12 (commit `0fe3d3a`) sono tutte online** (caricate il 29/12/2026: 7 pagine insieme alle recensioni, le altre 13 dopo il sì di Maurizio), verificate identiche al repo. `lastmod` della sitemap portato al 29/12 per le pagine toccate; `presenta-un-amico` non è nella sitemap.
 - **YouTube collegato a Metricool** (29/12/2026, da Maurizio): sul brand 7853509 c'è il canale `UCwxrDDT6DcoW-u9JZu1Kx9g`
   (`@velecoitalia`), verificato. La sera stessa Metricool non aveva ancora nessun dato: numeri di partenza letti dalla
-  pagina pubblica in `seo/youtube.md`. I quattro reel a cartolina (patente, autonomia, stabilità, Nervi) non sono sul
-  canale. **`reel-stabilita.mp4` ha impresso «Quattro ruote a terra, non cadi»**: è una promessa di sicurezza che non
-  possiamo fare, il titolo va corretto prima di pubblicarlo (proposta di Claude, da approvare).
+  pagina pubblica in `seo/youtube.md`.
+- **Quattro video programmati a gennaio** (29/12/2026, sì di Maurizio): martedì 5, 12, 19 e 26 alle 12:00, Short su
+  YouTube e reel su Instagram, pubblicazione automatica (patente, autonomia, Nervi, stabilità). Elenco in
+  `seo/calendario-gennaio-2027.md`: in quei martedì il reel **sostituisce** il post Instagram con la foto. In
+  `reel-stabilita.mp4` il titolo è diventato «Quattro ruote a terra, più stabile»: diceva «non cadi», promessa di
+  sicurezza che non facciamo. I file stanno anche sul server in `assets/post-google/video/` (non nel repo, non collegati):
+  servivano a Metricool, che se ne è fatto una copia sua. I video sono muti, con una traccia audio silenziosa.
 
 ## Regola universale: ogni aggiornamento si salva subito
 
