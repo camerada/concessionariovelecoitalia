@@ -73,6 +73,18 @@ manca uno non si collega.
 Lo short della testimonianza si può comunque caricare a mano subito: Metricool serve a
 programmare e a misurare, non a pubblicare il primo video.
 
+## Collegato a Metricool il 29/12/2026
+
+Canale `UCwxrDDT6DcoW-u9JZu1Kx9g` sul brand 7853509. Metricool la sera stessa era ancora vuoto. Numeri di partenza,
+dalla pagina pubblica: **35 iscritti**, 4 video.
+
+| Video | Visualizzazioni al 29/12/2026 |
+|---|---|
+| Veleco Faster, in strada (3:23) | 2.300 |
+| Come funziona uno scooter elettrico per disabili (0:16) | 1.400 |
+| Short «Lo consiglierebbe?» (0:18) | 1.400, 5 mi piace, 0 commenti (erano 1.200 dopo due giorni) |
+| Scooter Veleco per anziani e disabili (0:11) | 34 |
+
 ## Le grafiche
 
 Si generano con `node post-google/strumenti/youtube-grafiche.js` e finiscono in `bozze/youtube/`.
@@ -342,8 +354,7 @@ persona che parla o il formato a cartolina: le tre cose cambiano insieme.
 **Tag**: scooter senza patente, scooter elettrico anziani, veleco, veleco faster, mobility
 scooter, scooter per disabili, codice della strada, genova
 
-**Dove si carica**: a mano. Il canale **non è collegato a Metricool** (il brand 7853509 ha solo
-Instagram e la scheda Google).
+**Dove si carica**: da Metricool, brand 7853509 (canale collegato il 29/12/2026).
 
 ### Instagram — reel
 

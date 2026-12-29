@@ -95,6 +95,11 @@ Sito statico (HTML scritto a mano) di Concessionario Veleco Italia — EasyScoot
 - **Rilettura chiesta a Google il 29/12/2026** per home e 5 regionali (Search Console, tutte accettate, registrate in `agente-indicizzazione/`). Da Claude Code sul Mac con Chrome i clic funzionano; l'account giusto è `/u/1/`, perché il primo («DOJO») non ha accesso a Search Console.
 - **Report per Valentina sulle risposte AI: non serve** (Maurizio, 29/12/2026). Resta nel repo com'è, con il numero vecchio (9 recensioni): non correggerlo e non mandarlo.
 - **Le correzioni GEO del 29/12 (commit `0fe3d3a`) sono tutte online** (caricate il 29/12/2026: 7 pagine insieme alle recensioni, le altre 13 dopo il sì di Maurizio), verificate identiche al repo. `lastmod` della sitemap portato al 29/12 per le pagine toccate; `presenta-un-amico` non è nella sitemap.
+- **YouTube collegato a Metricool** (29/12/2026, da Maurizio): sul brand 7853509 c'è il canale `UCwxrDDT6DcoW-u9JZu1Kx9g`
+  (`@velecoitalia`), verificato. La sera stessa Metricool non aveva ancora nessun dato: numeri di partenza letti dalla
+  pagina pubblica in `seo/youtube.md`. I quattro reel a cartolina (patente, autonomia, stabilità, Nervi) non sono sul
+  canale. **`reel-stabilita.mp4` ha impresso «Quattro ruote a terra, non cadi»**: è una promessa di sicurezza che non
+  possiamo fare, il titolo va corretto prima di pubblicarlo (proposta di Claude, da approvare).
 
 ## Regola universale: ogni aggiornamento si salva subito
 

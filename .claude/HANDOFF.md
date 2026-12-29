@@ -20,7 +20,7 @@ Maurizio ha chiesto la verifica delle recensioni, poi di metterle sul sito. Sear
 - Online: 10 recensioni in home, 4 per ogni regionale, pagine GEO, `llms.txt`, sitemap. File uguali al repo.
 - Rilettura chiesta a Google per 6 pagine, registrata in `agente-indicizzazione/`.
 - Metricool (brand 7853509): 49 post pubblicati dal 5/11 al 29/12, restano i 2 del 31/12, gennaio vuoto.
-- YouTube **non è ancora collegato**: sul brand ci sono solo Instagram e scheda Google.
+- YouTube **collegato** da Maurizio la sera del 29/12, verificato: canale `@velecoitalia`.
 
 **Materiali**
 `recensioni/google-2026-12-29.md`, `seo/calendario-gennaio-2027.md`, `seo/fine-promo-31-dicembre.md`,
@@ -33,8 +33,8 @@ Maurizio ha chiesto la verifica delle recensioni, poi di metterle sul sito. Sear
 - Merchant Center: il 29/12 lo stato non è stato ricontrollato; negli appunti manca il video in showroom.
 
 **Prossimi passi**
-1. Maurizio collega YouTube con l'account Proprietario del canale, accettando tutti e sette i permessi.
-2. Claude verifica con `getBrandSettings` e lo annota in `CLAUDE.md`.
+1. ~~Collegare YouTube a Metricool~~: fatto e verificato.
+2. Short di gennaio: proposta di uno a settimana, da approvare (vedi `CLAUDE.md` per il titolo di `reel-stabilita.mp4`).
 3. Fine promo fra il 31/12 e l'1/1.
 4. Immagini e inserimento dei post di gennaio (primo il 5/1), dopo il sì sul ritmo.
 
