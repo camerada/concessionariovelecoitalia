@@ -104,6 +104,10 @@ Sito statico (HTML scritto a mano) di Concessionario Veleco Italia — EasyScoot
   `reel-stabilita.mp4` il titolo è diventato «Quattro ruote a terra, più stabile»: diceva «non cadi», promessa di
   sicurezza che non facciamo. I file stanno anche sul server in `assets/post-google/video/` (non nel repo, non collegati):
   servivano a Metricool, che se ne è fatto una copia sua. I video sono muti, con una traccia audio silenziosa.
+- **Video dalle foto, anteprime** (29/12/2026, chieste da Maurizio, **da approvare: niente programmato**): tre verticali in
+  `bozze/video/da-foto/` (`foto-dettagli` 19 s, `foto-colori` 14 s, `foto-showroom` 14 s), fatti con
+  `python3 -I post-google/strumenti/video-da-foto.py CARTELLA [dettagli colori showroom]` (ffmpeg e Chrome, niente AI;
+  testi e foto si cambiano in cima al file). Non usare `showroom-genova-nervi.jpg`: in vetrina si legge il vecchio numero.
 
 ## Regola universale: ogni aggiornamento si salva subito
 
