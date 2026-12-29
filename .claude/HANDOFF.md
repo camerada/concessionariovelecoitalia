@@ -2,6 +2,42 @@
 
 Passaggi di consegne del progetto, dal più recente. Li scrive Claude con la skill handoff (a mano scrivendo "handoff", o in automatico oltre i 300.000 token).
 
+## 29/12/2026, ore 19:55 (28) – Recensioni online, stato dei post, YouTube da collegare
+
+**Obiettivo**
+Recensioni Google sul sito per farsi indicizzare meglio; poi il punto sui post e il collegamento di YouTube a Metricool.
+
+**Contesto**
+Maurizio ha chiesto la verifica delle recensioni, poi di metterle sul sito. Search Console: una sola ricerca con
+«recensioni», una impressione, quindi nessuna pagina dedicata.
+
+**Decisioni prese (da Maurizio)**
+- Il report per Valentina sulle risposte AI non serve.
+- Sì al caricamento delle 13 pagine GEO rimaste e alla richiesta di rilettura per home e 5 regionali.
+- YouTube va collegato a Metricool.
+
+**Stato attuale**
+- Online: 10 recensioni in home, 4 per ogni regionale, pagine GEO, `llms.txt`, sitemap. File uguali al repo.
+- Rilettura chiesta a Google per 6 pagine, registrata in `agente-indicizzazione/`.
+- Metricool (brand 7853509): 49 post pubblicati dal 5/11 al 29/12, restano i 2 del 31/12, gennaio vuoto.
+- YouTube **non è ancora collegato**: sul brand ci sono solo Instagram e scheda Google.
+
+**Materiali**
+`recensioni/google-2026-12-29.md`, `seo/calendario-gennaio-2027.md`, `seo/fine-promo-31-dicembre.md`,
+`seo/youtube.md`, reel in `bozze/video/`. Collegamenti: https://app.metricool.com/brands/connections?blogId=7853509
+
+**Punti aperti**
+- Ritmo di gennaio: Claude ha proposto 3 post a settimana su Google e 1 su Instagram, meglio video. Non approvato.
+- `/promo/` dopo il 31/12: Claude consiglia il 301 verso Prezzi. Non deciso.
+- 14 domande FAQ marcate diversamente dal testo a video: scelta di Maurizio.
+- Merchant Center: il 29/12 lo stato non è stato ricontrollato; negli appunti manca il video in showroom.
+
+**Prossimi passi**
+1. Maurizio collega YouTube con l'account Proprietario del canale, accettando tutti e sette i permessi.
+2. Claude verifica con `getBrandSettings` e lo annota in `CLAUDE.md`.
+3. Fine promo fra il 31/12 e l'1/1.
+4. Immagini e inserimento dei post di gennaio (primo il 5/1), dopo il sì sul ritmo.
+
 ## 21/12/2026, sera (27) – Agente di indicizzazione: un'attività sola, lunedì e giovedì
 
 **Decisione di Maurizio**: nella revisione di tutte le automazioni, il controllo giornaliero diventa
