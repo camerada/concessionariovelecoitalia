@@ -122,3 +122,12 @@ di sitemaps.org nella sitemap), e dei 33 link interni alla privacy policy 32 son
 e uno è relativo. È un ritrovamento storico: Google aveva scansionato
 `http://concessionariovelecoitalia.it/`, che risponde 301 verso `https://` (un salto solo), e
 ha registrato la provenienza con quell'indirizzo. Niente da fare.
+
+## 29 dicembre 2026
+
+Chieste da Claude Code con Chrome sul Mac, dopo il caricamento delle recensioni (10 in home, 4 diverse per regionale) e
+delle domande FAQ come titoli. Tutte già su Google prima della richiesta, tutte accettate («Indicizzazione richiesta»):
+`/` e le regionali Campania, Lazio, Lombardia, Piemonte, Toscana.
+
+Da sapere: Chrome apre Search Console con l'account «DOJO», che non ha accesso. Quello giusto è il secondo:
+`https://search.google.com/u/1/search-console?resource_id=sc-domain%3Aconcessionariovelecoitalia.it`.
