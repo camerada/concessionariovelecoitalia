@@ -16,6 +16,8 @@ Veleco Faster — scooter elettrico a 4 ruote per anziani e persone con disabili
 - Autonomia: 45-60 km (si riduce sensibilmente sotto i 5 °C e sui percorsi in salita)
 - Velocità massima: 12 km/h
 - Portata massima: 160 kg
+- Peso del mezzo: 116 kg con batteria Piombo Gel, 100 kg con batteria al Litio
+- Misure: 160 cm di lunghezza, 67 cm di larghezza, raggio di sterzata 220 cm
 - Pendenza superabile: 30%
 - Batteria: Piombo Gel (fissa, si ricarica sul mezzo) oppure Litio (estraibile, si ricarica in casa)
 - Sospensioni indipendenti su ogni ruota, ruotine antiribaltamento
@@ -41,31 +43,40 @@ Veleco Faster — scooter elettrico a 4 ruote per anziani e persone con disabili
 
 ## Agevolazioni fiscali
 
-- IVA agevolata al 4% anziché 22% per chi ha i requisiti: il Faster rientra tra i
-  «veicoli simili per invalidi, anche con motore o altro meccanismo di propulsione»
-  della Tabella A, parte II, n. 31 del DPR 633/1972
-- Documenti generalmente richiesti: verbale di invalidità civile, oppure certificato
-  di handicap ai sensi della Legge 104/1992 art. 3, oppure certificazione ASL che
-  attesti la difficoltà di deambulazione
-- Se l'acquisto è intestato a un familiare, la persona con disabilità deve risultare
-  fiscalmente a carico
+- IVA agevolata al 4% anziché 22% per chi ha i requisiti: il Faster rientra fra le
+  «poltrone e veicoli simili per invalidi, anche con motore o altro meccanismo di
+  propulsione» per cui l'Agenzia delle Entrate indica l'aliquota del 4%
+- Serve un riconoscimento di disabilità rilasciato da una commissione medica pubblica:
+  il verbale di invalidità civile oppure il verbale della commissione prevista
+  dall'articolo 4 della Legge 104/1992. Non sono richieste né la gravità né l'indennità
+  di accompagnamento
 - L'agevolazione va applicata in fattura al momento dell'acquisto: non è un rimborso
   richiedibile in seguito. La verifica dei requisiti va fatta prima dell'ordine
-- Detrazione IRPEF del 19% cumulabile, ai sensi dell'articolo 15 del TUIR, senza la
-  franchigia di 129,11 € per i mezzi necessari alla deambulazione
-- Queste informazioni hanno scopo divulgativo e non sostituiscono una consulenza fiscale
+- Detrazione IRPEF del 19% cumulabile, ai sensi dell'articolo 15 del TUIR: i mezzi
+  necessari alla deambulazione e al sollevamento delle persone con disabilità si
+  detraggono sull'intero importo, senza la franchigia di 129,11 € che vale per le altre
+  spese sanitarie. Per i dispositivi medici non è richiesto il pagamento tracciabile:
+  basta conservare la fattura
+- Se la spesa la sostiene un familiare, la detrazione spetta a lui a condizione che la
+  persona con disabilità sia fiscalmente a suo carico (reddito fino a 2.840,51 €)
+- Fonte: la guida dell'Agenzia delle Entrate «Le agevolazioni fiscali per le persone
+  con disabilità». Queste informazioni hanno scopo divulgativo e non sostituiscono una
+  consulenza fiscale
 
 ## Acquisto e consegna
 
 - Prova gratuita su strada presso lo showroom di Genova Nervi, su appuntamento
 - Per chi non può raggiungere Genova: consulenza telefonica o in videochiamata
   prima di qualsiasi ordine
-- Consegna in tutta Italia continentale, mezzo già montato; tempi e costi si concordano
-  al momento dell’ordine
-- Sicilia e Sardegna: consegna valutata caso per caso
-- Promozione fino al 31 dicembre 2026: con ogni Faster la consegna a casa è compresa
-  nel prezzo e un accessorio originale Veleco in regalo (borsa da bracciolo, supporto
-  per il telefono o copertura impermeabile; dal 14 dicembre a scelta del cliente)
+- Consegna a casa in tutta Italia continentale, mezzo già montato e sempre compresa nel
+  prezzo: si concordano i tempi, non i costi. Non è una promozione a scadenza, è come
+  lavoriamo
+- Sicilia e Sardegna: consegna valutata caso per caso; lì tempi e costi si indicano
+  prima dell'ordine
+- Promozione fino al 31 dicembre 2026: con ogni Faster ordinato entro quella data entrano
+  nella scatola tutti e tre gli accessori originali Veleco (borsa da bracciolo, supporto
+  per il telefono, copertura impermeabile). Dal 1° gennaio 2027 la promozione finisce;
+  la consegna compresa nel prezzo resta
 - L'acquisto si conclude sempre tramite contatto diretto (telefono, WhatsApp o email):
   non esiste carrello online
 
@@ -82,6 +93,7 @@ Veleco Faster — scooter elettrico a 4 ruote per anziani e persone con disabili
 ## Contatti
 
 - Telefono: 328 975 4412 (+39 328 975 4412)
+- WhatsApp: https://wa.me/393289754412
 - Email: info@concessionariovelecoitalia.it
 - Showroom: Via Giuseppe Pessale, 20r, 16167 Genova (GE)
 - Orari: da martedì a sabato, 10:00-20:00. Chiuso domenica e lunedì
@@ -105,10 +117,11 @@ Veleco Faster — scooter elettrico a 4 ruote per anziani e persone con disabili
 - [Scooter per disabili: chi puo guidarlo](https://concessionariovelecoitalia.it/guida/scooter-per-disabili-chi-puo-guidarlo/): le tre capacita necessarie, nessuna patente ne certificato, l'invalidita riconosciuta serve solo per l'IVA al 4%, comandi alternativi per chi fa fatica con manopola o salita
 - [Mobility scooter: cosa sono e quali modelli esistono](https://concessionariovelecoitalia.it/guida/mobility-scooter-cosa-sono/): il nome inglese, differenza fra tre e quattro ruote, l'elenco dei modelli Veleco, i quattro dati che contano (portata, autonomia, pendenza, ingombro)
 - [Scooter elettrico per anziani coperto](https://concessionariovelecoitalia.it/guida/scooter-elettrico-anziani-coperto/): tetto rigido e parabrezza su Faster, Gravis, Draco e Turris, quando conviene, differenza fra tetto e copertura impermeabile
-- [Prezzi degli scooter elettrici per anziani](https://concessionariovelecoitalia.it/scooter-elettrico-anziani-prezzi/): Faster 2.200 € piombo gel e 2.850 € litio, cosa è compreso nel prezzo, peso e misure esatte (160x67 cm, 133 o 117 kg), confronto con Amazon, altri modelli su richiesta
+- [Prezzi degli scooter elettrici per anziani](https://concessionariovelecoitalia.it/scooter-elettrico-anziani-prezzi/): Faster 2.200 € piombo gel e 2.850 € litio, cosa è compreso nel prezzo, peso e misure esatte (160x67 cm, 116 kg piombo gel o 100 kg litio), confronto con Amazon, altri modelli su richiesta
 - [Scooter elettrico senza patente per anziani](https://concessionariovelecoitalia.it/scooter-elettrico-senza-patente-anziani/): perché non serve la patente (dispositivo medico Classe 1 CE, articoli 46 e 190), dove si può guidare e dove no, chi può usarlo, differenza con i ciclomotori senza patente
-- [Promozione fino al 31 dicembre](https://concessionariovelecoitalia.it/promo/): consegna a casa compresa nel prezzo e un accessorio Veleco in regalo con ogni Faster, i tre accessori, il calendario del regalo della settimana, prezzi del Faster
+- [Promozione fino al 31 dicembre](https://concessionariovelecoitalia.it/promo/): consegna a casa sempre compresa nel prezzo e, fino al 31 dicembre 2026, tutti e tre gli accessori Veleco in regalo con ogni Faster (borsa da bracciolo, supporto per il telefono, copertura impermeabile), prezzi del Faster
 - [Chi siamo](https://concessionariovelecoitalia.it/chi-siamo/): la storia di Valentina Colomba, titolare del Concessionario Veleco Italia
+- [Contatti](https://concessionariovelecoitalia.it/contatti/): telefono, WhatsApp, email e indirizzo dello showroom di Genova Nervi, orari di apertura, come arrivare
 
 
 ## Optional
@@ -117,4 +130,4 @@ Veleco Faster — scooter elettrico a 4 ruote per anziani e persone con disabili
 - [Cookie Policy](https://concessionariovelecoitalia.it/cookie-policy/): elenco dei cookie utilizzati
 - [Termini e Condizioni](https://concessionariovelecoitalia.it/condizioni-vendita/): condizioni di vendita, garanzia e recesso
 
-<!-- Ultimo aggiornamento: 6 ottobre 2026 -->
+<!-- Ultimo aggiornamento: 29 dicembre 2026 -->
