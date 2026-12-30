@@ -158,3 +158,8 @@ All'inizio si dice in una riga come si è diviso il lavoro (quali skill, quali a
   **francesca busso e Federica Busso** hanno stesso cognome e incipit quasi identico a 17 ore di distanza, il
   filtro di Google potrebbe toglierne una (come a Francesca mazzarello il 3/11): prima di portare il sito a 11
   recensioni conviene aspettare qualche giorno.
+- **Attività pianificata «Veleco: portare il sito a 11 recensioni»** (creata il 30/12/2026 su richiesta di Maurizio):
+  una tantum, **4/1/2027 alle 10:00**, sul Mac (cartella `~/.claude/scheduled-tasks/veleco-undicesima-recensione/`).
+  Controlla su Google, con Claude in Chrome, se le due recensioni Busso sono rimaste tutte e due: se sì porta il
+  sito da 10 a 11 recensioni (home, 5 regionali, `llms.txt`, `sitemap.xml`) e carica con il connettore Hostinger;
+  se una è sparita non tocca il sito e lo scrive nel registro. Gira solo se l'app è aperta e il Mac è acceso.
