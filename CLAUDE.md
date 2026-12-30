@@ -144,3 +144,13 @@ trovare degli agenti, le skill adatte e dividere il compito, per non appesantire
    sì di Maurizio.
 
 All'inizio si dice in una riga come si è diviso il lavoro (quali skill, quali agenti).
+- **Controllo risposte alle recensioni (30/12/2026, chiesto da Maurizio)**: su Google sono **11 recensioni, tutte
+  5 stelle, tutte con risposta**; la nuova è **Federica Busso** (30/12). Registro con tutti i testi e il giudizio
+  in `recensioni/google-2026-12-30.md`. Vanno bene le sette riscritte il 3/11 più Francesca mazzarello; si lascia
+  anche roberto scotti. **Da rifare**: Federica Busso («Grazie Federica!☺️», ed è la prima che si legge),
+  francesca busso (non riprende il consiglio di cambiare modello, il segnale di fiducia più forte della scheda) e
+  Andrea Moderini (generica). I testi proposti sono nel registro, **non pubblicati**: servono il sì di Maurizio.
+  Difetto d'insieme: 7 risposte su 11 chiudono con lo stesso invito a chiamare — variare le prossime. Attenzione:
+  **francesca busso e Federica Busso** hanno stesso cognome e incipit quasi identico a 17 ore di distanza, il
+  filtro di Google potrebbe toglierne una (come a Francesca mazzarello il 3/11): prima di portare il sito a 11
+  recensioni conviene aspettare qualche giorno.
