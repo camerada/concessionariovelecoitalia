@@ -149,7 +149,11 @@ All'inizio si dice in una riga come si è diviso il lavoro (quali skill, quali a
   in `recensioni/google-2026-12-30.md`. Vanno bene le sette riscritte il 3/11 più Francesca mazzarello; si lascia
   anche roberto scotti. **Da rifare**: Federica Busso («Grazie Federica!☺️», ed è la prima che si legge),
   francesca busso (non riprende il consiglio di cambiare modello, il segnale di fiducia più forte della scheda) e
-  Andrea Moderini (generica). I testi proposti sono nel registro, **non pubblicati**: servono il sì di Maurizio.
+  Andrea Moderini (generica). **Le tre risposte nuove sono state pubblicate il 30/12/2026** dopo il sì di
+  Maurizio, testi nel registro. Si pubblicano dal **gestore dei profili** (`business.google.com/u/1/reviews`,
+  account `mcamerada@gmail.com`, cioè `authuser=1`: su `authuser=0` non c'è nessuna attività) oppure dal pannello
+  della scheda su Ricerca Google; il gruppo «VELECO» del gestore è **vuoto**, la scheda sta in «Non raggruppati».
+  Ogni risposta modificata va in revisione da Google fino a 10 minuti prima di comparire in pubblico.
   Difetto d'insieme: 7 risposte su 11 chiudono con lo stesso invito a chiamare — variare le prossime. Attenzione:
   **francesca busso e Federica Busso** hanno stesso cognome e incipit quasi identico a 17 ore di distanza, il
   filtro di Google potrebbe toglierne una (come a Francesca mazzarello il 3/11): prima di portare il sito a 11
