@@ -68,21 +68,21 @@ risponde 200, nessun redirect, i parametri arrivano interi):
 ```
 https://concessionariovelecoitalia.it/promo/?utm_source=instagram&utm_medium=bio&utm_campaign=promo-nov-dic-2026
 ```
-Dal 1° gennaio:
+Dal 1° febbraio 2027 (la promozione è stata prorogata al 31/1/2027, vedi `seo/fine-promo.md`):
 ```
 https://concessionariovelecoitalia.it/scooter-elettrico-anziani-prezzi/?utm_source=instagram&utm_medium=bio&utm_campaign=prezzi
 ```
 Il titolo del link copre l'indirizzo, quindi la bio non si imbruttisce. Da ricordare quando si
 leggeranno i numeri: GA4 vede circa metà delle visite reali (chi rifiuta i cookie non c'è), e
 prima di fine novembre non c'è niente da leggere — il profilo è stato convertito il 4/11.
-Fino al 31 dicembre, perché è la pagina della promozione.
+Fino al 31 gennaio 2027, perché è la pagina della promozione.
 
 **Titolo del link** (il campo che sostituisce l'URL nudo; è corto, intorno ai 30 caratteri,
 e l'app indica il limite mentre si scrive):
 ```
-Promo fino al 31 dicembre
+Promo fino al 31 gennaio
 ```
-25 caratteri. Concreto e con la scadenza dentro: chi lo legge a metà dicembre sa che sta per
+24 caratteri (era «Promo fino al 31 dicembre», 25, fino alla proroga del 31/12/2026). Concreto e con la scadenza dentro: chi lo legge a metà gennaio sa che sta per
 finire. Alternative: `Consegna e 3 accessori inclusi` (30 esatti, al limite) oppure
 `Prezzi, promo e contatti` (24, più generico ma non scade).
 
@@ -99,9 +99,9 @@ Titolo: `Scrivi su WhatsApp` (18 caratteri). Il numero va con il prefisso `39` e
 senza, il link è rotto fuori dall'Italia (era l'errore trovato sulla scheda Google il 5/11).
 Gli UTM su `wa.me` non servono: non è il nostro sito e in GA4 non arriva niente. Il messaggio
 precompilato dice «ho visto Instagram» ed è l'unico modo per riconoscere da dove arriva il
-contatto. Dal 1° gennaio cambia solo il primo link, questo resta.
+contatto. Dal 1° febbraio cambia solo il primo link, questo resta.
 
-**Dal 1° gennaio** il link si sposta su `/scooter-elettrico-anziani-prezzi/` e il titolo
+**Dal 1° febbraio** il link si sposta su `/scooter-elettrico-anziani-prezzi/` e il titolo
 cambia insieme, altrimenti promette una promozione finita:
 ```
 Prezzi del Veleco Faster

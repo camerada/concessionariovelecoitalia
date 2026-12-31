@@ -49,7 +49,9 @@ Aggiornato il 4/11/2026. Account «Concessionario Veleco», sito concessionariov
 >
 > Batteria al piombo gel: si ricarica direttamente sul mezzo, in circa 8 ore.
 >
-> Il prezzo è quello che paghi: consegna a casa compresa in tutta Italia continentale fino al 31 dicembre 2026, scooter già montato e collaudato. Fino al 31 dicembre ricevi anche tre accessori originali Veleco in regalo: borsa da bracciolo, supporto per il telefono e copertura impermeabile.
+> Il prezzo è quello che paghi: consegna a casa compresa in tutta Italia continentale, scooter già montato e collaudato. Fino al 31 gennaio 2027 ricevi anche tre accessori originali Veleco in regalo: borsa da bracciolo, supporto per il telefono e copertura impermeabile.
+
+**Da aggiornare nel foglio Google** (31/12/2026): questa descrizione sul feed dice ancora «fino al 31 dicembre». Dopo la proroga va portata al **31 gennaio 2027**, e va tolto il «fino al 31 dicembre 2026» attaccato alla consegna, che non scade mai (vedi `seo/fine-promo.md`). Si cambia nel foglio «Feed Merchant Center - Concessionario Veleco», origine dati «PRODUCTS SOURCE 2», poi «Update» e verifica nei dati grezzi.
 >
 > Due anni di garanzia gestiti direttamente da noi, con un numero diretto a cui risponde chi te l'ha venduto. Concessionario ufficiale Veleco per l'Italia, showroom a Genova Nervi: la prova è gratuita.
 
@@ -224,7 +226,7 @@ di tutte le pagine.
    come tariffa fissa («Enter a number 0.01 or greater»), e «Free shipping» è anche la
    rappresentazione giusta di quello che dice il sito. Il cliente paga zero in tutti e due
    i casi, e combacia con `shippingRate` 0 EUR dei dati strutturati.
-   **Da rivedere dopo il 31/12**, quando la consegna compresa nel prezzo finisce.
+   ~~Da rivedere dopo il 31/12, quando la consegna compresa nel prezzo finisce.~~ **No: la consegna compresa non finisce** (deciso l'8/11/2026). A scadere sono solo i tre accessori, ora il **31/01/2027**.
 
 **Il riesame** si chiede una volta sola dalla pagina del problema (routing `RDAX`, reference
 `644395007`): vale per tutti e due i prodotti e può includere l'intero negozio, per questo
@@ -247,7 +249,7 @@ negozio «online» a sufficienza.
   shipping» è stato obbligato: l'editor rifiuta lo zero come tariffa fissa («Enter a number
   0.01 or greater»). ~~Da rivedere dopo il 31/12~~ — **no: «Free shipping» resta**. L'8/11
   Maurizio ha deciso che la consegna compresa nel prezzo non è una promozione a scadenza, è
-  come lavoriamo; a scadere il 31/12 sono solo i tre accessori in regalo.
+  come lavoriamo; a scadere il 31/01/2027 sono solo i tre accessori in regalo.
 - **Riesame chiesto**, una volta sola, l'8/11, dalla pagina «Setup and policy issues
   affecting all products» (routing `RDAX`, reference `644395007`), scegliendo **«I fixed the
   issue»** (l'altra voce è «I disagree with the issue») e spuntando «I confirm that I've

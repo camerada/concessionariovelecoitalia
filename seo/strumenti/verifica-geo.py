@@ -64,8 +64,14 @@ for f in sorted(base.rglob('*.html')):
         domande(dato, tutte_le_domande)
         social |= ha_sameas_social(dato)
 
+    # Confronto con il testo come lo legge una persona: le entita' HTML (&euro;, &#39;, &nbsp;)
+    # vanno sciolte, altrimenti una domanda con dentro «2.200 €» risulta mancante anche quando c'e'.
+    # (Prima qui si cercava la domanda nel corpo grezzo: dava falsi allarmi su Prezzi e Senza patente.)
+    corpo_letto = html.unescape(corpo).replace('\u00a0', ' ')
+    domande_a_video = [html.unescape(re.sub(r'<[^>]+>', '', t)).replace('\u00a0', ' ').strip()
+                       for t in re.findall(r'<h[2-6][^>]*class="faq-h"[^>]*>(.*?)</h[2-6]>', testo, re.S)]
     mancanti = [d for d in tutte_le_domande
-                if html.escape(d, quote=False) not in corpo and d not in corpo]
+                if d not in domande_a_video and d.replace('\u00a0', ' ') not in corpo_letto]
     if mancanti:
         problemi.append(f'{rel}: {len(mancanti)} domande del FAQPage non si ritrovano nel corpo '
                         f'(prima: «{mancanti[0][:60]}…»)')

@@ -23,7 +23,7 @@ Maurizio ha chiesto la verifica delle recensioni, poi di metterle sul sito. Sear
 - YouTube **collegato** da Maurizio la sera del 29/12, verificato: canale `@velecoitalia`.
 
 **Materiali**
-`recensioni/google-2026-12-29.md`, `seo/calendario-gennaio-2027.md`, `seo/fine-promo-31-dicembre.md`,
+`recensioni/google-2026-12-29.md`, `seo/calendario-gennaio-2027.md`, `seo/fine-promo.md`,
 `seo/youtube.md`, reel in `bozze/video/`. Collegamenti: https://app.metricool.com/brands/connections?blogId=7853509
 
 **Punti aperti**

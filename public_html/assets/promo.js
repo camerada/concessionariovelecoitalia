@@ -1,11 +1,11 @@
 /* Promo Veleco — fascia in cima, pastiglia fissa (computer) e linguetta fissa (telefono).
-   Promozione fino al 31/12/2026: consegna compresa e tutti e tre gli accessori in regalo.
+   Promozione fino al 31/01/2027: consegna compresa e tutti e tre gli accessori in regalo.
    Una riga sola nelle pagine: <script src="/assets/promo.js" defer></script>
    Per chiudere la promozione: svuotare questo file (o lasciare scadere la data).  */
 (function () {
   'use strict';
 
-  var FINE = new Date(2026, 11, 31, 23, 59);           // 31 dicembre 2026
+  var FINE = new Date(2027, 0, 31, 23, 59);            // 31 gennaio 2027
   var PAGINA = '/promo/';
 
   if (new Date() > FINE) return;                        // promozione finita: non compare niente
@@ -49,7 +49,7 @@
   if (!sessionStorage.getItem('vp-fascia-chiusa')) {
     var f = document.createElement('div');
     f.className = 'vp-fascia';
-    f.innerHTML = '<div class="vp-in">🎁 <b>Consegna a casa compresa nel prezzo</b>, sempre. E fino al 31 dicembre, tre accessori Veleco in regalo con ogni Faster. ' +
+    f.innerHTML = '<div class="vp-in">🎁 <b>Consegna a casa compresa nel prezzo</b>, sempre. E fino al 31 gennaio, tre accessori Veleco in regalo con ogni Faster. ' +
                   '<a href="' + PAGINA + '">Guarda cosa ricevi</a></div>' +
                   '<button class="vp-x" aria-label="Chiudi l\'avviso">&times;</button>';
     document.body.insertBefore(f, document.body.firstChild);

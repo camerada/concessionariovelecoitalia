@@ -27,10 +27,10 @@ delle conversioni, che senza carrello non ci riguarda.
 Porta a `/promo/`. Dal 1° gennaio promette una promozione finita. Va spostato sulla pagina
 Prezzi, con il titolo «Prezzi del Veleco Faster». Si fa **solo a mano** dall'app o da Meta
 Business: nessuno strumento di questa sessione può farlo. Indirizzo con gli UTM già pronto in
-`seo/instagram.md` e in `seo/fine-promo-31-dicembre.md`.
+`seo/instagram.md` e in `seo/fine-promo.md`.
 
 ### 31 dicembre / 1° gennaio — fine degli omaggi
-Lista di controllo completa in **`seo/fine-promo-31-dicembre.md`**: 6 punti sul sito, la
+Lista di controllo completa in **`seo/fine-promo.md`**: 6 punti sul sito, la
 descrizione dei prodotti su Merchant Center, il link in bio. La regola che conta: **scadono
 solo i tre accessori, non la consegna compresa**, che non si tocca da nessuna parte.
 La decisione su cosa fare della pagina `/promo/` (spegnerla con un 301 o riscriverla) è
